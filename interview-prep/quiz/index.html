@@ -271,7 +271,11 @@ footer { color: var(--muted); font-size: 0.8rem; }
     state.q[q.id] = r;
     state.turn++;
     current.answered = true; current.picked = slot; current.ok = ok;
-    if (exam) { if (ok) exam.score++; else exam.missed.push(q.id); }
+    if (exam) {
+      const k = exam.sec[q.s] || (exam.sec[q.s] = { r: 0, t: 0 });
+      k.t++;
+      if (ok) { exam.score++; k.r++; } else exam.missed.push(q.id);
+    }
     save();
     renderCard();
     renderStats();
@@ -290,9 +294,10 @@ footer { color: var(--muted); font-size: 0.8rem; }
   }
 
   // ---------- exam ----------
-  function startExam() {
-    const ids = shuffle(pool(scope).map(q => q.id)).slice(0, Math.min(EXAM_SIZE, pool(scope).length));
-    exam = { ids, idx: 0, score: 0, missed: [] };
+  function startExam(size) {
+    const p = pool(scope);
+    const ids = shuffle(p.map(q => q.id)).slice(0, Math.min(size || EXAM_SIZE, p.length));
+    exam = { ids, idx: 0, score: 0, missed: [], sec: {} };
     current = null;
     showQuestion(byId[ids[0]]);
   }
@@ -303,28 +308,34 @@ footer { color: var(--muted); font-size: 0.8rem; }
     save();
     const pct = Math.round(100 * exam.score / total);
     const missed = exam.missed.map(id => byId[id]);
+    const sec = exam.sec;
+    const rows = SECTIONS.filter(s => sec[s.key]).map(s =>
+      '<tr><td>' + esc(s.title) + '</td><td class="num">' + sec[s.key].r + ' / ' + sec[s.key].t + '</td><td>' +
+      barHtml({ right: sec[s.key].r, wrong: sec[s.key].t - sec[s.key].r, total: sec[s.key].t }) + '</td></tr>').join("");
     const card = $("card");
     card.innerHTML =
       '<span class="label">Exam result · ' + esc(scope === "all" ? "Comprehensive" : secTitle[scope]) + '</span>' +
       '<div class="score">' + exam.score + ' / ' + total + ' <span class="hint">(' + pct + '%)</span></div>' +
+      '<div class="tablewrap"><table><thead><tr><th>Section</th><th>Score</th><th>Result</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       (missed.length ? '<p style="margin:0">Missed questions are now in your Wrong bucket. Practice mode will bring them back.</p>' +
         '<ol class="list">' + missed.map(q => '<li>' + esc(q.q) + '<span>Correct: ' + esc(q.options[0]) + '</span></li>').join("") + '</ol>'
         : '<p style="margin:0">No mistakes in this exam.</p>') +
       '<div class="actions"><button class="btn" id="again">Start another exam</button><button class="btn ghost" id="to-practice">Back to practice</button></div>';
     exam = null; current = null;
-    $("again").onclick = startExam;
+    $("again").onclick = examIntro;
     $("to-practice").onclick = () => setMode("practice");
     renderStats();
   }
   function examIntro() {
-    const n = Math.min(EXAM_SIZE, pool(scope).length);
+    const total = pool(scope).length;
+    const sizes = [20, 50, total].filter((n, i, a) => n <= total && a.indexOf(n) === i);
     $("card").innerHTML =
       '<span class="label">Exam · ' + esc(scope === "all" ? "Comprehensive" : secTitle[scope]) + '</span>' +
-      '<p class="qtext">' + n + ' random questions, each asked once. You see the explanation after every answer and your score at the end.</p>' +
+      '<p class="qtext">Choose the exam length. Each question is asked once. You see the explanation after every answer and your score per section at the end.</p>' +
       '<p class="hint" style="margin:0">Mistakes go to the Wrong bucket, so Practice mode repeats them later.</p>' +
-      '<div class="actions"><button class="btn" id="start-exam">Start exam</button></div>';
-    $("start-exam").onclick = startExam;
-    $("start-exam").focus();
+      '<div class="row">' + sizes.map(n => '<button class="btn' + (n === total ? '' : ' ghost') + '" data-size="' + n + '">' +
+        (n === total ? 'All ' + n + ' questions' : n + ' questions') + '</button>').join("") + '</div>';
+    $("card").querySelectorAll("[data-size]").forEach(b => b.onclick = () => startExam(Number(b.dataset.size)));
   }
 
   // ---------- rendering ----------
@@ -416,7 +427,7 @@ footer { color: var(--muted); font-size: 0.8rem; }
     mode = m; exam = null; current = null;
     $("mode-practice").setAttribute("aria-pressed", m === "practice");
     $("mode-exam").setAttribute("aria-pressed", m === "exam");
-    $("mode-hint").textContent = m === "practice" ? "Adaptive: wrong answers repeat until correct." : "Fixed set of up to " + EXAM_SIZE + " questions, scored at the end.";
+    $("mode-hint").textContent = m === "practice" ? "Adaptive: wrong answers repeat until correct." : "Each question once: 20, 50 or all of them, scored per section.";
     renderAll(true);
   }
 

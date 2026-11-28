@@ -1,0 +1,1894 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Data Ecosystems Drill</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: single study column; summary (scope + buckets) above the question card, details below. */
+:root {
+  --bg: #f3f5f7;
+  --surface: #ffffff;
+  --fg: #16202b;
+  --muted: #5b6876;
+  --line: #d9dfe5;
+  --accent: #1f6f8b;
+  --accent-soft: #e2eff4;
+  --good: #1d7a46;
+  --good-soft: #e3f3e9;
+  --bad: #b3372b;
+  --bad-soft: #f8e5e2;
+  --new: #8a96a3;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f151b; --surface: #17212a; --fg: #e4eaf0; --muted: #98a6b4; --line: #2a3844;
+    --accent: #5fb3d1; --accent-soft: #18323d; --good: #5cc98a; --good-soft: #15301f;
+    --bad: #ef8a7e; --bad-soft: #3a1d1a; --new: #6f7d8b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f151b; --surface: #17212a; --fg: #e4eaf0; --muted: #98a6b4; --line: #2a3844;
+  --accent: #5fb3d1; --accent-soft: #18323d; --good: #5cc98a; --good-soft: #15301f;
+  --bad: #ef8a7e; --bad-soft: #3a1d1a; --new: #6f7d8b; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px;
+}
+.wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+header { display: flex; flex-direction: column; gap: 4px; }
+h1 { font-size: 1.45rem; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0; font-size: 0.92rem; }
+.label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip {
+  border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px;
+  padding: 6px 12px; font: inherit; font-size: 0.86rem; cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.chip:focus-visible, .opt:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: var(--surface); color: var(--fg); padding: 6px 14px; font: inherit; font-size: 0.86rem; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.buckets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.bucket { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.bucket b { font-size: 1.4rem; font-variant-numeric: tabular-nums; font-family: var(--font-mono); font-weight: 500; }
+.bucket.good b { color: var(--good); } .bucket.bad b { color: var(--bad); } .bucket.new b { color: var(--muted); }
+.bar { height: 8px; border-radius: 99px; overflow: hidden; display: flex; background: var(--line); }
+.bar i { display: block; height: 100%; }
+.bar .g { background: var(--good); } .bar .b { background: var(--bad); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.qmeta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.tag { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 2px 8px; }
+.tag.again { color: var(--bad); background: var(--bad-soft); }
+.qtext { font-size: 1.08rem; font-weight: 600; margin: 0; text-wrap: pretty; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; text-align: left;
+  border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 10px;
+  padding: 10px 12px; font: inherit; cursor: pointer;
+}
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt .k { font-family: var(--font-mono); font-size: 0.8rem; border: 1px solid var(--line); border-radius: 6px; text-align: center; line-height: 22px; height: 24px; color: var(--muted); }
+.opt.is-right { border-color: var(--good); background: var(--good-soft); }
+.opt.is-right .k { border-color: var(--good); color: var(--good); }
+.opt.is-wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt.is-wrong .k { border-color: var(--bad); color: var(--bad); }
+.opt:disabled { cursor: default; }
+.feedback { border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.feedback.ok { background: var(--good-soft); } .feedback.no { background: var(--bad-soft); }
+.feedback strong { font-size: 0.95rem; }
+.feedback.ok strong { color: var(--good); } .feedback.no strong { color: var(--bad); }
+.feedback p { margin: 0; }
+.actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn { border: 1px solid var(--accent); background: var(--accent); color: var(--surface); border-radius: 8px; padding: 8px 16px; font: inherit; font-weight: 600; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.danger { border-color: var(--bad); background: var(--bad); }
+.hint { color: var(--muted); font-size: 0.8rem; }
+.banner { border: 1px solid var(--good); background: var(--good-soft); border-radius: 10px; padding: 10px 14px; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+summary { cursor: pointer; font-weight: 600; }
+.list { margin: 10px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+.list li span { display: block; color: var(--muted); font-size: 0.86rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.tablewrap { overflow-x: auto; margin-top: 10px; }
+th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td .bar { min-width: 90px; }
+.score { font-family: var(--font-mono); font-size: 2.2rem; font-weight: 500; }
+footer { color: var(--muted); font-size: 0.8rem; }
+@media (max-width: 480px) { .buckets { gap: 6px; } .bucket { padding: 8px; } .card { padding: 16px; } }
+@media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .12s, background .12s; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Data Ecosystems Drill</h1>
+    <p class="sub">Interview prep for Software Engineer Datenökosysteme. Wrong answers come back until you get them right; mastered ones return now and then for review.</p>
+  </header>
+
+  <section class="row" aria-label="Mode">
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mode-practice" aria-pressed="true">Practice</button>
+      <button id="mode-exam" aria-pressed="false">Exam</button>
+    </div>
+    <span class="hint" id="mode-hint">Adaptive: wrong answers repeat until correct.</span>
+  </section>
+
+  <section aria-label="Scope" style="display:flex;flex-direction:column;gap:6px">
+    <span class="label">Scope</span>
+    <div class="row" id="scopes"></div>
+  </section>
+
+  <section class="buckets" aria-label="Progress in this scope">
+    <div class="bucket good"><span class="label">Correct</span><b id="n-right">0</b></div>
+    <div class="bucket bad"><span class="label">Wrong</span><b id="n-wrong">0</b></div>
+    <div class="bucket new"><span class="label">Not seen</span><b id="n-new">0</b></div>
+  </section>
+  <div class="bar" id="scope-bar" aria-hidden="true"><i class="g"></i><i class="b"></i></div>
+
+  <div id="mastered" class="banner" hidden>Every question in this scope is in the Correct bucket. Practice keeps mixing them in for review, or switch to Exam to test yourself.</div>
+
+  <section class="card" id="card" aria-live="polite"></section>
+
+  <details id="wrong-box">
+    <summary>Wrong bucket (<span id="wrong-count">0</span>)</summary>
+    <ol class="list" id="wrong-list"></ol>
+  </details>
+
+  <details>
+    <summary>Progress by section</summary>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Section</th><th>Correct</th><th>Wrong</th><th>Not seen</th><th>Progress</th></tr></thead>
+      <tbody id="section-table"></tbody>
+    </table></div>
+  </details>
+
+  <details>
+    <summary>Exam history</summary>
+    <ol class="list" id="exam-history"></ol>
+  </details>
+
+  <details>
+    <summary>Settings</summary>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
+      <p class="hint" id="store-status" style="margin:0">Saving progress in this browser.</p>
+      <div class="row" id="reset-row"><button class="btn ghost" id="reset">Reset all progress</button></div>
+      <div class="row" id="reset-confirm" hidden>
+        <span>Clear every answer and exam result?</span>
+        <button class="btn danger" id="reset-yes">Yes, reset</button>
+        <button class="btn ghost" id="reset-no">Cancel</button>
+      </div>
+    </div>
+  </details>
+
+  <footer>Keys: 1–4 or A–D to answer, Enter for the next question.</footer>
+</div>
+
+<script>
+// Question bank for the Data Ecosystems Drill.
+// Format: options[0] is ALWAYS the correct answer (the page and build.js shuffle them).
+// To add a lesson: add a section to QUIZ_SECTIONS and questions with that section key,
+// then run `node build.js` to regenerate exam.html and the Markdown exams.
+
+window.QUIZ_SECTIONS = [
+  { key: "context", title: "The Role & Research", lesson: "Job ad 86134, AI Spaces paper, ISST open-source context" },
+  { key: "data", title: "Data, Information & Models", lesson: "Data vs information, DIKW, information model vs data model, serialization" },
+  { key: "schema", title: "Data Models in Practice", lesson: "Types, keys, relations, constraints, metadata (PostgreSQL + Pydantic)" },
+  { key: "network", title: "Networks & Protocols", lesson: "Protocol definition, TCP/IP layers, TCP vs UDP, handshakes, TLS, encapsulation" },
+  { key: "http", title: "HTTP, APIs & REST", lesson: "Requests, methods, idempotency, status codes, API, OpenAPI, REST" },
+  { key: "dataspace", title: "Data Spaces, DSP & EDC", lesson: "Sovereignty, roles, Dataspace Protocol, identity (DCP), policies (ODRL), EDC architecture" },
+  { key: "edc", title: "EDC in Practice", lesson: "Real run of the EDC samples: Management API calls, states, EDR, data plane, policy enforcement" },
+  { key: "agents", title: "LLMs, Agents, MCP & RAG", lesson: "LLM basics, tool calling, agent loop, guardrails, MCP, RAG pipeline" }
+];
+
+window.QUIZ_QUESTIONS = [
+  // ───────────── The Role & Research ─────────────
+  { id: "c1", s: "context",
+    q: "According to the official job ad (86134), which programming languages are asked for?",
+    options: [
+      "Python and/or Java",
+      "Python and Java, both mandatory",
+      "Java and Kotlin",
+      "Python and C++"],
+    e: "The ad says: \"Erfahrung mit einer oder mehreren Programmiersprachen, insbesondere Python und/oder Java\". Python alone can be enough." },
+  { id: "c2", s: "context",
+    q: "Which task is listed FIRST in the job ad?",
+    options: [
+      "AI technologies & software architecture: working with AI agents and designing concepts, information models and architectures for data ecosystems",
+      "Project management & acquisition: writing funding proposals, planning budgets and coordinating the consortium partners of publicly funded projects",
+      "Operations & infrastructure: running the institute's Kubernetes clusters, monitoring connectors in production and handling on-call incidents",
+      "Machine learning research: training foundation models on industrial data sets and publishing benchmark results at AI conferences"],
+    e: "\"KI-Technologien & Softwarearchitektur: Du beschäftigst Dich mit aktuellen Technologien rund um KI-Agenten und entwickelst technische Konzepte, Informationsmodelle, Architekturen ...\"" },
+  { id: "c3", s: "context",
+    q: "What does the 'Open Source' task in the ad include besides developing open-source software?",
+    options: [
+      "Contributing to international standards for sovereign data exchange and AI-based applications",
+      "Selling commercial licences and support contracts for software developed at the institute",
+      "Auditing the open-source dependencies of industry partners for licence compliance problems",
+      "Translating the documentation of existing open-source projects into German for local partners"],
+    e: "\"... wirkst an internationalen Standards für den souveränen Datenaustausch und KI-basierte Anwendungen mit.\" In practice this points to Eclipse projects such as EDC and the Dataspace Protocol (our inference)." },
+  { id: "c4", s: "context",
+    q: "Which requirement is only 'ideally' (nice to have) in the ad?",
+    options: [
+      "Container, cloud or DevOps knowledge",
+      "A Master's or Diplom degree",
+      "Very good German and English",
+      "Software development experience"],
+    e: "\"Idealerweise Kenntnisse in Container-, Cloud- oder DevOps-Technologien\". The others are core requirements." },
+  { id: "c5", s: "context",
+    q: "Which statement matches the contract terms in the ad?",
+    options: [
+      "39 hours/week, initially limited to 2 years, part-time possible, pay according to TVöD",
+      "40 hours/week, permanent from the first day, part-time not possible, pay according to TV-L",
+      "39 hours/week, initially limited to 3 years, part-time possible, pay group E13 guaranteed",
+      "38.5 hours/week, initially limited to 2 years, full-time only, salary individually negotiated"],
+    e: "\"Die wöchentliche Arbeitszeit beträgt 39 Stunden. Die Stelle ist zunächst auf 2 Jahre befristet und kann auch in Teilzeit besetzt werden ... TVöD.\" No pay group is stated." },
+  { id: "c6", s: "context",
+    q: "Which are the three patterns of cross-organizational AI collaboration in the 'AI Spaces' paper?",
+    options: [
+      "Collaborative model development (federated learning), inter-organizational model inference (e.g. F-RAG), autonomous agent collaboration",
+      "Centralized model training in a shared data lake, batch inference in the cloud, and human-in-the-loop review of all results before they are released",
+      "Data marketplaces (selling datasets), model marketplaces (selling models), and agent marketplaces (selling agent services)",
+      "Supervised model development, unsupervised inter-organizational clustering, and reinforcement learning between agents"],
+    e: "Management Summary of the paper: collaborative model development, inter-organizational model inference, autonomous agent collaboration." },
+  { id: "c7", s: "context",
+    q: "Which three institutional conditions does 'AI Spaces' name for sustainable operation?",
+    options: [
+      "Incentive design, technology standardization, quality management (AI Bill of Materials)",
+      "Central data storage, a single identity provider, and mandatory use of one foundation model",
+      "Regulatory approval (AI Act), public funding, and an open-source licence for all models",
+      "Encryption in transit, encryption at rest, and regular penetration tests of all connectors"],
+    e: "The paper: incentive design, technology standardization (agent protocols, semantics, policy languages, identity), quality management centred on the AI BOM." },
+  { id: "c8", s: "context",
+    q: "What does section 6.1 of 'AI Spaces' say about MCP (Model Context Protocol)?",
+    options: [
+      "It is effective for designing next-generation connectors that let AI agents and LLMs access data spaces at reasoning time",
+      "It should replace the Dataspace Protocol, because agents cannot take part in contract negotiations with connectors",
+      "It is unsuitable for data spaces, because it offers no way for a model to call external data sources at reasoning time or at any other time",
+      "It is the aggregation protocol used in federated learning to combine model updates from several organizations"],
+    e: "\"Leveraging MCP is effective in designing such connectors ... enabling flexible connectivity between AI systems and Data Spaces.\"" },
+  { id: "c9", s: "context",
+    q: "Which statement about the 'AI Spaces' paper is correct?",
+    options: [
+      "It is a joint whitepaper by Fraunhofer ISST, Fujitsu and the University of Tokyo",
+      "It is a technical specification published by the Eclipse Dataspace Working Group",
+      "It is a single-author doctoral thesis submitted at the Technical University of Dortmund",
+      "It is the user manual of a commercial product sold jointly by Fujitsu and Fraunhofer"],
+    e: "Authors: three from Fraunhofer ISST, two from Fujitsu, one from the University of Tokyo. It is a concept/research whitepaper." },
+  { id: "c10", s: "context",
+    q: "In the pharmaceutical supply-chain use case, how does 'Optimization under Incomplete Information' work?",
+    options: [
+      "Agents exchange proposals and responses without disclosing detailed costs or constraints",
+      "Each company uploads its complete cost data to a neutral optimizer that computes the plan",
+      "Carriers publish their prices on a shared ledger and the cheapest offer wins automatically",
+      "One company's agent receives read access to the planning databases of all the others"],
+    e: "The paper: supply-chain-wide solutions \"through proposal–response exchanges without disclosing sensitive information such as detailed costs or constraints\", protected by a Secure Inter-Agent Gateway." },
+  { id: "c11", s: "context",
+    q: "Which open-source projects are central to Fraunhofer ISST's data-space engineering work?",
+    options: [
+      "Eclipse Dataspace Components (EDC), the Dataspace Protocol and the Decentralized Claims Protocol",
+      "Apache Kafka, Apache Flink and the Confluent Schema Registry for streaming between companies and suppliers",
+      "Hyperledger Fabric, Ethereum smart contracts and the InterPlanetary File System for storage",
+      "Keycloak, Open Policy Agent and HashiCorp Vault as a central identity and policy platform"],
+    e: "ISST researchers are committers in Eclipse EDC and DCP and active in the Eclipse Dataspace Working Group that maintains the Dataspace Protocol." },
+  { id: "c12", s: "context",
+    q: "Which four use cases does the 'AI Spaces' paper present?",
+    options: [
+      "Automated delivery adjustment in (pharmaceutical) supply chains, new product development, healthcare, and next-generation smart buildings",
+      "Autonomous driving in mixed traffic, predictive maintenance of wind turbines, fraud detection in banking, and precision farming for small farms",
+      "Customer service chatbots, automatic translation of contracts, code generation for ERP systems, and marketing analytics",
+      "Energy trading between households, digital product passports for batteries, port logistics, and public administration"],
+    e: "Section 1 of the paper, 1.1 to 1.4." },
+  { id: "c13", s: "context",
+    q: "What is the purpose of the AI Bill of Materials (AI BOM) in 'AI Spaces'?",
+    options: [
+      "To ensure transparency, traceability and auditability of composite AI systems",
+      "To calculate the licence costs of all models and datasets in a system before deployment",
+      "To list the hardware components required for training large AI models",
+      "To replace usage policies and contracts between the participants"],
+    e: "It is the centre of the third condition, quality management." },
+  { id: "c14", s: "context",
+    q: "According to 'AI Spaces', which areas need standardization at the interaction layer?",
+    options: [
+      "Agent communication protocols, semantic frameworks, policy languages, and trust and identity infrastructure",
+      "Programming languages, operating systems, container runtimes, and continuous integration pipelines of all participants",
+      "Model architectures, training hyperparameters, GPU hardware, and the format of model weight files",
+      "Database products, storage formats, query languages, and backup procedures of the participants"],
+    e: "Without interoperability at this layer, the network effects of AI Spaces cannot be realized." },
+  { id: "c15", s: "context",
+    q: "What does 'AI Spaces' say motivates organizations to keep participating (incentive design)?",
+    options: [
+      "Not only financial reward but also non-monetary value: access to shared data, participation in governance, and reputation from visible contributions",
+      "Only direct payment per dataset; the paper argues that non-monetary incentives do not work between competing companies in practice over a longer period of time",
+      "A legal obligation: participants are required by European regulation to share their data and models with all other members",
+      "Free computing resources: the operator of the AI Space provides GPUs to every organization that contributes its data"],
+    e: "Incentive design is the first of the three institutional conditions." },
+  { id: "c16", s: "context",
+    q: "How does the job ad describe the department 'Industrial Data Systems'?",
+    options: [
+      "It researches technologies for sovereign data systems and the intelligent networking of companies",
+      "It operates the institute's data centre and the IT services for all other departments of the institute",
+      "It develops medical information systems and digital health applications for hospitals",
+      "It advises public authorities on smart-city strategies and mobility data platforms"],
+    e: "\"… Abteilung »Industrial Data Systems«, in der wir an wegweisenden Technologien für souveräne Datensysteme und die intelligente Vernetzung von Unternehmen forschen.\"" },
+  { id: "c17", s: "context",
+    q: "What is the difference between the first two collaboration patterns of 'AI Spaces'?",
+    options: [
+      "Collaborative model development improves a model jointly (training, e.g. federated learning); inter-organizational inference lets a model access distributed sovereign data at inference time",
+      "Collaborative model development is done by humans who review each other's models; inter-organizational inference is done by agents that negotiate prices for model usage on a shared marketplace platform",
+      "Collaborative model development shares raw training data in a common data lake; inter-organizational inference shares the trained model weights with all participants",
+      "Collaborative model development is used for language models only; inter-organizational inference is used for image and sensor models in manufacturing"],
+    e: "Training time versus inference time. Federated RAG belongs to the second pattern." },
+
+  // ───────────── Data, Information & Models ─────────────
+  { id: "d1", s: "data",
+    q: "How does ISO/IEC 2382 define 'data'?",
+    options: [
+      "A reinterpretable representation of information in a formalized manner suitable for communication, interpretation, or processing",
+      "Facts that have been processed and placed in context so that they answer who, what, where and when for a human reader of a report",
+      "Any collection of records that is stored in a database management system and can be queried with a formal language",
+      "Knowledge that has been validated by experts and can therefore be used directly as a basis for business decisions"],
+    e: "That is the standard vocabulary definition. 'Processed facts with context' describes information, not data." },
+  { id: "d2", s: "data",
+    q: "'42' alone vs. '42 front brake discs ready to ship in warehouse A at 08:00'. Which is correct?",
+    options: [
+      "The first is data; the second is information because context and meaning were added",
+      "Both are data; information only exists once a human has read and understood a value",
+      "The first is information; the second is knowledge because a time stamp was added",
+      "The first is metadata; the second is data because it contains more than one value"],
+    e: "Data becomes information when context (what, where, when) gives it meaning." },
+  { id: "d3", s: "data",
+    q: "What is the order of the DIKW hierarchy from bottom to top?",
+    options: [
+      "Data → Information → Knowledge → Wisdom",
+      "Information → Data → Knowledge → Wisdom",
+      "Data → Knowledge → Information → Wisdom",
+      "Wisdom → Knowledge → Information → Data"],
+    e: "Data is the base; adding context gives information; understanding and applying it gives knowledge, then wisdom." },
+  { id: "d4", s: "data",
+    q: "According to RFC 3444, what is an information model?",
+    options: [
+      "A conceptual model of objects, attributes, relationships and their meaning, independent of implementation and protocol",
+      "A technology-specific description of tables, columns, data types and constraints for one database product",
+      "A machine-readable list of the endpoints, methods and status codes that a web service offers to its clients over the network",
+      "A statistical model that is trained on documents in order to extract entities and their relationships"],
+    e: "Information models live at the conceptual level; data models are lower-level and implementation/technology-specific." },
+  { id: "d5", s: "data",
+    q: "What is a data model compared to an information model?",
+    options: [
+      "The implementation of the concepts for a specific technology, e.g. tables, columns and types in PostgreSQL",
+      "A more abstract description of the same concepts that leaves out attributes and relationships between the objects",
+      "The documentation of the business processes in which the information is created and used",
+      "A copy of the information model in another natural language, e.g. German instead of English"],
+    e: "Same concepts, concrete technology: tables, columns, types, keys, constraints." },
+  { id: "d6", s: "data",
+    q: "How many data models can implement one information model?",
+    options: [
+      "Many, e.g. PostgreSQL tables, an Excel sheet and a JSON Schema can all implement the same information model",
+      "Exactly one, because the information model already fixes tables, columns and data types unambiguously",
+      "None directly; a data model must first be derived from the API specification, not from the information model",
+      "At most one per organization, because two data models would make the stored data inconsistent"],
+    e: "One meaning, many implementations. That is why organizations can keep different databases yet agree on one shared information model." },
+  { id: "d7", s: "data",
+    q: "Which notation is commonly used to draw an information model?",
+    options: [
+      "UML class diagrams",
+      "tcpdump packet traces",
+      "SQL INSERT statements",
+      "HTTP response headers"],
+    e: "UML class diagrams show classes, attributes, relationships and cardinalities without technology details." },
+  { id: "d8", s: "data",
+    q: "Why are information models often based on standards such as UBL, HL7 FHIR or ISO 3166?",
+    options: [
+      "So that independent organizations share the same definitions and achieve semantic interoperability",
+      "So that every organization is forced to use the same database product and table structure for all their data",
+      "Because using a standard removes the need to validate incoming data against a schema",
+      "Because standards guarantee that data is encrypted while it is exchanged between partners"],
+    e: "Shared definitions (what is a 'customer', 'order', 'patient', 'country code') are the basis of interoperability." },
+  { id: "d9", s: "data",
+    q: "What does 'interoperability' mean in data exchange?",
+    options: [
+      "Systems can not only exchange data but also interpret it with the same meaning",
+      "Both systems are written in the same programming language and use the same database",
+      "Data can be transferred quickly because both systems are in the same data centre",
+      "Each system keeps a full copy of the other system's data and synchronizes it nightly"],
+    e: "Receiving bytes is not enough; both sides must understand them identically (technical, syntactic, semantic, organizational levels)." },
+  { id: "d10", s: "data",
+    q: "What is serialization?",
+    options: [
+      "Converting in-memory data into a byte/text format such as JSON for storage or transmission",
+      "Encrypting data with a session key so that it can be sent safely over a public network",
+      "Assigning a consecutive number to every row so that records can be processed in order",
+      "Splitting a large message into several TCP segments that are reassembled by the receiver"],
+    e: "json.dumps() serializes; json.loads() deserializes. In FastAPI, Pydantic does it automatically." },
+  { id: "d11", s: "data",
+    q: "What does JSON-LD add to plain JSON?",
+    options: [
+      "An @context that links keys to shared vocabulary definitions, so meaning travels with the data",
+      "A binary encoding that makes documents smaller and faster to parse than normal JSON text in a browser",
+      "A digital signature block that proves who created the document and that it is unchanged",
+      "A schema language that defines data types and required fields, replacing JSON Schema"],
+    e: "JSON-LD = JSON + Linked Data. The Dataspace Protocol uses it for its messages." },
+  { id: "d12", s: "data",
+    q: "A receiver gets only the value 42. What are the two ways to make its meaning clear?",
+    options: [
+      "Send the meaning along with the data (self-describing), or agree on the meaning beforehand (a shared information model)",
+      "Send the value twice over different connections, or add a checksum so the receiver can detect transmission errors afterwards",
+      "Encrypt the value with the receiver's public key, or sign it with the sender's private key before sending",
+      "Convert the value to a string before sending, or send it in binary form together with its length in bytes"],
+    e: "In practice both are combined: JSON keys are small labels, and the exact definitions live in an agreed information model." },
+  { id: "d13", s: "data",
+    q: "What are DCAT and ODRL?",
+    options: [
+      "W3C vocabularies (information models) for data catalogs and usage policies, used by the Dataspace Protocol",
+      "Transport protocols standardized by the IETF for moving large datasets and policy files between connectors",
+      "Eclipse projects that implement a catalog server and a policy engine as reusable Java components",
+      "ISO standards for the classification of industrial products and for country and currency codes"],
+    e: "DCAT describes datasets/catalogs; ODRL expresses permissions, prohibitions and duties." },
+  { id: "d14", s: "data",
+    q: "What is deserialization?",
+    options: [
+      "Reconstructing in-memory data from a serialized text or byte format, e.g. json.loads()",
+      "Removing the serial numbers from records before they are sent to another system for processing",
+      "Decrypting a message that was encrypted with the receiver's public key",
+      "Deleting duplicate rows that were created when a request was sent twice"],
+    e: "Serialization and deserialization must use the same format on both sides." },
+
+  // ───────────── Data Models in Practice ─────────────
+  { id: "s1", s: "schema",
+    q: "Which of these is NOT strictly part of a data model, but of the interface (API) specification that exposes it?",
+    options: [
+      "Endpoints such as GET /parts/{id}",
+      "Data types such as NUMERIC(12,2)",
+      "Constraints such as NOT NULL",
+      "Relations and foreign keys"],
+    e: "A data model describes structure: types, relations, constraints, metadata. Endpoints describe how it is accessed and are usually documented together with it in OpenAPI." },
+  { id: "s2", s: "schema",
+    q: "Why use NUMERIC(12,2) instead of FLOAT for money?",
+    options: [
+      "NUMERIC stores exact decimals; FLOAT is binary floating point and introduces rounding errors",
+      "FLOAT cannot store values larger than 32,767, while NUMERIC has no upper limit for amounts",
+      "NUMERIC values are stored encrypted, which is required by accounting rules for money",
+      "FLOAT columns cannot be used in SUM or AVG, so totals could not be calculated at all"],
+    e: "0.1 cannot be represented exactly in binary floating point. Money must be exact." },
+  { id: "s3", s: "schema",
+    q: "Why prefer TIMESTAMPTZ for data exchanged between organizations?",
+    options: [
+      "It represents an absolute point in time with time-zone handling, avoiding CET vs. UTC confusion",
+      "It needs fewer bytes than DATE and therefore reduces the size of messages between partners",
+      "It stores the date only, so partners in different time zones cannot disagree about hours",
+      "It is the only temporal type that can be serialized to JSON without losing information"],
+    e: "Different partners run in different time zones; ambiguous local times cause wrong interpretations." },
+  { id: "s4", s: "schema",
+    q: "What is the PostgreSQL equivalent of a BLOB (binary large object)?",
+    options: [
+      "BYTEA",
+      "BLOB",
+      "BINARYTEXT",
+      "VARBINARY(MAX)"],
+    e: "BLOB is the name in MySQL/Oracle; PostgreSQL uses BYTEA (or large objects)." },
+  { id: "s5", s: "schema",
+    q: "When is a JSONB column appropriate?",
+    options: [
+      "For semi-structured attributes that vary between rows but should still be queryable",
+      "For every attribute, so that no schema has to be designed and changed later on",
+      "For primary and foreign keys, because JSONB values are compared faster than integers",
+      "For amounts of money, because JSONB stores decimal numbers without rounding errors"],
+    e: "Use it selectively; core attributes still belong in typed columns with constraints." },
+  { id: "s6", s: "schema",
+    q: "What does a PRIMARY KEY guarantee?",
+    options: [
+      "Each row is uniquely identifiable: the key is implicitly NOT NULL and UNIQUE",
+      "Values are generated automatically in ascending order without any gaps",
+      "The column references an existing row in another table of the database",
+      "Rows are physically stored on disk in the order of this column's values"],
+    e: "Auto-increment is a separate feature (IDENTITY/SERIAL); referencing is a foreign key." },
+  { id: "s7", s: "schema",
+    q: "What is a FOREIGN KEY?",
+    options: [
+      "A column that references the primary key of another table and enforces referential integrity",
+      "A column whose values are generated automatically and are unique within its own table",
+      "A secret value stored in the database that is used to encrypt columns with personal data",
+      "An index that speeds up queries which sort or filter rows by the values of one column"],
+    e: "Example: purchase_order.customer_id REFERENCES customer(customer_id)." },
+  { id: "s8", s: "schema",
+    q: "What is SERIAL in PostgreSQL?",
+    options: [
+      "A notational shortcut (integer column + sequence + default nextval) that does NOT by itself prevent duplicates",
+      "A constraint that guarantees unique, gap-free numbers even when rows are inserted manually by several users at once",
+      "A foreign-key type that automatically references the primary key of the parent table",
+      "A text type for product serial numbers that validates their format with a check digit"],
+    e: "The docs: not a true type; add PRIMARY KEY or UNIQUE to prevent duplicates. We inserted id=1 twice into a SERIAL column without error." },
+  { id: "s9", s: "schema",
+    q: "Which of these is a constraint?",
+    options: [
+      "CHECK (age >= 18)",
+      "NUMERIC(12,2)",
+      "TIMESTAMPTZ",
+      "VARCHAR(200)"],
+    e: "BIGINT, TIMESTAMPTZ and JSONB are data types. Constraints: NOT NULL, UNIQUE, CHECK, PRIMARY KEY, FOREIGN KEY (and DEFAULT in PostgreSQL's grammar)." },
+  { id: "s10", s: "schema",
+    q: "Surrogate key vs. natural (business) key?",
+    options: [
+      "Surrogate: system-generated without business meaning (customer_id); natural: real-world identifier (VAT ID)",
+      "Surrogate: real-world identifier such as a VAT ID; natural: number generated by the database system automatically",
+      "Surrogate: key that references another table; natural: key that is defined inside its own table",
+      "Surrogate: key made of several columns; natural: key that consists of exactly one column"],
+    e: "Common design: surrogate primary key + UNIQUE constraint on the business key." },
+  { id: "s11", s: "schema",
+    q: "How is a many-to-many relationship implemented in a relational model?",
+    options: [
+      "With a junction table holding two foreign keys (e.g. order_line between purchase_order and product)",
+      "With a foreign key in each of the two tables that points to the primary key of the other table directly",
+      "With a JSONB array column in one table that lists the primary keys of the other table",
+      "With a CHECK constraint that compares the values of both tables whenever a row changes"],
+    e: "order_line(order_id → purchase_order, product_id → product)." },
+  { id: "s12", s: "schema",
+    q: "ON DELETE RESTRICT vs. ON DELETE CASCADE?",
+    options: [
+      "RESTRICT blocks deleting a parent that still has children; CASCADE deletes the children too",
+      "RESTRICT deletes the children first; CASCADE refuses the delete while children exist",
+      "RESTRICT sets the children's foreign key to NULL; CASCADE sets it to the default value",
+      "RESTRICT applies to UPDATE statements only; CASCADE applies to DELETE statements only"],
+    e: "Deleting a customer with orders failed with RESTRICT; deleting an order cascades to its order lines." },
+  { id: "s13", s: "schema",
+    q: "Which definition creates a composite primary key?",
+    options: [
+      "PRIMARY KEY (order_id, line_no)",
+      "order_id SERIAL",
+      "UNIQUE (order_id)",
+      "REFERENCES purchase_order(order_id)"],
+    e: "A composite key uses several columns together as the unique identifier." },
+  { id: "s14", s: "schema",
+    q: "You insert an order with customer_id = 999, but no such customer exists. What happens?",
+    options: [
+      "The insert is rejected with a foreign-key violation",
+      "The order is stored and customer 999 is created automatically",
+      "The order is stored with customer_id NULL",
+      "A warning is logged but the row is stored"],
+    e: "Real output: violates foreign key constraint \"purchase_order_customer_id_fkey\" ... Key (customer_id)=(999) is not present." },
+  { id: "s15", s: "schema",
+    q: "Why can auto-generated IDs (IDENTITY/SERIAL) have gaps?",
+    options: [
+      "Failed or rolled-back inserts still consume sequence values, so never assume IDs are consecutive",
+      "Because the sequence skips numbers on purpose so that identifiers cannot be guessed",
+      "Because UNIQUE constraints remove every identifier that was used in a deleted row",
+      "Because identifiers are generated per connection and connections count in steps of ten to avoid conflicts"],
+    e: "In our test the failed inserts consumed values: the next customer got id 4, not 2." },
+  { id: "s16", s: "schema",
+    q: "Which of these is metadata?",
+    options: [
+      "A column comment, its unit, created_at, source, licence and its mapping to the information model",
+      "The rows of the customer table, because they describe real customers of the company and their orders",
+      "The result set of a SELECT statement, because it is derived from the stored data",
+      "The backup file of the database, because it contains a second copy of all the data"],
+    e: "Metadata = data about data. In data spaces, the DCAT catalog is essentially metadata." },
+  { id: "s17", s: "schema",
+    q: "Where should validation happen in a well-designed service?",
+    options: [
+      "In both places: the API layer (e.g. Pydantic) for early, clear errors and the database constraints as the last line of defence",
+      "Only in the user interface, because validating again in the API and database is redundant work",
+      "Only in the database, because constraints are the single source of truth and APIs should pass data through unchanged to the tables",
+      "Only in the API layer, because database constraints slow down inserts and should be avoided"],
+    e: "Pydantic rejected country 'de', status 'LOST', quantity 0 and 3 decimals before anything reached the database." },
+  { id: "s18", s: "schema",
+    q: "You insert a manual value into a column defined GENERATED ALWAYS AS IDENTITY. What happens?",
+    options: [
+      "Error: cannot insert a non-DEFAULT value (unless OVERRIDING SYSTEM VALUE is used)",
+      "The value is silently replaced by the next sequence value and the insert succeeds",
+      "The value is stored and the sequence continues after it, exactly as with SERIAL",
+      "The column is converted to GENERATED BY DEFAULT and a warning is written to the log"],
+    e: "GENERATED ALWAYS protects the identity column; BY DEFAULT would allow manual values." },
+  { id: "s19", s: "schema",
+    q: "What does DEFAULT do in a column definition?",
+    options: [
+      "It supplies a value when an insert gives none; it does not restrict which values are allowed",
+      "It forbids NULL values, so every insert has to provide a value for the column explicitly every time",
+      "It makes the column's values unique by generating a new one for each row",
+      "It restricts the column to one fixed value that can never be changed later"],
+    e: "PostgreSQL lists it in the column-constraint grammar, but conceptually it sets a value instead of limiting values." },
+  { id: "s20", s: "schema",
+    q: "Which pair are both constraints that implement relations and identity in a relational data model?",
+    options: [
+      "PRIMARY KEY and FOREIGN KEY",
+      "NOT NULL and DEFAULT",
+      "SERIAL and IDENTITY",
+      "CHECK and JSONB"],
+    e: "Relations are expressed with keys; the database enforces them as constraints." },
+
+  // ───────────── Networks & Protocols ─────────────
+  { id: "n1", s: "network",
+    q: "Which three things does a communication protocol define?",
+    options: [
+      "Syntax (message format), semantics (meaning and required reaction) and timing/sequencing",
+      "The programming language, the operating system and the hardware of both endpoints of the connection",
+      "The encryption algorithm, the key length and the certificate authority to be used",
+      "The database schema, the query language and the transaction isolation level"],
+    e: "Format, meaning, order — including what happens on delay, loss or duplication." },
+  { id: "n2", s: "network",
+    q: "What is the order of the TCP/IP model layers from top to bottom?",
+    options: [
+      "Application → Transport → Internet → Link",
+      "Transport → Application → Link → Internet",
+      "Link → Internet → Transport → Application",
+      "Application → Internet → Transport → Link"],
+    e: "HTTP (application) over TCP (transport) over IP (internet) over Ethernet/Wi-Fi (link)." },
+  { id: "n3", s: "network",
+    q: "What are the data units called at transport, internet and link layer?",
+    options: [
+      "Segment, packet, frame",
+      "Frame, segment, packet",
+      "Packet, frame, segment",
+      "Message, message, message"],
+    e: "TCP segment (UDP datagram), IP packet, Ethernet frame." },
+  { id: "n4", s: "network",
+    q: "Which address belongs to which layer?",
+    options: [
+      "Port → transport, IP address → internet, MAC address → link",
+      "MAC address → transport, port → internet, IP address → link",
+      "IP address → transport, MAC address → internet, port → link",
+      "Port → application, IP address → transport, MAC address → internet"],
+    e: "In our capture: 127.0.0.1 (IP), port 8000 (server) and 60514 (client ephemeral port)." },
+  { id: "n5", s: "network",
+    q: "TCP vs. UDP?",
+    options: [
+      "TCP is connection-oriented with ordered, reliable delivery and retransmission; UDP is connectionless without these guarantees",
+      "UDP is connection-oriented with ordered, reliable delivery; TCP is connectionless and may lose or reorder data on the way to the receiver",
+      "TCP encrypts all data by default; UDP sends everything in plain text and therefore needs TLS on top",
+      "TCP is used inside local networks only; UDP is the protocol for traffic that crosses the public internet"],
+    e: "TCP: HTTP/1.1, HTTP/2, databases. UDP: DNS, live media, QUIC (HTTP/3)." },
+  { id: "n6", s: "network",
+    q: "What is the order of the TCP three-way handshake?",
+    options: [
+      "SYN → SYN-ACK → ACK",
+      "ACK → SYN → FIN",
+      "SYN-ACK → SYN → ACK",
+      "FIN → ACK → SYN"],
+    e: "Our capture: [S], [S.], [.] — then data with [P.]." },
+  { id: "n7", s: "network",
+    q: "Client seq = 3156696805 sends 93 bytes. The server replies ack = 3156696898. What does the ack number mean?",
+    options: [
+      "The next byte the server expects; all 93 bytes arrived",
+      "The server received 3,156,696,898 bytes in total",
+      "The server is asking for retransmission",
+      "It is a random security number"],
+    e: "3156696805 + 93 = 3156696898. ACK numbers acknowledge bytes, not packets." },
+  { id: "n8", s: "network",
+    q: "Over what does a typical DNS query travel?",
+    options: [
+      "UDP, port 53",
+      "TCP, port 443",
+      "HTTP, port 80",
+      "TLS, port 8443"],
+    e: "DNS resolves the host name to an IP address before the TCP connection starts (TCP 53 is used for large responses)." },
+  { id: "n9", s: "network",
+    q: "What does a TLS 1.3 handshake achieve?",
+    options: [
+      "Authenticates the server via its certificate and agrees on session keys for encryption and integrity, in one round trip",
+      "Authenticates the client via its password and compresses the HTTP headers, in two round trips for every new connection it opens",
+      "Replaces the TCP handshake and assigns a new IP address to the client for the session",
+      "Proves which company operates the client and which usage policies it has accepted so far"],
+    e: "ClientHello / ServerHello + Certificate + CertificateVerify + Finished. TCP still runs underneath." },
+  { id: "n10", s: "network",
+    q: "What does TLS NOT prove?",
+    options: [
+      "Which organization the peer is, what role it has and what it may do with the data",
+      "That the server controls the private key belonging to the certificate it presented",
+      "That the data has not been modified on its way between client and server",
+      "That third parties on the network cannot read the content of the exchange"],
+    e: "TLS proves control of a domain's certificate. Organizational identity and usage rights need e.g. DCP/Verifiable Credentials and ODRL policies." },
+  { id: "n11", s: "network",
+    q: "What is encapsulation?",
+    options: [
+      "Each layer adds its own header in front of the data from the layer above",
+      "Each layer encrypts the data of the layer above with its own session key",
+      "Each layer compresses the data of the layer above before passing it down",
+      "Each layer splits the data of the layer above into pieces of equal size"],
+    e: "HTTP → TLS record → TCP segment → IP packet → Ethernet frame. The receiver removes them in reverse (decapsulation)." },
+  { id: "n12", s: "network",
+    q: "Which header do routers use to forward a packet?",
+    options: [
+      "The IP header (destination address)",
+      "The HTTP Host header (domain name)",
+      "The TCP header (destination port)",
+      "The Ethernet header (source MAC address)"],
+    e: "Routers do not see HTTP content, especially not when it is encrypted by TLS." },
+  { id: "n13", s: "network",
+    q: "In the TLS capture we searched for the API key and 'Bremsscheibe' in the raw packets. Result and reason?",
+    options: [
+      "0 matches, because TLS encrypted the HTTP content",
+      "Found, because TLS encrypts only headers",
+      "Found, because loopback traffic is never encrypted",
+      "0 matches, because the request failed"],
+    e: "Without TLS both strings were readable in plain text. With TLS 1.3 (AES-256-GCM) nothing was readable." },
+  { id: "n14", s: "network",
+    q: "On what does HTTP/3 run?",
+    options: [
+      "QUIC over UDP",
+      "TCP with TLS 1.2",
+      "Raw IP without transport",
+      "SMTP"],
+    e: "HTTP/1.1 and HTTP/2 use TCP; HTTP/3 uses QUIC, which runs over UDP." },
+  { id: "n15", s: "network",
+    q: "What is the typical MTU of Ethernet?",
+    options: [
+      "1500 bytes",
+      "64 bytes",
+      "65,535 bytes",
+      "1 megabyte"],
+    e: "Larger messages are split by TCP into multiple segments." },
+  { id: "n16", s: "network",
+    q: "In tcpdump output, what do the flags [P.] and [F.] mean?",
+    options: [
+      "[P.] = PSH+ACK (data delivered now); [F.] = FIN+ACK (closing the connection)",
+      "[P.] = packet lost and retransmitted; [F.] = fragment of a larger IP packet",
+      "[P.] = connection paused by the receiver; [F.] = flow control window is full",
+      "[P.] = payload is encrypted with TLS; [F.] = final segment of the handshake"],
+    e: "[S] SYN, [S.] SYN-ACK, [.] ACK, [P.] data push, [F.] FIN." },
+  { id: "n17", s: "network",
+    q: "At which layer does the Dataspace Protocol (DSP) operate?",
+    options: [
+      "Application layer: JSON-LD messages carried over HTTPS",
+      "Transport layer: it replaces TCP with its own handshake",
+      "Internet layer: it routes packets between connectors",
+      "Link layer: it frames data between network cards"],
+    e: "DSP messages such as ContractRequestMessage travel as HTTPS request bodies." },
+  { id: "n18", s: "network",
+    q: "Which pairing of industrial protocol and purpose is correct?",
+    options: [
+      "OPC UA: machine-to-machine communication in industry; MQTT: lightweight publish/subscribe for IoT",
+      "OPC UA: publish/subscribe messaging for web browsers; MQTT: remote procedure calls between databases",
+      "OPC UA: file transfer between office computers; MQTT: e-mail delivery between mail servers",
+      "OPC UA: name resolution in factory networks; MQTT: time synchronization of industrial controllers"],
+    e: "Relevant to industrial data systems (e.g. Factory-X uses OPC UA and the Asset Administration Shell)." },
+  { id: "n19", s: "network",
+    q: "In our capture the client used port 60514 and the server port 8000. Why is the client port different on every run?",
+    options: [
+      "It is an ephemeral port chosen by the operating system for this connection; only the server port is fixed",
+      "It is assigned by the server during the TLS handshake and identifies the session; the server port changes too",
+      "It is derived from the API key in the request, so each client application always gets its own port range",
+      "It is the process id of the client program, which the operating system reuses as the TCP source port"],
+    e: "A TCP connection is identified by source IP, source port, destination IP and destination port." },
+  { id: "n20", s: "network",
+    q: "In which order does the receiving side process an HTTPS request?",
+    options: [
+      "Ethernet frame → IP packet → TCP segments reassembled → TLS decrypted → HTTP parsed → application",
+      "HTTP parsed → TLS decrypted → TCP segments reassembled → IP packet → Ethernet frame → application",
+      "TLS decrypted → Ethernet frame → IP packet → HTTP parsed → TCP segments reassembled → application",
+      "IP packet → Ethernet frame → TLS decrypted → TCP segments reassembled → application → HTTP parsed"],
+    e: "Decapsulation is encapsulation in reverse." },
+
+  // ───────────── HTTP, APIs & REST ─────────────
+  { id: "h1", s: "http",
+    q: "What are the parts of an HTTP request?",
+    options: [
+      "Method, request target (path), headers, body",
+      "Status code, reason phrase, headers, body",
+      "Source port, destination port, sequence number, flags",
+      "Domain name, IP address, certificate, session key"],
+    e: "Status codes belong to responses. IP/MAC/ports belong to lower layers." },
+  { id: "h2", s: "http",
+    q: "Which HTTP methods are idempotent?",
+    options: [
+      "GET, PUT and DELETE",
+      "POST, PUT and PATCH",
+      "GET, POST and DELETE",
+      "Only GET and HEAD"],
+    e: "Repeating PUT 'set quantity to 42' ten times gives the same result. POST creates something new every time." },
+  { id: "h3", s: "http",
+    q: "Why does idempotency matter in practice?",
+    options: [
+      "If a request's outcome is unknown (e.g. network failure), an idempotent request can be safely retried",
+      "Idempotent requests are cached by every proxy, so they are always answered faster than others",
+      "Idempotent requests are encrypted twice, so they may be sent over networks that are not trusted by the organization",
+      "Idempotent requests need no authentication, because repeating them cannot change any data"],
+    e: "Retrying a POST may create a duplicate order; retrying a PUT/DELETE does not change the end state." },
+  { id: "h4", s: "http",
+    q: "401 vs. 403?",
+    options: [
+      "401: the server doesn't know who you are (authentication failed); 403: it knows you but you lack permission (authorization)",
+      "401: you are logged in but lack permission (authorization); 403: the server doesn't know who you are (authentication)",
+      "401: the requested resource does not exist; 403: the resource exists but was moved to another address",
+      "401: the request body is not valid JSON; 403: the JSON is valid but violates the schema of the API"],
+    e: "Our API: no key → 401, wrong key → 403." },
+  { id: "h5", s: "http",
+    q: "You POST a part whose ID already exists. Which status code fits best?",
+    options: [
+      "409 Conflict",
+      "201 Created",
+      "404 Not Found",
+      "500 Internal Server Error"],
+    e: "Our API returned 409 for the duplicate P-200." },
+  { id: "h6", s: "http",
+    q: "FastAPI returns 422 when quantity = \"many\". Why?",
+    options: [
+      "The request is syntactically fine JSON, but its content fails schema validation (quantity must be an integer)",
+      "The request body is not syntactically valid JSON, so the server could not parse it at all and returned an error instead",
+      "The API key in the header is missing, so FastAPI rejects the request before validating it",
+      "The database rejected the insert because of a CHECK constraint on the quantity column"],
+    e: "422 Unprocessable Content: the Pydantic model rejected the value." },
+  { id: "h7", s: "http",
+    q: "What does a status code in the 5xx range mean?",
+    options: [
+      "An error on the server side",
+      "An error caused by the client's request",
+      "A redirect to another address",
+      "A successful request without a body"],
+    e: "2xx success, 3xx redirection, 4xx client error, 5xx server error." },
+  { id: "h8", s: "http",
+    q: "What is an API?",
+    options: [
+      "A contract between software components: what can be requested, in which form, and what comes back",
+      "A database interface that lets applications run SQL statements over a network connection",
+      "A graphical user interface through which people operate a program with mouse and keyboard on a screen",
+      "A network protocol that defines how packets are routed between two software systems"],
+    e: "A Web API is an API over HTTP. The implementation behind it stays hidden." },
+  { id: "h9", s: "http",
+    q: "What is OpenAPI?",
+    options: [
+      "A standard, machine-readable format to describe HTTP APIs (paths, methods, schemas); FastAPI generates it at /docs",
+      "An open-source web framework for Python that is used as a faster alternative to FastAPI",
+      "A public catalogue of free web APIs that anyone can call without registration or API key in advance, sorted by topic",
+      "A security standard that defines how API keys and tokens are issued and validated"],
+    e: "EDC's Management API is also documented with OpenAPI." },
+  { id: "h10", s: "http",
+    q: "What is REST?",
+    options: [
+      "An architectural style defined by Roy Fielding (2000), not a protocol; it typically runs on HTTP",
+      "A protocol standardized by the IETF in RFC 9110 as the successor of HTTP for web services on the internet",
+      "A data format based on JSON that web services use to describe resources and their links",
+      "A Python library for building web services that was the predecessor of FastAPI and Flask"],
+    e: "Principles: client–server, stateless, cacheable, uniform interface, layered system, optional code on demand." },
+  { id: "h11", s: "http",
+    q: "REST API vs. RESTful API?",
+    options: [
+      "Often used interchangeably; strictly, 'RESTful' means all REST constraints are met, which most real APIs only partly do (e.g. no HATEOAS)",
+      "A REST API returns XML and a RESTful API returns JSON; apart from the format they follow the same rules and use the same HTTP methods and status codes",
+      "A REST API is read-only (GET), while a RESTful API also supports writing with POST, PUT and DELETE",
+      "A RESTful API is a REST API that additionally keeps a session for each client on the server side"],
+    e: "Saying this honestly in an interview shows you understand the origin of the term." },
+  { id: "h12", s: "http",
+    q: "Which design follows REST principles?",
+    options: [
+      "DELETE /parts/BS-100",
+      "POST /deletePart?id=BS-100",
+      "GET /deleteAllParts",
+      "POST /parts/BS-100/getQuantity"],
+    e: "The URL names the resource (noun); the HTTP method is the verb." },
+  { id: "h13", s: "http",
+    q: "What does 'stateless' mean in REST?",
+    options: [
+      "Each request carries all information needed (e.g. credentials); the server keeps no session state between requests, which eases horizontal scaling",
+      "The server stores no data permanently; every response is computed from scratch and nothing is written to a database or kept in memory between two requests",
+      "The client may not store responses; every piece of information must be requested again each time it is needed",
+      "Requests carry no credentials; the server recognizes each client by the session that was opened at login"],
+    e: "That is why the API key is sent with every request." },
+  { id: "h14", s: "http",
+    q: "Authentication vs. authorization?",
+    options: [
+      "Authentication: who are you? Authorization: are you allowed to do this?",
+      "Authentication: are you allowed? Authorization: who are you?",
+      "Both mean encryption",
+      "Both are the same"],
+    e: "Data spaces build heavily on both: organizational identity (DCP) and usage rights (policies)." },
+  { id: "h15", s: "http",
+    q: "What does the request header 'Accept: application/json' express?",
+    options: [
+      "The response format the client prefers",
+      "That the request body is JSON",
+      "That the client accepts the terms of use",
+      "That the server must use TLS"],
+    e: "Content-Type describes the body you send; Accept describes what you want back." },
+  { id: "h16", s: "http",
+    q: "Which document standardizes HTTP semantics (methods, status codes)?",
+    options: [
+      "RFC 9110",
+      "RFC 8259",
+      "ISO 3166",
+      "RFC 3444"],
+    e: "RFC 8259 = JSON, ISO 3166 = country codes, RFC 3444 = information vs. data models." },
+  { id: "h17", s: "http",
+    q: "PUT vs. PATCH?",
+    options: [
+      "PUT replaces the whole resource; PATCH changes part of it",
+      "PUT creates a resource; PATCH deletes one",
+      "PUT changes one field; PATCH replaces everything",
+      "PUT is for JSON bodies; PATCH is for XML bodies"],
+    e: "PUT is idempotent by definition; PATCH is not guaranteed to be." },
+  { id: "h18", s: "http",
+    q: "Which HTTP method is 'safe' (does not change server state)?",
+    options: [
+      "GET",
+      "POST",
+      "PUT",
+      "DELETE"],
+    e: "Safe methods are read-only. PUT and DELETE are idempotent but not safe." },
+  { id: "h19", s: "http",
+    q: "Which status code should a successful POST that created a resource return?",
+    options: [
+      "201 Created",
+      "200 OK with an empty body",
+      "204 No Content",
+      "302 Found"],
+    e: "Our API and the DSP endpoints (/negotiations/request, /transfers/request) answered 201." },
+
+  // ───────────── Data Spaces, DSP & EDC ─────────────
+  { id: "ds1", s: "dataspace",
+    q: "How does the IDS Reference Architecture Model define data sovereignty?",
+    options: [
+      "A natural person's or corporate entity's capability of being entirely self-determined with regard to its data",
+      "The legal requirement that all data of European companies must be stored in data centres inside the EU",
+      "A state's exclusive right to access and regulate all data that is produced within its national territory",
+      "The technical guarantee that data is encrypted at rest and in transit with keys held by its owner"],
+    e: "It is about self-determination over one's data: who may use it, for what, under which conditions. Location or encryption alone is not sovereignty." },
+  { id: "ds2", s: "dataspace",
+    q: "What is a dataspace according to the terminology used by the Dataspace Protocol (from ISO/IEC 20151)?",
+    options: [
+      "An environment enabling trusted data sharing between parties, based on an agreed governance framework, policies, semantic models, standardized protocols and services",
+      "A central cloud platform into which all participants upload their data so that it can be queried from one place under a common access control list managed by the operator",
+      "A distributed database that replicates every participant's datasets to all other participants to guarantee availability and consistency",
+      "A public blockchain on which datasets and usage contracts are stored permanently so that every transaction can be verified by anyone"],
+    e: "EDC's documentation adds: there is no 'dataspace software'; at its most basic a dataspace is a context between two participants. Data stays with its owner." },
+  { id: "ds3", s: "dataspace",
+    q: "In DSP terminology, what is a 'Participant Agent'?",
+    options: [
+      "A technical system that acts in the dataspace on behalf of a participant, e.g. a connector or catalog service",
+      "An AI agent based on a large language model that negotiates contracts autonomously for a company without human review",
+      "A human employee who is authorized to sign data-sharing contracts on behalf of the participant",
+      "The neutral organization that registers participants and operates the dataspace's governance"],
+    e: "The word 'agent' predates AI agents here. The interesting research question for this job: what changes when the system acting for a participant is an AI agent?" },
+  { id: "ds4", s: "dataspace",
+    q: "Which three protocols make up the Dataspace Protocol?",
+    options: [
+      "Catalog Protocol, Contract Negotiation Protocol, Transfer Process Protocol",
+      "Identity Protocol, Policy Protocol and Data Plane Signaling Protocol",
+      "Discovery Protocol, Authentication Protocol and Streaming Protocol",
+      "Registration Protocol, Clearing Protocol and Billing Protocol"],
+    e: "Plus a version metadata endpoint at /.well-known/dspace-version." },
+  { id: "ds5", s: "dataspace",
+    q: "Does the Dataspace Protocol itself move the data?",
+    options: [
+      "No. It governs catalog, agreement and the start/end of transfers; the actual data moves over a separate data transfer protocol (data plane)",
+      "Yes. The data is embedded in the ContractAgreementMessage, so that agreement and delivery always happen together in one step for the consumer",
+      "Yes. The Transfer Process Protocol defines its own wire format for files and streams that every connector must implement",
+      "Only partly. Datasets below a size limit travel in protocol messages; larger ones use a separate data transfer protocol"],
+    e: "The spec: 'This specification does not cover the data transfer as such.' Wire protocols can be HTTP, S3, Kafka, etc." },
+  { id: "ds6", s: "dataspace",
+    q: "Which is the short 'happy path' of the DSP contract negotiation state machine?",
+    options: [
+      "REQUESTED → AGREED → VERIFIED → FINALIZED",
+      "OFFERED → STARTED → COMPLETED",
+      "REQUESTED → STARTED → SUSPENDED → COMPLETED",
+      "VERIFIED → AGREED → REQUESTED → FINALIZED"],
+    e: "C: ContractRequestMessage, P: ContractAgreementMessage, C: ContractAgreementVerificationMessage, P: ContractNegotiationEventMessage(FINALIZED). Our trace showed exactly this." },
+  { id: "ds7", s: "dataspace",
+    q: "Who sends the ContractAgreementMessage?",
+    options: [
+      "The provider",
+      "The consumer",
+      "The credential issuer",
+      "Either side"],
+    e: "Only the provider issues the agreement (state AGREED). The consumer then verifies it (VERIFIED) and the provider finalizes (FINALIZED)." },
+  { id: "ds8", s: "dataspace",
+    q: "Provider and consumer disagree about the state of a negotiation. What does the specification require?",
+    options: [
+      "The negotiation must be terminated; a new one may be started",
+      "The provider's state is authoritative and the consumer must adopt it",
+      "Both sides retry the last message until their states match again",
+      "The dataspace authority decides which of the two states is valid"],
+    e: "Both parties must have the same state. TERMINATED is a terminal state; identifiers of a finished negotiation are not reused." },
+  { id: "ds9", s: "dataspace",
+    q: "Why does a ContractRequestMessage carry a callbackAddress?",
+    options: [
+      "DSP is asynchronous: the provider answers later by sending messages to the consumer's callback endpoints",
+      "It is the address of the provider's data plane from which the data will be pulled after the agreement",
+      "It is the address of the credential issuer that the provider contacts to verify the consumer",
+      "It is the address to which the provider sends the invoice once the negotiation is finalized"],
+    e: "The initial POST returns 201 with state REQUESTED; agreement, events and termination arrive later at /:callback/negotiations/:consumerPid/…" },
+  { id: "ds10", s: "dataspace",
+    q: "What are the states of the DSP transfer process?",
+    options: [
+      "REQUESTED, STARTED, SUSPENDED, COMPLETED, TERMINATED",
+      "REQUESTED, OFFERED, ACCEPTED, AGREED, VERIFIED, FINALIZED",
+      "INITIAL, PROVISIONING, RUNNING, DEPROVISIONED",
+      "OPEN, NEGOTIATING, TRANSFERRING, CLOSED, FAILED"],
+    e: "A suspended transfer can be started again. COMPLETED and TERMINATED are terminal." },
+  { id: "ds11", s: "dataspace",
+    q: "What must a TransferRequestMessage reference?",
+    options: [
+      "The agreementId of an existing agreement between this consumer and provider",
+      "The offer id from the catalog, so that a negotiation is started implicitly",
+      "The consumerPid of the negotiation in which the offer was first requested",
+      "The DID of the credential issuer that confirmed the consumer's membership"],
+    e: "No agreement, no transfer. In our test, company D reusing B's agreement id got 400." },
+  { id: "ds12", s: "dataspace",
+    q: "Push vs. pull transfer?",
+    options: [
+      "Push: the provider's data plane sends data to an endpoint given by the consumer. Pull: the consumer fetches from a provider endpoint using the address and token from the TransferStartMessage",
+      "Push: the consumer uploads its request data to the provider. Pull: the provider downloads the consumer's credentials before it releases any data",
+      "Push: used for non-finite data such as streams. Pull: used for finite data such as files; the direction of the connection is the same in both cases, regardless of who operates the endpoint that receives the data",
+      "Push: no agreement is needed because the provider decides to send. Pull: an agreement is needed because the consumer starts the transfer"],
+    e: "Finite vs. non-finite is a separate property: a file ends, a stream or API access continues until one side terminates." },
+  { id: "ds13", s: "dataspace",
+    q: "Control plane vs. data plane?",
+    options: [
+      "Control plane: catalog, negotiation, policies, transfer state. Data plane: executes the actual data transfer",
+      "Control plane: the consumer's side of a transfer. Data plane: the provider's side of the same transfer",
+      "Control plane: the user interface for administrators. Data plane: the database that stores assets and policies",
+      "Control plane: handles identity and credentials. Data plane: handles catalog, negotiation and policies"],
+    e: "They scale separately. In current EDC the data plane is a separate application directed through the Data Plane Signaling protocol." },
+  { id: "ds14", s: "dataspace",
+    q: "EDC Management API vs. DSP (protocol) API?",
+    options: [
+      "Management API: internal REST interface for the organization's own applications, never exposed to the internet. DSP API: the endpoints other connectors call",
+      "Management API: the endpoints that partner companies call to manage their contracts. DSP API: internal interface used only by the connector's own data plane",
+      "Management API: used by consumers to request data. DSP API: used by providers to publish data; both are exposed to the internet in the same way",
+      "Management API: an older version of the protocol kept for compatibility. DSP API: its successor; a connector offers one of the two, never both"],
+    e: "Through the Management API you create assets, policy definitions and contract definitions and start negotiations/transfers." },
+  { id: "ds15", s: "dataspace",
+    q: "In EDC, what does a contract definition do?",
+    options: [
+      "It links a set of assets (assetsSelector) to an access policy and a contract policy",
+      "It stores the signed agreement between provider and consumer after a negotiation",
+      "It defines the data types and required fields of the assets that a provider offers",
+      "It lists the consumers that are allowed to connect, together with their API keys"],
+    e: "Assets, policy definitions and contract definitions are the three things a provider configures; offers in the catalog are generated from them." },
+  { id: "ds16", s: "dataspace",
+    q: "Access policy vs. contract policy in EDC?",
+    options: [
+      "Access policy: who may see/request the offer at all (not shown to the other party). Contract policy: the terms that appear in the offer and become the agreement",
+      "Access policy: applies to the consumer's side of a contract. Contract policy: applies to the provider's side; both are shown in the offer in the catalog for everyone",
+      "Access policy: evaluated only during data transfer. Contract policy: evaluated only when the catalog is generated; neither becomes part of the agreement",
+      "Access policy: written by the dataspace authority for all members. Contract policy: written by the consumer and sent to the provider with the request"],
+    e: "In our scenario 'members-only' was the access policy and 'EU + production-planning' the contract policy." },
+  { id: "ds17", s: "dataspace",
+    q: "Why can two companies get different catalogs from the same provider?",
+    options: [
+      "The catalog is generated per request from the requester's verified credentials and the provider's policies",
+      "The catalog is replicated between regions and some replicas are updated later than others",
+      "Each company's connector filters the full catalog locally according to its own preferences and business rules",
+      "The provider publishes one static catalog per programming language that consumers use"],
+    e: "Our run: B (member, EU) saw 1 dataset; C (no credential) and D (member, US) saw 0." },
+  { id: "ds18", s: "dataspace",
+    q: "What do the three roles Issuer, Holder and Verifier mean for verifiable credentials?",
+    options: [
+      "Issuer signs a credential about the holder; the holder stores and presents it; the verifier checks signature and decides whether to accept it",
+      "Issuer stores the data; the holder transfers it to the verifier; the verifier confirms receipt and deletes its copy afterwards",
+      "Issuer is the data consumer; the holder is the data provider; the verifier is the data plane that checks tokens on every request that it receives",
+      "Issuer, holder and verifier are three replicas of one central identity provider that must agree before a login is accepted"],
+    e: "DCP is based on this model. The verifier decides which issuers (trust anchors) it trusts." },
+  { id: "ds19", s: "dataspace",
+    q: "In DCP, what is a Self-Issued ID Token?",
+    options: [
+      "A JWT signed by the participant itself, with iss = sub = its DID, an audience, expiry and a jti against replay",
+      "A password issued by the dataspace authority that the participant sends in the Authorization header of each request",
+      "A TLS client certificate that identifies the connector's server by its domain name and public key",
+      "An opaque token created by the provider's data plane that gives access to one running transfer"],
+    e: "The verifier resolves the DID document to get the public key and checks signature, aud, exp and jti. Our test: wrong key → 401, same token twice → 401." },
+  { id: "ds20", s: "dataspace",
+    q: "What is a DID (decentralized identifier)?",
+    options: [
+      "An identifier such as did:web:company.example that resolves to a DID document containing public keys and service endpoints",
+      "A number assigned by the dataspace authority that is looked up in a central participant directory to find a company",
+      "A domain name protected by a TLS certificate; the certificate itself contains the participant's credentials",
+      "A random identifier created for each negotiation so that provider and consumer can refer to the same process"],
+    e: "DCP requires the participant ID to be a DID. The DID document also lists the participant's Credential Service endpoint." },
+  { id: "ds21", s: "dataspace",
+    q: "Which elements make up an ODRL rule as used in DSP offers?",
+    options: [
+      "A rule type (permission, prohibition or duty) with an action and optional constraints (leftOperand, operator, rightOperand)",
+      "A table name, a column name and a comparison value, combined into a WHERE clause that filters the dataset before it is transferred",
+      "A subject (user), a role and a list of HTTP methods the role may call on the provider's endpoints",
+      "A source address, a destination address and a port range for which the connection is allowed or denied"],
+    e: "Example: permission / action 'use' / constraint Region eq EU. Policy types in DSP: Offer and Agreement." },
+  { id: "ds22", s: "dataspace",
+    q: "A policy says 'use only for production planning'. What can the provider's connector technically guarantee after the data has been delivered?",
+    options: [
+      "Not much by itself: usage after delivery relies on enforcement in the consumer's systems, contracts, audits and trust",
+      "Everything: the connector can remotely delete the data as soon as the consumer uses it for another purpose",
+      "Compliance is certain, because the consumer's connector refuses to pass data to any other application",
+      "Nothing at all, not even access control; policies in data spaces are documentation without technical effect"],
+    e: "Access control (before release) is technically enforceable by the provider. Usage control (after release) is the hard, open problem — the topic of policy-enforcement research in dataspaces." },
+  { id: "ds23", s: "dataspace",
+    q: "What do the Federated Catalog and the Identity Hub do in EDC?",
+    options: [
+      "Federated Catalog: crawls and caches other participants' catalogs. Identity Hub: stores and presents verifiable credentials (DCP)",
+      "Federated Catalog: trains a shared model on all participants' catalogs. Identity Hub: issues credentials to members of the dataspace",
+      "Federated Catalog: stores the participants' datasets centrally. Identity Hub: stores their passwords and API keys",
+      "Federated Catalog: executes transfers between several providers. Identity Hub: resolves domain names of connectors"],
+    e: "Together with the control plane and data plane they are the key EDC components." },
+  { id: "ds24", s: "dataspace",
+    q: "EDC's documentation advises against modelling each of a million parts as its own asset. Why?",
+    options: [
+      "Each asset needs at least one contract negotiation and transfer process; model one asset (e.g. an API) for the whole set instead",
+      "The Management API accepts at most ten thousand assets per connector, so larger sets cannot be registered at all in one connector",
+      "Every asset must be described by its own information model, which would have to be standardized a million times",
+      "Catalog requests would then return the data of all parts, which would reveal confidential stock levels"],
+    e: "Granularity is a design decision: model assets so that few negotiations and transfers are needed." },
+  { id: "ds25", s: "dataspace",
+    q: "What is the Policy Monitor in EDC for?",
+    options: [
+      "Re-checking policies during long-running (non-finite) transfers and stopping them when the policy is no longer satisfied",
+      "Checking once, when the catalog is generated, which offers a requesting participant is allowed to see in that provider's catalog",
+      "Showing administrators a dashboard of all policy definitions and the assets they are attached to",
+      "Translating ODRL policies into access rules for the firewall in front of the provider's data plane"],
+    e: "Example: a stream runs for months; when the agreement expires or the partner status is lost, the transfer is terminated. Our data plane re-checked the agreement on every access." },
+  { id: "ds26", s: "dataspace",
+    q: "Which organization maintains EDC, the Dataspace Protocol and DCP today?",
+    options: [
+      "The Eclipse Foundation (Eclipse Dataspace Working Group)",
+      "The World Wide Web Consortium (W3C)",
+      "The International Data Spaces Association (IDSA)",
+      "The Gaia-X Association for Data and Cloud"],
+    e: "DSP versions up to 2024-1 were published by IDSA and then contributed to Eclipse. DCAT, ODRL, DIDs and Verifiable Credentials are W3C standards that these build on." },
+  { id: "ds27", s: "dataspace",
+    q: "How does a verifier find a participant's Credential Service in DCP?",
+    options: [
+      "From a service entry of type 'CredentialService' in the participant's DID document",
+      "From a central registry of Credential Services operated by the dataspace authority",
+      "From the 'service' list of the catalog that the participant's connector publishes",
+      "From the subjectAltName field of the TLS certificate of the participant's connector"],
+    e: "The serviceEndpoint is the base URL of the Credential Service." },
+  { id: "ds28", s: "dataspace",
+    q: "What is the Secure Token Service (STS) in DCP?",
+    options: [
+      "A participant's own service that creates its self-issued ID tokens",
+      "A central login service run by the dataspace authority",
+      "The provider's data plane component that signs EDR tokens",
+      "An issuer's service that signs membership credentials"],
+    e: "Each participant runs (logically) a participant agent, an STS and a Credential Service." },
+  { id: "ds29", s: "dataspace",
+    q: "Why must the 'aud' claim of a self-issued ID token be the verifier's DID?",
+    options: [
+      "So the token is valid only for that one recipient and cannot be reused against another party",
+      "So the verifier can use it as the key for decrypting the credentials inside the token",
+      "So the token can be cached and reused for all participants of the same dataspace",
+      "So the credential issuer knows to which verifier it has to send the presentation"],
+    e: "Together with exp and jti this prevents replay. In our test a token reused a second time was rejected." },
+  { id: "ds30", s: "dataspace",
+    q: "Which statements about a DSP catalog are required by the specification?",
+    options: [
+      "A catalog may contain zero datasets; each dataset must have at least one hasPolicy (offer) and at least one distribution",
+      "A catalog must contain at least one dataset; a dataset may have a policy, and distributions are optional metadata for the dataset",
+      "A catalog is identical for all requesters; each dataset must list its price and the name of its owner",
+      "A catalog contains the data itself; each dataset must have exactly one policy and exactly one distribution"],
+    e: "Zero datasets is normal when the requester's credentials satisfy no offer." },
+  { id: "ds31", s: "dataspace",
+    q: "Which fields must a DSP Agreement contain?",
+    options: [
+      "target (the dataset), assigner, assignee and timestamp, plus the agreed rules",
+      "price, currency, payment terms and the period of notice",
+      "the dataset itself, a checksum and the transfer format",
+      "the consumer's credentials, its API key and its callback address"],
+    e: "Our agreement: target inventory-api, assigner supplier-a, assignee carmaker-b." },
+  { id: "ds32", s: "dataspace",
+    q: "How does a connector announce which DSP versions it supports?",
+    options: [
+      "Through a metadata endpoint ending in /.well-known/dspace-version",
+      "Through a 'version' claim inside its self-issued ID token",
+      "Through an ALPN extension during the TLS handshake",
+      "Through a TXT record in the DNS zone of its domain"],
+    e: "The real EDC run used the versioned path /protocol/2025-1 and protocol id dataspace-protocol-http:2025-1." },
+  { id: "ds33", s: "dataspace",
+    q: "In which three ways is DCP decentralized?",
+    options: [
+      "Self-issued ID tokens, participants manage their own credentials and keys, and multiple trust anchors are possible",
+      "Catalogs, agreements and data are each stored on a different blockchain, so no single ledger holds everything at once",
+      "Three independent identity providers must confirm each login, so a single compromised provider is not enough",
+      "Tokens, credentials and keys are replicated to all participants, so any participant can verify any other one"],
+    e: "No central identity provider is needed, which removes a single point of failure." },
+
+  // ───────────── EDC in Practice ─────────────
+  { id: "e1", s: "edc",
+    q: "In EDC, which three things does a provider create through the Management API before anything appears in its catalog?",
+    options: [
+      "An asset, a policy definition and a contract definition",
+      "A catalog, a negotiation and a transfer process",
+      "A DID document, a credential and an ID token",
+      "A data plane, an EDR and a callback address"],
+    e: "Sample calls: POST /management/v3/assets, /policydefinitions, /contractdefinitions." },
+  { id: "e2", s: "edc",
+    q: "The asset in the sample has a dataAddress with a baseUrl. What is it, and who sees it?",
+    options: [
+      "The location of the actual data in the provider's backend; it is used by the provider's data plane and is not published in the catalog",
+      "The public address of the provider's DSP endpoint; consumers read it from the catalog to start a negotiation for the offered asset there",
+      "The consumer's callback address; the provider's control plane sends agreement and start messages to it",
+      "The address of the consumer's storage; the provider's data plane pushes the data there after the agreement"],
+    e: "The catalog showed only public properties (name, contenttype), the offer and the distributions." },
+  { id: "e3", s: "edc",
+    q: "An offer id in the real catalog was 'MQ==:YXNzZXRJZA==:…'. What does it encode?",
+    options: [
+      "Base64 of the contract definition id ('1'), the asset id ('assetId') and a random UUID",
+      "The consumer's DID, the provider's DID and the expiry date of the offer in the catalog entry",
+      "A hash of the policy, a hash of the dataset and a digital signature",
+      "The protocol version, the transfer format and the data plane's port"],
+    e: "The third part changes between catalog requests, so always use the offer id from a fresh catalog." },
+  { id: "e4", s: "edc",
+    q: "You POST a 'ContractRequest' to the consumer's Management API. What happens on the wire between the connectors?",
+    options: [
+      "The consumer connector sends a DSP ContractRequestMessage to the provider's protocol endpoint and both connectors run the negotiation state machine",
+      "The consumer's Management API forwards the same JSON unchanged to the provider's Management API, which stores the agreement directly for both companies",
+      "Nothing is sent yet; the agreement is created locally and exchanged only when the first transfer for it is started",
+      "The consumer's data plane opens a connection to the provider's data plane, and the two data planes negotiate the contract"],
+    e: "Management API objects are EDC-internal commands; DSP messages are the interoperable protocol. Logs showed 'DSP: Incoming ContractRequestMessage'." },
+  { id: "e5", s: "edc",
+    q: "After starting the negotiation the Management API returned only an id. How do you learn the outcome?",
+    options: [
+      "The negotiation is asynchronous: poll GET …/contractnegotiations/{id} (or subscribe to events) until the state is FINALIZED or TERMINATED",
+      "The outcome is contained in the same HTTP response, because the Management API blocks until the provider has answered with the final agreement",
+      "The provider's Management API must be queried, because only the provider stores the state of a negotiation",
+      "The data plane reports it: a successful negotiation is recognizable by the first data request returning HTTP 200"],
+    e: "Polling showed INITIAL, REQUESTED, FINALIZED, and then a contractAgreementId." },
+  { id: "e6", s: "edc",
+    q: "The connector logs showed states such as REQUESTING, AGREEING, VERIFYING and FINALIZING. What are they?",
+    options: [
+      "EDC-internal intermediate states (a message is being sent and not yet acknowledged); they are not part of the DSP state machine",
+      "Additional states of the DSP specification that every connector must expose to its counterparty during every contract negotiation",
+      "Error states that show a message was rejected and the negotiation will be terminated shortly",
+      "States of the data plane that describe the progress of the data transfer in percent"],
+    e: "DSP defines REQUESTED, OFFERED, ACCEPTED, AGREED, VERIFIED, FINALIZED, TERMINATED." },
+  { id: "e7", s: "edc",
+    q: "Provider and consumer logged different ids for the same negotiation. Why?",
+    options: [
+      "Each side assigns its own process id (consumerPid / providerPid); EDC stores the counterparty's id as correlationId",
+      "The id is hashed with each connector's private key before it is written to the log",
+      "A new id is generated every time the Management API is polled for the current state or when the logs are written to disk",
+      "The provider numbers negotiations per asset and the consumer numbers them per day"],
+    e: "Every DSP message after the first carries both pids so each side can find its own process." },
+  { id: "e8", s: "edc",
+    q: "What is an EDR (Endpoint Data Reference) in a consumer-pull transfer?",
+    options: [
+      "The data address the consumer receives when the transfer starts: the data plane endpoint plus an authorization token",
+      "The signed contract agreement that both connectors store when a negotiation is finalized with the FINALIZED event message",
+      "The catalog entry of a dataset, including its offer and the available distributions",
+      "The report a connector sends to the dataspace authority after each completed transfer"],
+    e: "Real output: endpoint http://localhost:19291/public, authType bearer, authorization eyJ… (a JWT)." },
+  { id: "e9", s: "edc",
+    q: "The EDR token decoded to header {alg: RS256} and payload {iss: provider, aud: consumer, sub: provider, iat, jti}. What does this tell you?",
+    options: [
+      "It is a JWT signed by the provider with an asymmetric key and issued for this consumer; the provider's data plane verifies it on every request",
+      "It is an opaque random string; the data plane looks it up in a table and no cryptography is involved in checking it",
+      "It is a self-issued ID token of the consumer; the consumer signed it and the provider verifies it via the consumer's DID document and its public key",
+      "It is a membership credential from the dataspace authority; it proves that the consumer belongs to the dataspace"],
+    e: "The token is bound to the transfer; when the transfer ends it stops working." },
+  { id: "e10", s: "edc",
+    q: "Which responses did the real EDC data plane give?",
+    options: [
+      "200 with the EDR token, 401 without a token, 403 with a wrong token",
+      "200 with the EDR token, 404 without a token, 500 with a wrong token",
+      "200 in all three cases, because the agreement is checked elsewhere",
+      "201 with the EDR token, 403 without a token, 401 with a wrong token"],
+    e: "Authentication missing → 401; token present but not valid for this transfer → 403." },
+  { id: "e11", s: "edc",
+    q: "With the documented sample asset the final fetch returned 502 'Failed to contact backend service'. What does that mean?",
+    options: [
+      "Negotiation and transfer worked, but the provider's data plane could not reach the asset's backend URL",
+      "The contract policy was not fulfilled, so the provider terminated the negotiation before the transfer",
+      "The EDR token had expired, so the data plane rejected the request and asked for a new transfer",
+      "The consumer's connector was not running, so the provider could not deliver the start message"],
+    e: "The data plane acts as a proxy to the backend named in the asset's dataAddress. With a reachable local backend the same flow returned 200." },
+  { id: "e12", s: "edc",
+    q: "In the policy sample the offer required 'location eq eu'. What happened when the consumer's region was 'us'?",
+    options: [
+      "The negotiation ended TERMINATED: 'Policy in scope contract.negotiation not fulfilled'",
+      "The agreement was created, but the data plane answered every request with 403",
+      "The catalog request failed with 401 because the credential could not be verified",
+      "The negotiation stayed in REQUESTED until a human approved it at the provider"],
+    e: "With region 'eu' the same request reached FINALIZED." },
+  { id: "e13", s: "edc",
+    q: "What is a policy scope in EDC?",
+    options: [
+      "The context in which a policy is evaluated, e.g. catalog, contract.negotiation or transfer.process; functions are registered per scope",
+      "The list of participants to whom a policy definition is visible in the catalog; it is set per contract definition by the provider's administrator",
+      "The time period during which a policy is valid; after it ends, agreements based on the policy are retired",
+      "The set of assets a policy is attached to; it is defined by the assetsSelector of the contract definition"],
+    e: "The same policy can be evaluated at several points with different available information." },
+  { id: "e14", s: "edc",
+    q: "What is a policy function in EDC?",
+    options: [
+      "Code bound to a constraint's leftOperand (e.g. 'location') that evaluates the constraint against the participant's claims",
+      "A stored procedure in the connector's database that filters assets according to the policy's constraints of each offer in the catalog",
+      "A prompt template with which a language model decides whether a participant fulfils a constraint",
+      "A JSON Schema against which every ODRL policy is validated when it is created via the Management API"],
+    e: "Without a function for an operand the engine cannot enforce that constraint. Our Python POLICY_FUNCTIONS table mirrors this idea." },
+  { id: "e15", s: "edc",
+    q: "Which statement about the Management API version is correct for current EDC?",
+    options: [
+      "v3 logs a deprecation notice; v4 is the current version",
+      "v3 is the current version; v4 was withdrawn again",
+      "v1 is the only version; there is no versioning in the path",
+      "v4 is deprecated; v5 is the current version"],
+    e: "The transfer samples we ran used /management/v3 with EDC 0.18.1; the current samples use /management/v4." },
+  { id: "e16", s: "edc",
+    q: "In the provider-push run, what did the consumer put into the transfer request, and how did the transfer end?",
+    options: [
+      "A dataDestination (the consumer's endpoint to push to); the transfer reached COMPLETED after the data was sent",
+      "An EDR token for the provider's public endpoint; the transfer stayed in STARTED until it was terminated",
+      "The consumer's database credentials; the provider wrote the rows directly into the consumer's tables",
+      "Nothing; the provider chose the destination from the consumer's DID document and the transfer was SUSPENDED"],
+    e: "A pushed finite dataset completes; a pull transfer to an API stays STARTED until someone ends it." },
+  { id: "e17", s: "edc",
+    q: "The catalog entry listed two distributions: HttpData-PULL and HttpData-PUSH. What does a distribution express?",
+    options: [
+      "A way the dataset can be obtained (transfer type/format) and the DataService endpoint where negotiation and transfer are started",
+      "A geographic region in which a copy of the dataset is stored, and the legal jurisdiction that applies to it",
+      "A group of consumers to which the dataset has already been delivered, and the agreements under which this happened in the past months",
+      "A version of the dataset with its release date, and the checksum that a consumer uses to verify the download"],
+    e: "The consumer picks one of the offered formats in its transfer request (transferType)." },
+  { id: "e18", s: "edc",
+    q: "How should you honestly describe hands-on EDC experience gained from this preparation?",
+    options: [
+      "'I ran the official samples locally and traced the Management API calls and DSP messages in the logs', not project experience",
+      "'I have operated EDC connectors in production for several partners', because the samples behave like production systems in every respect",
+      "'I am familiar with all EDC extensions and contributed to them', because I read the sample configuration files",
+      "'I have no knowledge of EDC at all', because running samples does not count as any kind of experience"],
+    e: "Interviewers who build these components notice overstated claims immediately; precise, modest statements are credible." },
+
+  // ───────────── LLMs, Agents, MCP & RAG ─────────────
+  { id: "a1", s: "agents",
+    q: "What does a large language model do at its core?",
+    options: [
+      "Given a sequence of tokens, it predicts the next token; text is generated by repeating this",
+      "Given a question, it retrieves the best matching answer from a database of stored facts",
+      "Given a text, it translates it into logical rules and derives the answer by formal reasoning",
+      "Given a prompt, it searches the web and summarizes the pages that it finds most relevant"],
+    e: "Everything else (tools, retrieval, memory) is built around the model by the application." },
+  { id: "a2", s: "agents",
+    q: "What is the context window?",
+    options: [
+      "The maximum amount of tokens (instructions, conversation, documents, tool results) the model can take into account in one request",
+      "The period of time between the model's training cutoff and today, during which its knowledge is out of date and cannot be fully trusted",
+      "The part of the user interface in which the conversation with the model is displayed and can be scrolled",
+      "The number of previous conversations with the same user that the model remembers permanently"],
+    e: "Anything outside the context window does not exist for the model in that request." },
+  { id: "a3", s: "agents",
+    q: "Why can an LLM not answer questions about a company's internal documents by itself?",
+    options: [
+      "Its knowledge comes from training data up to a cutoff; private or newer data must be supplied through the context (retrieval) or tools",
+      "It can, because all documents that exist are part of its training data; it only needs the right prompt to recall them word for word from memory",
+      "Because internal documents are usually written in formats such as PDF, which language models cannot read at all",
+      "Because the model forgets its training data after each request and must be retrained before every new question"],
+    e: "This is the motivation for RAG and tool calling." },
+  { id: "a4", s: "agents",
+    q: "What is a hallucination?",
+    options: [
+      "A fluent, plausible-sounding answer that is not supported by facts or sources",
+      "An answer that is correct but phrased so vaguely that it is useless in practice",
+      "A refusal to answer because the question violates the provider's usage policies",
+      "A timeout that happens when the requested output exceeds the context window"],
+    e: "Mitigations: grounding in retrieved sources, citations, instructions to say 'I don't know', verification by tools." },
+  { id: "a5", s: "agents",
+    q: "In tool calling, who executes the tool?",
+    options: [
+      "The application: the model only outputs a structured request (tool name + JSON arguments), the application runs it and returns the result",
+      "The model: it runs the function inside its own sandbox and returns only the final result to the application as text",
+      "The LLM provider: its servers call the customer's internal systems directly with the credentials stored in the prompt by the application's developer",
+      "The user: the model shows the function call in the chat and the user must copy it into a terminal and run it"],
+    e: "In the Messages API: the response has stop_reason 'tool_use' with tool_use blocks; the app sends back tool_result blocks with matching tool_use_id." },
+  { id: "a6", s: "agents",
+    q: "How does the model know which tools exist and how to call them?",
+    options: [
+      "Each tool is described in the request with a name, a natural-language description and a JSON Schema for its input",
+      "The tools are part of the model's training data, so it already knows every API that it is allowed to use",
+      "The model inspects the application's source code at runtime and discovers the available functions itself",
+      "The application fine-tunes the model on example calls before each conversation so that it learns the tools"],
+    e: "Good descriptions matter: they are the model's only documentation of the tool." },
+  { id: "a7", s: "agents",
+    q: "What is the agent loop?",
+    options: [
+      "Call the model; if it requests tools, execute them and append the results; repeat until the model answers without tool calls",
+      "Send the same prompt to the model several times and keep the answer that occurs most often among all of the collected responses",
+      "Retrain the model on the results of its own answers after every conversation to improve it",
+      "Split a long document into chunks and ask the model the same question about every chunk"],
+    e: "In code: while True → messages.create → if stop_reason == 'end_turn': break → run tools → append tool_result." },
+  { id: "a8", s: "agents",
+    q: "Workflow vs. agent (Anthropic's 'Building effective agents')?",
+    options: [
+      "Workflow: LLMs and tools orchestrated through predefined code paths. Agent: the model decides its own steps and tool usage dynamically",
+      "Workflow: a system without tools that only generates text. Agent: a system that can call tools through a fixed sequence of steps",
+      "Workflow: runs on the provider's servers. Agent: runs on the customer's own infrastructure with its own copy of the model",
+      "Workflow: uses several models that vote on each step. Agent: uses exactly one model for the whole task without any code"],
+    e: "Rule of thumb: use the simplest thing that works; agents trade predictability for flexibility." },
+  { id: "a9", s: "agents",
+    q: "What is prompt injection?",
+    options: [
+      "Instructions hidden in untrusted content (a web page, a document, a tool result) that try to redirect the model's behaviour",
+      "Adding examples and detailed instructions to a prompt in order to improve the quality of the model's answers to a given question",
+      "Inserting retrieved documents into the prompt so that the model can ground its answer in those sources",
+      "Sending many requests in a short time in order to exhaust the rate limit of the model provider"],
+    e: "Therefore: treat tool results and retrieved text as data, and enforce permissions outside the model." },
+  { id: "a10", s: "agents",
+    q: "Where must authorization for an agent's actions be enforced?",
+    options: [
+      "In the tool/service code and policies outside the model, with least privilege and audit logging",
+      "In the system prompt, by instructing the model clearly which actions it must never take",
+      "In the model itself, by fine-tuning it on examples of allowed and forbidden tool calls",
+      "In the user interface, by hiding the buttons for actions the current user may not perform"],
+    e: "Our MCP server refused the price contract in code (agent mandate), regardless of what the model wanted. A prompt is guidance, not a security boundary." },
+  { id: "a11", s: "agents",
+    q: "In our real run, the agent asked for the price list for 'price-benchmarking'. What happened?",
+    options: [
+      "The tool returned 'human approval required' because the agent's mandate does not cover that purpose; the agent reported this instead of misstating the purpose",
+      "The provider terminated the negotiation because the agent's credentials did not include the region EU; the agent retried with another purpose in a second tool call",
+      "The tool delivered the price list because membership was sufficient; the agent then warned that the data must not be used for planning",
+      "The agent refused to call the tool at all because its system prompt forbids price requests; no request reached the MCP server"],
+    e: "The stock request (purpose production-planning) succeeded with an agreement id as provenance. This shows a guardrail in code plus human-in-the-loop." },
+  { id: "a12", s: "agents",
+    q: "What is the Model Context Protocol (MCP)?",
+    options: [
+      "An open protocol, based on JSON-RPC 2.0, that standardizes how AI applications connect to external tools and data sources",
+      "A protocol for exchanging model weights between organizations during federated training, based on gRPC and protocol buffers",
+      "The successor of the Dataspace Protocol that adds contract negotiation between AI agents of different companies",
+      "A file format in which prompts, tool definitions and conversation history are stored so that they can be replayed later"],
+    e: "It connects a model application to tools. It does not define contracts, policies or organizational identity." },
+  { id: "a13", s: "agents",
+    q: "Which three roles does the MCP architecture define?",
+    options: [
+      "Host (the AI application), client (one connection per server, inside the host) and server (exposes tools, resources, prompts)",
+      "Provider (offers tools), consumer (calls tools) and broker (matches providers and consumers of tools at runtime)",
+      "Issuer (signs tool definitions), holder (stores them) and verifier (checks them before the model may call a tool) during a session",
+      "Planner (decomposes the task), executor (runs the tools) and critic (reviews the results before the answer)"],
+    e: "The host enforces security policies and user consent." },
+  { id: "a14", s: "agents",
+    q: "Which primitives can an MCP server expose?",
+    options: [
+      "Tools, resources and prompts",
+      "Assets, policies and contracts",
+      "Tables, views and indexes",
+      "Queues, topics and partitions"],
+    e: "Tools: functions the model may call. Resources: data to read. Prompts: reusable prompt templates." },
+  { id: "a15", s: "agents",
+    q: "Which JSON-RPC methods did we send to our MCP server to discover and use a tool?",
+    options: [
+      "tools/list and tools/call",
+      "GET /tools and POST /run",
+      "catalog/request and transfers/request",
+      "SELECT and INSERT"],
+    e: "tools/list returned name, description and inputSchema; tools/call returned content blocks with the result." },
+  { id: "a16", s: "agents",
+    q: "What does 'AI Spaces' section 6.1 propose, and how did our demo mirror it?",
+    options: [
+      "Next-generation connectors that let agents access data spaces at reasoning time, e.g. via MCP: our MCP server wrapped a connector's catalog, negotiation and transfer",
+      "A central vector database that replaces connectors: our demo copied the supplier's data into the consumer's index before the agent started working on the user's request",
+      "Agents that bypass contract negotiation for speed: our demo let the model call the supplier's backend directly with a stored API key",
+      "Fine-tuning one shared model on all participants' data: our demo trained the model on the supplier's stock levels and prices"],
+    e: "The agent called two tools; identity, policy checks, contract and token handling stayed inside the connector." },
+  { id: "a17", s: "agents",
+    q: "What is RAG (retrieval-augmented generation)?",
+    options: [
+      "Retrieve relevant passages from a document collection at question time and give them to the model as context for a grounded answer",
+      "Retrain the model regularly on new documents so that their content becomes part of its weights and can be recalled without context",
+      "Generate several candidate answers, rank them with a second model and return the highest-ranked one to the user",
+      "Compress long documents into short summaries and store only the summaries so that they fit into the model's context window"],
+    e: "Introduced by Lewis et al. (2020). The model's weights stay unchanged." },
+  { id: "a18", s: "agents",
+    q: "What is the correct order of a basic RAG pipeline?",
+    options: [
+      "Chunk documents → embed → index → (at query time) embed the question → retrieve top-k → build prompt with sources → generate",
+      "Generate a draft answer → chunk the answer → embed the chunks → retrieve documents that match → index them for later",
+      "Embed the question → fine-tune the model on the nearest documents → generate → chunk the answer → build the index",
+      "Index raw documents → build the prompt → generate → embed the answer → retrieve top-k → chunk the result"],
+    e: "The first three steps happen offline (indexing); the rest per question." },
+  { id: "a19", s: "agents",
+    q: "What is an embedding?",
+    options: [
+      "A vector of numbers representing a text so that semantically similar texts lie close together",
+      "A compressed copy of a text that can be decompressed again without any loss of information",
+      "A hyperlink stored in a document that points to the source from which the text was taken",
+      "The identifier under which a chunk is stored in the vector store's primary key index"],
+    e: "Similarity is usually measured with cosine similarity. Our demo used TF-IDF vectors as a simple stand-in for neural embeddings." },
+  { id: "a20", s: "agents",
+    q: "In our RAG run the model said the source 'cuts off after \"Batch 4471 was\"'. What caused this?",
+    options: [
+      "Chunking: the fact was split at a chunk boundary and only the first chunk was retrieved",
+      "Hallucination: the model invented the missing words although the full text was provided",
+      "Permission filter: the second half of the sentence was removed for the engineer role",
+      "Context window: the prompt was too long, so the model could not read its last part"],
+    e: "Chunk size and overlap are real design parameters; bad boundaries lose information." },
+  { id: "a21", s: "agents",
+    q: "When must permission filtering happen in RAG?",
+    options: [
+      "Before retrieved chunks are placed into the model's context",
+      "After the answer is generated, by deleting sentences",
+      "Only when the user complains",
+      "It is not needed if the system prompt says 'keep secrets'"],
+    e: "In our run the buyer role never received the quality report, and the model answered 'I don't know'. Whatever is in the context can leak." },
+  { id: "a22", s: "agents",
+    q: "Which is a sensible set of things to evaluate in a RAG system?",
+    options: [
+      "Retrieval quality (are the right chunks found), groundedness and citation correctness of answers, answer correctness, leakage, latency and cost",
+      "The number of documents in the index, the dimension of the embedding vectors and the size of the model in parameters that is used to generate the answers",
+      "How fluent and confident the answers sound to test readers, measured with a survey after each release",
+      "The training loss of the language model on the indexed documents, measured after each indexing run"],
+    e: "Research roles expect you to say how you would measure that something is better." },
+  { id: "a23", s: "agents",
+    q: "RAG vs. fine-tuning?",
+    options: [
+      "RAG supplies knowledge at query time without changing the model; fine-tuning changes the model's weights through additional training",
+      "RAG changes the model's weights with every retrieved document; fine-tuning supplies knowledge at query time only through the context window",
+      "RAG works only with open-source models; fine-tuning works only with models offered through a commercial API",
+      "RAG and fine-tuning are two names for the same technique; the terms differ only between research communities"],
+    e: "RAG suits changing or access-controlled knowledge, because documents and permissions can be updated without retraining." },
+  { id: "a24", s: "agents",
+    q: "Which components make an LLM application an 'agent'?",
+    options: [
+      "A model, tools, a loop that feeds tool results back, state/memory, and guardrails that limit what it may do",
+      "A model with a very large context window and a long system prompt that describes its role",
+      "A model that was fine-tuned on a company's documents and deployed behind a chat interface",
+      "Several models that answer the same question and a voting step that selects the best answer to show to the user"],
+    e: "The model proposes; the surrounding system executes, remembers and constrains." },
+  { id: "a25", s: "agents",
+    q: "In the Claude Messages API, which stop_reason tells your loop that the model wants a tool to be executed, and which that it is finished?",
+    options: [
+      "\"tool_use\" means execute the requested tools and continue; \"end_turn\" means the model is done",
+      "\"end_turn\" means execute the requested tools and continue; \"tool_use\" means the model is done",
+      "\"max_tokens\" means execute the requested tools; \"stop_sequence\" means the model is done",
+      "\"pause_turn\" means the model is done; \"refusal\" means a tool has to be executed first"],
+    e: "The loop: call the model, if stop_reason is end_turn break, otherwise run the tool_use blocks and append tool_result blocks." },
+  { id: "a26", s: "agents",
+    q: "How does the model know which tool result belongs to which tool call?",
+    options: [
+      "Each tool_result block carries the tool_use_id of the tool_use block it answers",
+      "Tool results must be returned in the alphabetical order of the tool names",
+      "The model compares the content of each result with the arguments it sent",
+      "Only one tool call per response is possible, so there is nothing to match"],
+    e: "The id is generated by the model side (\"toolu_...\") and must be echoed back unchanged." },
+  { id: "a27", s: "agents",
+    q: "In JSON-RPC 2.0 (used by MCP), what distinguishes a notification from a request?",
+    options: [
+      "A notification has no id and gets no response; a request has an id that the response repeats",
+      "A notification is sent by the server and a request by the client; both carry an id and both get a response",
+      "A notification carries an error object instead of a result; otherwise it has the same fields as a request",
+      "A notification is sent over a second connection; a request uses the main connection and blocks it"],
+    e: "In our raw run, notifications/initialized had no id and no reply; initialize, tools/list and tools/call had ids 1 to 4." },
+  { id: "a28", s: "agents",
+    q: "How do MCP and the Dataspace Protocol relate?",
+    options: [
+      "They are complementary: MCP connects an AI application to tools; DSP governs catalog, contracts and transfers between organizations. An MCP server can wrap a connector",
+      "They compete: both define how organizations negotiate contracts, and a system has to choose one of them. MCP is the newer and simpler alternative for new systems built today",
+      "MCP is a profile of DSP for AI use cases: it reuses the catalog and negotiation messages and only adds a message type for tool calls",
+      "DSP runs inside MCP: connectors exchange their catalog and agreement messages as MCP tool calls between two language models"],
+    e: "MCP has no notion of contract negotiation, usage policies or organizational credentials. DSP has no notion of models or tools." },
+  { id: "a29", s: "agents",
+    q: "Our request_data tool returned 'provenance' next to the data. What was in it, and why does it matter?",
+    options: [
+      "The provider's DID, the agreement id and the allowed use, so every answer of the agent can be traced to a source and its usage conditions",
+      "The model's reasoning steps and token usage, so the cost of every answer can be charged to the right department",
+      "The full ID token and the EDR token, so the agent can call the provider's data plane again without the connector in all of its later tool calls",
+      "The names of the employees who approved the contract, so that responsibility is documented for audits"],
+    e: "Traceability is one of the quality goals in 'AI Spaces' (transparency, traceability, auditability)." },
+  { id: "a30", s: "agents",
+    q: "The MCP tool compared the purpose stated by the agent with the purpose in the offer before negotiating. Which kind of control is this?",
+    options: [
+      "Usage control enforced on the consumer side, in code, before its own agent may use the data",
+      "Access control enforced by the provider, based on the consumer's verifiable credentials",
+      "Transport security between the MCP client and the MCP server, comparable to TLS",
+      "Prompt engineering: the tool description asks the model to state a correct purpose"],
+    e: "The provider could not verify 'purpose' from credentials. The consuming organization can still bind its own agent to the agreed purpose." },
+  { id: "a31", s: "agents",
+    q: "Why do chunks overlap in RAG?",
+    options: [
+      "So that a fact which falls on a chunk boundary is still complete in at least one chunk",
+      "So that the same chunk is stored twice and the index survives the loss of one copy",
+      "So that confidential passages are spread over two chunks and cannot be read alone",
+      "So that every chunk has exactly the same number of words as the embedding model needs"],
+    e: "Our chunks had 28 words with 8 words overlap; even so one sentence was cut, which the model noticed." },
+  { id: "a32", s: "agents",
+    q: "What is the main weakness of TF-IDF vectors compared with neural embeddings for retrieval?",
+    options: [
+      "They match shared words, not meaning, so paraphrases and synonyms are missed",
+      "They cannot be compared with cosine similarity, so ranking needs another metric",
+      "They need a GPU for every query, which makes retrieval slow and expensive",
+      "They only work for English texts and fail for German technical documents"],
+    e: "The pipeline is identical; only the vectorizer changes. Neural embeddings place texts with similar meaning close together." },
+  { id: "a33", s: "agents",
+    q: "What does 'top-k retrieval with cosine similarity' mean?",
+    options: [
+      "Compute the angle-based similarity between the question vector and every chunk vector and keep the k most similar chunks",
+      "Train a classifier on k labelled chunks and use it to decide for every chunk whether it is relevant to the question",
+      "Split the question into k keywords and return every chunk that contains all of these keywords at least once",
+      "Sort all chunks by their length and return the k chunks whose length is closest to the length of the question"],
+    e: "In our run k was 2 and the best chunk scored 0.494." }
+];
+
+</script>
+<script>
+(function () {
+  const SECTIONS = window.QUIZ_SECTIONS || [];
+  const QUESTIONS = window.QUIZ_QUESTIONS || [];
+  const byId = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+  const secTitle = Object.fromEntries(SECTIONS.map(s => [s.key, s.title]));
+  const LS_KEY = "data-ecosystems-drill-v1";
+  const EXAM_SIZE = 20;
+
+  let state = { v: 1, turn: 0, q: {}, exams: [] };
+  let scope = "all";
+  let mode = "practice";
+  let current = null;      // {id, order, answered, picked}
+  let exam = null;         // {ids, idx, score, missed}
+  let db = null, docRef = null, writing = false, pendingWrite = false;
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const rand = a => a[Math.floor(Math.random() * a.length)];
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const rec = id => state.q[id] || { s: "n", c: 0, w: 0, t: -99 };
+  const pool = sc => QUESTIONS.filter(q => sc === "all" || q.s === sc);
+
+  // ---------- persistence ----------
+  function loadLocal() {
+    try { const raw = localStorage.getItem(LS_KEY); if (raw) { const s = JSON.parse(raw); if (s && s.q) return s; } } catch (e) {}
+    return null;
+  }
+  function saveLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} }
+  async function saveRemote() {
+    if (!docRef) return;
+    if (writing) { pendingWrite = true; return; }
+    writing = true;
+    try { await docRef.set(JSON.parse(JSON.stringify(state))); }
+    catch (e) { $("store-status").textContent = "Could not save to your account right now; progress is kept in this browser."; }
+    writing = false;
+    if (pendingWrite) { pendingWrite = false; saveRemote(); }
+  }
+  function save() { saveLocal(); saveRemote(); }
+
+  async function connectDb() {
+    try {
+      if (!window.claude || !window.claude.use) return;
+      db = await window.claude.use("db");
+      if (!db) return;
+      docRef = db.doc("progress/main");
+      const snap = await docRef.get();
+      if (snap.exists) {
+        const remote = snap.data();
+        if (remote && remote.q && (remote.turn || 0) >= (state.turn || 0)) {
+          state = JSON.parse(JSON.stringify(remote));
+          if (!Array.isArray(state.exams)) state.exams = [];
+          saveLocal();
+          renderAll(false);
+        } else { saveRemote(); }
+      } else if (state.turn > 0) { saveRemote(); }
+      $("store-status").textContent = "Progress is saved to your Claude account, so it follows you across devices.";
+    } catch (e) {
+      docRef = null;
+      $("store-status").textContent = "Saving progress in this browser only.";
+    }
+  }
+
+  // ---------- picking ----------
+  function oldest(list) { return list.slice().sort((a, b) => rec(a.id).t - rec(b.id).t)[0]; }
+  function pickNext() {
+    const p = pool(scope);
+    const last = current && current.id;
+    const avail = p.length > 1 ? p.filter(q => q.id !== last) : p;
+    const wrong = avail.filter(q => rec(q.id).s === "w");
+    const fresh = avail.filter(q => rec(q.id).s === "n");
+    const right = avail.filter(q => rec(q.id).s === "r");
+    const ripe = wrong.filter(q => state.turn - rec(q.id).t >= 2);
+    const r = Math.random();
+    if (ripe.length && (r < 0.55 || !fresh.length)) return oldest(ripe);
+    if (fresh.length && r < 0.85) return rand(fresh);
+    if (right.length && (r >= 0.85 || !fresh.length)) {
+      const sorted = right.slice().sort((a, b) => rec(a.id).t - rec(b.id).t);
+      return rand(sorted.slice(0, Math.min(3, sorted.length)));
+    }
+    if (fresh.length) return rand(fresh);
+    if (wrong.length) return oldest(wrong);
+    return rand(avail);
+  }
+
+  function showQuestion(q) {
+    current = { id: q.id, order: shuffle([0, 1, 2, 3]), answered: false, picked: null };
+    renderCard();
+  }
+
+  // ---------- answering ----------
+  function answer(slot) {
+    if (!current || current.answered) return;
+    const q = byId[current.id];
+    const optIndex = current.order[slot];
+    const ok = optIndex === 0;
+    const r = Object.assign({}, rec(q.id));
+    if (ok) { r.c++; r.s = "r"; } else { r.w++; r.s = "w"; }
+    r.t = state.turn;
+    state.q[q.id] = r;
+    state.turn++;
+    current.answered = true; current.picked = slot; current.ok = ok;
+    if (exam) {
+      const k = exam.sec[q.s] || (exam.sec[q.s] = { r: 0, t: 0 });
+      k.t++;
+      if (ok) { exam.score++; k.r++; } else exam.missed.push(q.id);
+    }
+    save();
+    renderCard();
+    renderStats();
+    const next = $("next"); if (next) next.focus();
+  }
+
+  function next() {
+    if (mode === "exam") {
+      if (!exam) return;
+      exam.idx++;
+      if (exam.idx >= exam.ids.length) { finishExam(); return; }
+      showQuestion(byId[exam.ids[exam.idx]]);
+    } else {
+      showQuestion(pickNext());
+    }
+  }
+
+  // ---------- exam ----------
+  function startExam(size) {
+    const p = pool(scope);
+    const ids = shuffle(p.map(q => q.id)).slice(0, Math.min(size || EXAM_SIZE, p.length));
+    exam = { ids, idx: 0, score: 0, missed: [], sec: {} };
+    current = null;
+    showQuestion(byId[ids[0]]);
+  }
+  function finishExam() {
+    const total = exam.ids.length;
+    state.exams.push({ at: new Date().toISOString(), scope, score: exam.score, total });
+    if (state.exams.length > 50) state.exams = state.exams.slice(-50);
+    save();
+    const pct = Math.round(100 * exam.score / total);
+    const missed = exam.missed.map(id => byId[id]);
+    const sec = exam.sec;
+    const rows = SECTIONS.filter(s => sec[s.key]).map(s =>
+      '<tr><td>' + esc(s.title) + '</td><td class="num">' + sec[s.key].r + ' / ' + sec[s.key].t + '</td><td>' +
+      barHtml({ right: sec[s.key].r, wrong: sec[s.key].t - sec[s.key].r, total: sec[s.key].t }) + '</td></tr>').join("");
+    const card = $("card");
+    card.innerHTML =
+      '<span class="label">Exam result · ' + esc(scope === "all" ? "Comprehensive" : secTitle[scope]) + '</span>' +
+      '<div class="score">' + exam.score + ' / ' + total + ' <span class="hint">(' + pct + '%)</span></div>' +
+      '<div class="tablewrap"><table><thead><tr><th>Section</th><th>Score</th><th>Result</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      (missed.length ? '<p style="margin:0">Missed questions are now in your Wrong bucket. Practice mode will bring them back.</p>' +
+        '<ol class="list">' + missed.map(q => '<li>' + esc(q.q) + '<span>Correct: ' + esc(q.options[0]) + '</span></li>').join("") + '</ol>'
+        : '<p style="margin:0">No mistakes in this exam.</p>') +
+      '<div class="actions"><button class="btn" id="again">Start another exam</button><button class="btn ghost" id="to-practice">Back to practice</button></div>';
+    exam = null; current = null;
+    $("again").onclick = examIntro;
+    $("to-practice").onclick = () => setMode("practice");
+    renderStats();
+  }
+  function examIntro() {
+    const total = pool(scope).length;
+    const sizes = [20, 50, total].filter((n, i, a) => n <= total && a.indexOf(n) === i);
+    $("card").innerHTML =
+      '<span class="label">Exam · ' + esc(scope === "all" ? "Comprehensive" : secTitle[scope]) + '</span>' +
+      '<p class="qtext">Choose the exam length. Each question is asked once. You see the explanation after every answer and your score per section at the end.</p>' +
+      '<p class="hint" style="margin:0">Mistakes go to the Wrong bucket, so Practice mode repeats them later.</p>' +
+      '<div class="row">' + sizes.map(n => '<button class="btn' + (n === total ? '' : ' ghost') + '" data-size="' + n + '">' +
+        (n === total ? 'All ' + n + ' questions' : n + ' questions') + '</button>').join("") + '</div>';
+    $("card").querySelectorAll("[data-size]").forEach(b => b.onclick = () => startExam(Number(b.dataset.size)));
+  }
+
+  // ---------- rendering ----------
+  function renderCard() {
+    const card = $("card");
+    if (!current) { card.innerHTML = ""; return; }
+    const q = byId[current.id];
+    const r = rec(q.id);
+    const again = !current.answered && r.s === "w";
+    const progress = exam ? '<span class="hint">Question ' + (exam.idx + 1) + ' of ' + exam.ids.length + '</span>' : (again ? '<span class="tag again">Asked again: you missed this one</span>' : '');
+    let html =
+      '<div class="qmeta"><span class="tag">' + esc(secTitle[q.s] || q.s) + '</span>' + progress + '</div>' +
+      '<p class="qtext">' + esc(q.q) + '</p><div class="opts">';
+    current.order.forEach((oi, slot) => {
+      let cls = "opt";
+      if (current.answered) {
+        if (oi === 0) cls += " is-right";
+        else if (slot === current.picked) cls += " is-wrong";
+      }
+      html += '<button class="' + cls + '" data-slot="' + slot + '"' + (current.answered ? " disabled" : "") + '>' +
+        '<span class="k">' + "ABCD"[slot] + '</span><span>' + esc(q.options[oi]) + '</span></button>';
+    });
+    html += '</div>';
+    if (current.answered) {
+      html += '<div class="feedback ' + (current.ok ? "ok" : "no") + '"><strong>' +
+        (current.ok ? "Correct" : "Not quite. It goes to the Wrong bucket and will come back.") + '</strong>' +
+        (current.ok ? "" : '<p>Correct answer: ' + esc(q.options[0]) + '</p>') +
+        '<p>' + esc(q.e) + '</p></div>' +
+        '<div class="actions"><span class="hint">Seen ' + (r.c + r.w) + '×, correct ' + r.c + '×</span>' +
+        '<button class="btn" id="next">' + (exam && exam.idx + 1 >= exam.ids.length ? "See result" : "Next question") + '</button></div>';
+    }
+    card.innerHTML = html;
+    card.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(Number(b.dataset.slot)));
+    const n = $("next"); if (n) n.onclick = next;
+  }
+
+  function counts(sc) {
+    const p = pool(sc); let right = 0, wrong = 0, fresh = 0;
+    p.forEach(q => { const s = rec(q.id).s; if (s === "r") right++; else if (s === "w") wrong++; else fresh++; });
+    return { right, wrong, fresh, total: p.length };
+  }
+  function barHtml(c) {
+    const g = c.total ? 100 * c.right / c.total : 0, b = c.total ? 100 * c.wrong / c.total : 0;
+    return '<div class="bar"><i class="g" style="width:' + g + '%"></i><i class="b" style="width:' + b + '%"></i></div>';
+  }
+  function renderStats() {
+    const c = counts(scope);
+    $("n-right").textContent = c.right; $("n-wrong").textContent = c.wrong; $("n-new").textContent = c.fresh;
+    const bar = $("scope-bar").children;
+    bar[0].style.width = (c.total ? 100 * c.right / c.total : 0) + "%";
+    bar[1].style.width = (c.total ? 100 * c.wrong / c.total : 0) + "%";
+    $("mastered").hidden = !(c.total && c.right === c.total) || mode === "exam";
+
+    const wrongQs = pool(scope).filter(q => rec(q.id).s === "w");
+    $("wrong-count").textContent = wrongQs.length;
+    $("wrong-list").innerHTML = wrongQs.length
+      ? wrongQs.map(q => '<li>' + esc(q.q) + '<span>' + esc(secTitle[q.s]) + ' · missed ' + rec(q.id).w + '×</span></li>').join("")
+      : '<li>Empty. Nothing to repeat in this scope.</li>';
+
+    $("section-table").innerHTML = SECTIONS.map(s => {
+      const k = counts(s.key);
+      return '<tr><td>' + esc(s.title) + '</td><td class="num">' + k.right + '</td><td class="num">' + k.wrong + '</td><td class="num">' + k.fresh + '</td><td>' + barHtml(k) + '</td></tr>';
+    }).join("");
+
+    const ex = state.exams.slice().reverse().slice(0, 15);
+    $("exam-history").innerHTML = ex.length
+      ? ex.map(e => '<li>' + esc(e.scope === "all" ? "Comprehensive" : (secTitle[e.scope] || e.scope)) + ': <b>' + e.score + ' / ' + e.total + '</b><span>' + esc(new Date(e.at).toLocaleString()) + '</span></li>').join("")
+      : '<li>No exams yet.</li>';
+  }
+
+  function renderScopes() {
+    const items = [{ key: "all", title: "Comprehensive" }].concat(SECTIONS);
+    $("scopes").innerHTML = items.map(s => {
+      const c = counts(s.key);
+      return '<button class="chip" data-scope="' + esc(s.key) + '" aria-pressed="' + (s.key === scope) + '">' + esc(s.title) + ' · ' + c.total + '</button>';
+    }).join("");
+    $("scopes").querySelectorAll(".chip").forEach(b => b.onclick = () => setScope(b.dataset.scope));
+  }
+
+  function renderAll(newQuestion) {
+    renderScopes(); renderStats();
+    if (mode === "exam") { if (!exam) examIntro(); else renderCard(); }
+    else if (newQuestion || !current) showQuestion(pickNext());
+    else renderCard();
+  }
+
+  function setScope(s) { scope = s; exam = null; current = null; renderAll(true); }
+  function setMode(m) {
+    mode = m; exam = null; current = null;
+    $("mode-practice").setAttribute("aria-pressed", m === "practice");
+    $("mode-exam").setAttribute("aria-pressed", m === "exam");
+    $("mode-hint").textContent = m === "practice" ? "Adaptive: wrong answers repeat until correct." : "Each question once: 20, 50 or all of them, scored per section.";
+    renderAll(true);
+  }
+
+  $("mode-practice").onclick = () => setMode("practice");
+  $("mode-exam").onclick = () => setMode("exam");
+  $("reset").onclick = () => { $("reset-row").hidden = true; $("reset-confirm").hidden = false; };
+  $("reset-no").onclick = () => { $("reset-row").hidden = false; $("reset-confirm").hidden = true; };
+  $("reset-yes").onclick = () => {
+    state = { v: 1, turn: 0, q: {}, exams: [] }; save();
+    $("reset-row").hidden = false; $("reset-confirm").hidden = true;
+    exam = null; current = null; renderAll(true);
+  };
+
+  document.addEventListener("keydown", e => {
+    if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    const k = e.key.toLowerCase();
+    const map = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 };
+    if (current && !current.answered && k in map) { e.preventDefault(); answer(map[k]); }
+    else if (current && current.answered && e.key === "Enter" && !(e.target && e.target.tagName === "BUTTON")) { e.preventDefault(); next(); }
+  });
+
+  const local = loadLocal();
+  if (local) { state = local; if (!Array.isArray(state.exams)) state.exams = []; }
+  renderAll(true);
+  connectDb();
+})();
+</script>
+</body>
+</html>
