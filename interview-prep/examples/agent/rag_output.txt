@@ -1,0 +1,28 @@
+3 documents -> 7 chunks, vocabulary of 82 terms
+
+--- role = engineer
+  score 0.494  [quality-report-2026-10] In October 2026 the reject rate of brake disc BS-100 rose to 3.1 perce...
+  score 0.302  [spec-BS-100] The front brake disc BS-100 has a diameter of 312 mm and a minimum thi...
+  ANSWER: The BS-100 reject rate rose to 3.1 percent in October 2026 because of porosity in the casting. The affected batch is 4471 [quality-report-2026-10].
+
+The source cuts off after "Batch 4471 was", so I don't know anything more about the batch, such as when it was made or what was done with it. The spec sheet [spec-BS-100] gives the disc's dimensions and material (grey cast iron GG-20) but doesn't explain the higher reject rate.
+
+--- role = buyer
+  score 0.302  [spec-BS-100] The front brake disc BS-100 has a diameter of 312 mm and a minimum thi...
+  score 0.217  [price-agreement] The agreed unit price for brake disc BS-100 is 38.50 EUR for orders ab...
+  ANSWER: I don't know. Neither source says anything about the BS-100 reject rate, what caused it to rise, or which batch is affected.
+
+The sources only cover:
+- **Technical specs:** a 312 mm diameter, a minimum thickness of 22 mm, and grey cast iron GG-20 as the material [spec-BS-100].
+- **Commercial terms:** 38.50 EUR per unit for orders above 500 pieces, valid until 31 December 2026 [price-agreement].
+
+To answer this you'd need sources such as quality inspection reports, reject or scrap logs, batch traceability records, or 8D/root-cause reports for BS-100.
+
+=== prompt sent to the model for role = engineer ===
+Answer the question using only the sources below. Cite the source id in brackets. If the sources do not contain the answer, say that you do not know.
+
+Sources:
+[quality-report-2026-10] In October 2026 the reject rate of brake disc BS-100 rose to 3.1 percent. The main cause was porosity in the casting of batch 4471. Batch 4471 was
+[spec-BS-100] The front brake disc BS-100 has a diameter of 312 mm and a minimum thickness of 22 mm. It is made of grey cast iron GG-20. The disc
+
+Question: Why did the reject rate of BS-100 go up and which batch is affected?

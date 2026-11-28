@@ -1,0 +1,65 @@
+=== 1. Catalog as seen by each company ===
+  B (member, EU)     sees 1 dataset(s)
+  C (no credential)  sees 0 dataset(s)
+  D (member, US)     sees 0 dataset(s)
+{
+  "@id": "inventory-api",
+  "@type": "Dataset",
+  "title": "Brake disc stock levels",
+  "hasPolicy": [
+    {
+      "@id": "offer:cd-1:inventory-api",
+      "@type": "Offer",
+      "permission": [
+        {
+          "action": "use",
+          "constraint": [
+            {
+              "leftOperand": "Region",
+              "operator": "eq",
+              "rightOperand": "EU"
+            },
+            {
+              "leftOperand": "purpose",
+              "operator": "eq",
+              "rightOperand": "production-planning"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "distribution": [
+    {
+      "@type": "Distribution",
+      "format": "HttpData-PULL",
+      "accessService": "urn:service:connector"
+    }
+  ]
+}
+
+=== 2. Company B: negotiation and transfer ===
+  carmaker-b -> supplier-a POST /negotiations/request                                ContractRequestMessage                 201 REQUESTED
+  supplier-a -> carmaker-b POST /:callback/negotiations/:consumerPid/agreement       ContractAgreementMessage               200 AGREED
+  carmaker-b -> supplier-a POST /negotiations/:providerPid/agreement/verification    ContractAgreementVerificationMessage   200 VERIFIED
+  supplier-a -> carmaker-b POST /:callback/negotiations/:consumerPid/events          ContractNegotiationEventMessage        200 FINALIZED
+  carmaker-b -> supplier-a POST /transfers/request                                   TransferRequestMessage                 201 REQUESTED
+  supplier-a -> carmaker-b POST /:callback/transfers/:consumerPid/start              TransferStartMessage                   200 STARTED
+  negotiation state: FINALIZED | transfer state: STARTED
+  agreement: {"@type": "Agreement", "target": "inventory-api", "assigner": "did:web:supplier-a.example", "assignee": "did:web:carmaker-b.example"}
+  data plane GET -> 200 {'BS-100': {'name': 'Bremsscheibe vorne', 'quantity': 42}}
+
+=== 3. Company D (member, US) and company C (no credential) request the offer id directly ===
+  company-d  -> supplier-a POST /negotiations/request                                ContractRequestMessage                 201 REQUESTED
+  supplier-a -> company-d  POST /:callback/negotiations/:consumerPid/termination     ContractNegotiationTerminationMessage  200 TERMINATED
+  D (member, US): negotiation state: TERMINATED | reason: ['Region eq EU (got US)']
+  company-c  -> supplier-a POST /negotiations/request                                ContractRequestMessage                 400 
+  C (no credential): negotiation state: TERMINATED | reason: {'detail': 'unknown offer'}
+
+=== 4. Attacks and failures ===
+  data plane without token        -> 401
+  data plane with made-up token   -> 401
+  ID token signed with wrong key  -> 401 invalid ID token: Signature verification failed
+  same ID token used twice        -> 200 then 401 replayed token
+  D reuses B's agreement id       -> 400 no valid agreement
+  B pulls after provider terminated -> 403 transfer is TERMINATED
