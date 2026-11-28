@@ -1,4 +1,4 @@
-Real run: Claude Code CLI as the agent harness, model claude-opus-5-5, tools from dataspace_mcp_server.py over MCP (stdio).
+Real run: Claude Code CLI as the agent harness with a real language model, tools from dataspace_mcp_server.py over MCP (stdio).
 
 TOOL_USE: mcp__dataspace__search_catalog {} 
 

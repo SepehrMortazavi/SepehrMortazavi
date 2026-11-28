@@ -1,0 +1,4 @@
+round 1: proposal {'north': 40, 'south': 40, 'west': 40} -> north:reject/low, south:accept/high, west:accept/medium
+round 2: proposal {'north': 30, 'south': 50, 'west': 40} -> north:accept/medium, south:accept/high, west:accept/medium
+agreed plan: {'north': 30, 'south': 50, 'west': 40}
+what the shipper never saw: the carriers' capacities (30, 80, 45) and costs (18, 20, 22)

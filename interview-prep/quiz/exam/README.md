@@ -1,6 +1,6 @@
 # Exams
 
-174 four-option questions in English. Every answer is hidden until you open it and comes with a short explanation.
+215 four-option questions in English. Every answer is hidden until you open it and comes with a short explanation.
 
 | # | Section | Questions | Covers |
 |---|---|---|---|
@@ -12,7 +12,9 @@
 | 6 | [Data Spaces, DSP & EDC](06-dataspace.md) | 33 | Sovereignty, roles, Dataspace Protocol, identity (DCP), policies (ODRL), EDC architecture |
 | 7 | [EDC in Practice](07-edc.md) | 18 | Real run of the EDC samples: Management API calls, states, EDR, data plane, policy enforcement |
 | 8 | [LLMs, Agents, MCP & RAG](08-agents.md) | 33 | LLM basics, tool calling, agent loop, guardrails, MCP, RAG pipeline |
-| | **[Comprehensive exam](comprehensive.md)** | 174 | all sections, mixed |
+| 9 | [Federated AI & AI Spaces](09-aispaces.md) | 24 | Federated learning, F-RAG, multi-agent collaboration, AI BOM, next-generation connectors |
+| 10 | [Engineering, Research & the Case](10-engineering.md) | 17 | Architecture, resilience, testing, containers, CI/CD, open source, standards, design science, the final case |
+| | **[Comprehensive exam](comprehensive.md)** | 215 | all sections, mixed |
 
 For adaptive practice (wrong answers come back until you get them right, exam mode with a score per section), download [`../exam.html`](../exam.html) and open it in a browser. It works offline and keeps your progress in that browser.
 
