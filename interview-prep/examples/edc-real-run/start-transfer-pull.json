@@ -1,0 +1,11 @@
+{
+  "@context": {
+    "@vocab": "https://w3id.org/edc/v0.0.1/ns/"
+  },
+  "@type": "TransferRequestDto",
+  "connectorId": "provider",
+  "counterPartyAddress": "http://localhost:19194/protocol/2025-1",
+  "contractId": "421f3cf8-00da-4818-8ef0-4cd722c92cd0",
+  "protocol": "dataspace-protocol-http:2025-1",
+  "transferType": "HttpData-PULL"
+}

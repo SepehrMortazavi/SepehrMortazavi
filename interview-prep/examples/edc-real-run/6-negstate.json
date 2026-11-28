@@ -1,0 +1,24 @@
+{
+  "@type": "edc:ContractNegotiation",
+  "@id": "36f8abbd-f9d1-4b57-88c6-179e9180b711",
+  "type": "CONSUMER",
+  "protocol": "dataspace-protocol-http:2025-1",
+  "profile": "dataspace-protocol-http:2025-1",
+  "state": "FINALIZED",
+  "counterPartyId": "provider",
+  "counterPartyAddress": "http://localhost:19194/protocol/2025-1",
+  "callbackAddresses": [],
+  "createdAt": 1795879753968,
+  "assetId": "assetId",
+  "contractAgreementId": "421f3cf8-00da-4818-8ef0-4cd722c92cd0",
+  "correlationId": "a2832971-bf0b-4130-aea2-da55460e144c",
+  "@context": [
+    "https://w3id.org/dspace/2025/1/context.jsonld",
+    "https://w3id.org/edc/dspace/v0.0.1",
+    {
+      "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+      "edc": "https://w3id.org/edc/v0.0.1/ns/",
+      "odrl": "http://www.w3.org/ns/odrl/2/"
+    }
+  ]
+}
