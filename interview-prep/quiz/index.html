@@ -1,0 +1,446 @@
+<title>Data Ecosystems Drill</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: single study column; summary (scope + buckets) above the question card, details below. */
+:root {
+  --bg: #f3f5f7;
+  --surface: #ffffff;
+  --fg: #16202b;
+  --muted: #5b6876;
+  --line: #d9dfe5;
+  --accent: #1f6f8b;
+  --accent-soft: #e2eff4;
+  --good: #1d7a46;
+  --good-soft: #e3f3e9;
+  --bad: #b3372b;
+  --bad-soft: #f8e5e2;
+  --new: #8a96a3;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f151b; --surface: #17212a; --fg: #e4eaf0; --muted: #98a6b4; --line: #2a3844;
+    --accent: #5fb3d1; --accent-soft: #18323d; --good: #5cc98a; --good-soft: #15301f;
+    --bad: #ef8a7e; --bad-soft: #3a1d1a; --new: #6f7d8b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f151b; --surface: #17212a; --fg: #e4eaf0; --muted: #98a6b4; --line: #2a3844;
+  --accent: #5fb3d1; --accent-soft: #18323d; --good: #5cc98a; --good-soft: #15301f;
+  --bad: #ef8a7e; --bad-soft: #3a1d1a; --new: #6f7d8b; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px;
+}
+.wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+header { display: flex; flex-direction: column; gap: 4px; }
+h1 { font-size: 1.45rem; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0; font-size: 0.92rem; }
+.label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip {
+  border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px;
+  padding: 6px 12px; font: inherit; font-size: 0.86rem; cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.chip:focus-visible, .opt:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: var(--surface); color: var(--fg); padding: 6px 14px; font: inherit; font-size: 0.86rem; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.buckets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.bucket { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.bucket b { font-size: 1.4rem; font-variant-numeric: tabular-nums; font-family: var(--font-mono); font-weight: 500; }
+.bucket.good b { color: var(--good); } .bucket.bad b { color: var(--bad); } .bucket.new b { color: var(--muted); }
+.bar { height: 8px; border-radius: 99px; overflow: hidden; display: flex; background: var(--line); }
+.bar i { display: block; height: 100%; }
+.bar .g { background: var(--good); } .bar .b { background: var(--bad); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.qmeta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.tag { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 2px 8px; }
+.tag.again { color: var(--bad); background: var(--bad-soft); }
+.qtext { font-size: 1.08rem; font-weight: 600; margin: 0; text-wrap: pretty; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; text-align: left;
+  border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 10px;
+  padding: 10px 12px; font: inherit; cursor: pointer;
+}
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt .k { font-family: var(--font-mono); font-size: 0.8rem; border: 1px solid var(--line); border-radius: 6px; text-align: center; line-height: 22px; height: 24px; color: var(--muted); }
+.opt.is-right { border-color: var(--good); background: var(--good-soft); }
+.opt.is-right .k { border-color: var(--good); color: var(--good); }
+.opt.is-wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt.is-wrong .k { border-color: var(--bad); color: var(--bad); }
+.opt:disabled { cursor: default; }
+.feedback { border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.feedback.ok { background: var(--good-soft); } .feedback.no { background: var(--bad-soft); }
+.feedback strong { font-size: 0.95rem; }
+.feedback.ok strong { color: var(--good); } .feedback.no strong { color: var(--bad); }
+.feedback p { margin: 0; }
+.actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn { border: 1px solid var(--accent); background: var(--accent); color: var(--surface); border-radius: 8px; padding: 8px 16px; font: inherit; font-weight: 600; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.danger { border-color: var(--bad); background: var(--bad); }
+.hint { color: var(--muted); font-size: 0.8rem; }
+.banner { border: 1px solid var(--good); background: var(--good-soft); border-radius: 10px; padding: 10px 14px; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+summary { cursor: pointer; font-weight: 600; }
+.list { margin: 10px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+.list li span { display: block; color: var(--muted); font-size: 0.86rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.tablewrap { overflow-x: auto; margin-top: 10px; }
+th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td .bar { min-width: 90px; }
+.score { font-family: var(--font-mono); font-size: 2.2rem; font-weight: 500; }
+footer { color: var(--muted); font-size: 0.8rem; }
+@media (max-width: 480px) { .buckets { gap: 6px; } .bucket { padding: 8px; } .card { padding: 16px; } }
+@media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .12s, background .12s; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Data Ecosystems Drill</h1>
+    <p class="sub">Interview prep for Software Engineer Datenökosysteme. Wrong answers come back until you get them right; mastered ones return now and then for review.</p>
+  </header>
+
+  <section class="row" aria-label="Mode">
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="mode-practice" aria-pressed="true">Practice</button>
+      <button id="mode-exam" aria-pressed="false">Exam</button>
+    </div>
+    <span class="hint" id="mode-hint">Adaptive: wrong answers repeat until correct.</span>
+  </section>
+
+  <section aria-label="Scope" style="display:flex;flex-direction:column;gap:6px">
+    <span class="label">Scope</span>
+    <div class="row" id="scopes"></div>
+  </section>
+
+  <section class="buckets" aria-label="Progress in this scope">
+    <div class="bucket good"><span class="label">Correct</span><b id="n-right">0</b></div>
+    <div class="bucket bad"><span class="label">Wrong</span><b id="n-wrong">0</b></div>
+    <div class="bucket new"><span class="label">Not seen</span><b id="n-new">0</b></div>
+  </section>
+  <div class="bar" id="scope-bar" aria-hidden="true"><i class="g"></i><i class="b"></i></div>
+
+  <div id="mastered" class="banner" hidden>Every question in this scope is in the Correct bucket. Practice keeps mixing them in for review, or switch to Exam to test yourself.</div>
+
+  <section class="card" id="card" aria-live="polite"></section>
+
+  <details id="wrong-box">
+    <summary>Wrong bucket (<span id="wrong-count">0</span>)</summary>
+    <ol class="list" id="wrong-list"></ol>
+  </details>
+
+  <details>
+    <summary>Progress by section</summary>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Section</th><th>Correct</th><th>Wrong</th><th>Not seen</th><th>Progress</th></tr></thead>
+      <tbody id="section-table"></tbody>
+    </table></div>
+  </details>
+
+  <details>
+    <summary>Exam history</summary>
+    <ol class="list" id="exam-history"></ol>
+  </details>
+
+  <details>
+    <summary>Settings</summary>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
+      <p class="hint" id="store-status" style="margin:0">Saving progress in this browser.</p>
+      <div class="row" id="reset-row"><button class="btn ghost" id="reset">Reset all progress</button></div>
+      <div class="row" id="reset-confirm" hidden>
+        <span>Clear every answer and exam result?</span>
+        <button class="btn danger" id="reset-yes">Yes, reset</button>
+        <button class="btn ghost" id="reset-no">Cancel</button>
+      </div>
+    </div>
+  </details>
+
+  <footer>Keys: 1–4 or A–D to answer, Enter for the next question.</footer>
+</div>
+
+<script src="questions.js"></script>
+<script>
+(function () {
+  const SECTIONS = window.QUIZ_SECTIONS || [];
+  const QUESTIONS = window.QUIZ_QUESTIONS || [];
+  const byId = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+  const secTitle = Object.fromEntries(SECTIONS.map(s => [s.key, s.title]));
+  const LS_KEY = "data-ecosystems-drill-v1";
+  const EXAM_SIZE = 20;
+
+  let state = { v: 1, turn: 0, q: {}, exams: [] };
+  let scope = "all";
+  let mode = "practice";
+  let current = null;      // {id, order, answered, picked}
+  let exam = null;         // {ids, idx, score, missed}
+  let db = null, docRef = null, writing = false, pendingWrite = false;
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const rand = a => a[Math.floor(Math.random() * a.length)];
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const rec = id => state.q[id] || { s: "n", c: 0, w: 0, t: -99 };
+  const pool = sc => QUESTIONS.filter(q => sc === "all" || q.s === sc);
+
+  // ---------- persistence ----------
+  function loadLocal() {
+    try { const raw = localStorage.getItem(LS_KEY); if (raw) { const s = JSON.parse(raw); if (s && s.q) return s; } } catch (e) {}
+    return null;
+  }
+  function saveLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} }
+  async function saveRemote() {
+    if (!docRef) return;
+    if (writing) { pendingWrite = true; return; }
+    writing = true;
+    try { await docRef.set(JSON.parse(JSON.stringify(state))); }
+    catch (e) { $("store-status").textContent = "Could not save to your account right now; progress is kept in this browser."; }
+    writing = false;
+    if (pendingWrite) { pendingWrite = false; saveRemote(); }
+  }
+  function save() { saveLocal(); saveRemote(); }
+
+  async function connectDb() {
+    try {
+      if (!window.claude || !window.claude.use) return;
+      db = await window.claude.use("db");
+      if (!db) return;
+      docRef = db.doc("progress/main");
+      const snap = await docRef.get();
+      if (snap.exists) {
+        const remote = snap.data();
+        if (remote && remote.q && (remote.turn || 0) >= (state.turn || 0)) {
+          state = JSON.parse(JSON.stringify(remote));
+          if (!Array.isArray(state.exams)) state.exams = [];
+          saveLocal();
+          renderAll(false);
+        } else { saveRemote(); }
+      } else if (state.turn > 0) { saveRemote(); }
+      $("store-status").textContent = "Progress is saved to your Claude account, so it follows you across devices.";
+    } catch (e) {
+      docRef = null;
+      $("store-status").textContent = "Saving progress in this browser only.";
+    }
+  }
+
+  // ---------- picking ----------
+  function oldest(list) { return list.slice().sort((a, b) => rec(a.id).t - rec(b.id).t)[0]; }
+  function pickNext() {
+    const p = pool(scope);
+    const last = current && current.id;
+    const avail = p.length > 1 ? p.filter(q => q.id !== last) : p;
+    const wrong = avail.filter(q => rec(q.id).s === "w");
+    const fresh = avail.filter(q => rec(q.id).s === "n");
+    const right = avail.filter(q => rec(q.id).s === "r");
+    const ripe = wrong.filter(q => state.turn - rec(q.id).t >= 2);
+    const r = Math.random();
+    if (ripe.length && (r < 0.55 || !fresh.length)) return oldest(ripe);
+    if (fresh.length && r < 0.85) return rand(fresh);
+    if (right.length && (r >= 0.85 || !fresh.length)) {
+      const sorted = right.slice().sort((a, b) => rec(a.id).t - rec(b.id).t);
+      return rand(sorted.slice(0, Math.min(3, sorted.length)));
+    }
+    if (fresh.length) return rand(fresh);
+    if (wrong.length) return oldest(wrong);
+    return rand(avail);
+  }
+
+  function showQuestion(q) {
+    current = { id: q.id, order: shuffle([0, 1, 2, 3]), answered: false, picked: null };
+    renderCard();
+  }
+
+  // ---------- answering ----------
+  function answer(slot) {
+    if (!current || current.answered) return;
+    const q = byId[current.id];
+    const optIndex = current.order[slot];
+    const ok = optIndex === 0;
+    const r = Object.assign({}, rec(q.id));
+    if (ok) { r.c++; r.s = "r"; } else { r.w++; r.s = "w"; }
+    r.t = state.turn;
+    state.q[q.id] = r;
+    state.turn++;
+    current.answered = true; current.picked = slot; current.ok = ok;
+    if (exam) { if (ok) exam.score++; else exam.missed.push(q.id); }
+    save();
+    renderCard();
+    renderStats();
+    const next = $("next"); if (next) next.focus();
+  }
+
+  function next() {
+    if (mode === "exam") {
+      if (!exam) return;
+      exam.idx++;
+      if (exam.idx >= exam.ids.length) { finishExam(); return; }
+      showQuestion(byId[exam.ids[exam.idx]]);
+    } else {
+      showQuestion(pickNext());
+    }
+  }
+
+  // ---------- exam ----------
+  function startExam() {
+    const ids = shuffle(pool(scope).map(q => q.id)).slice(0, Math.min(EXAM_SIZE, pool(scope).length));
+    exam = { ids, idx: 0, score: 0, missed: [] };
+    current = null;
+    showQuestion(byId[ids[0]]);
+  }
+  function finishExam() {
+    const total = exam.ids.length;
+    state.exams.push({ at: new Date().toISOString(), scope, score: exam.score, total });
+    if (state.exams.length > 50) state.exams = state.exams.slice(-50);
+    save();
+    const pct = Math.round(100 * exam.score / total);
+    const missed = exam.missed.map(id => byId[id]);
+    const card = $("card");
+    card.innerHTML =
+      '<span class="label">Exam result · ' + esc(scope === "all" ? "Comprehensive" : secTitle[scope]) + '</span>' +
+      '<div class="score">' + exam.score + ' / ' + total + ' <span class="hint">(' + pct + '%)</span></div>' +
+      (missed.length ? '<p style="margin:0">Missed questions are now in your Wrong bucket. Practice mode will bring them back.</p>' +
+        '<ol class="list">' + missed.map(q => '<li>' + esc(q.q) + '<span>Correct: ' + esc(q.options[0]) + '</span></li>').join("") + '</ol>'
+        : '<p style="margin:0">No mistakes in this exam.</p>') +
+      '<div class="actions"><button class="btn" id="again">Start another exam</button><button class="btn ghost" id="to-practice">Back to practice</button></div>';
+    exam = null; current = null;
+    $("again").onclick = startExam;
+    $("to-practice").onclick = () => setMode("practice");
+    renderStats();
+  }
+  function examIntro() {
+    const n = Math.min(EXAM_SIZE, pool(scope).length);
+    $("card").innerHTML =
+      '<span class="label">Exam · ' + esc(scope === "all" ? "Comprehensive" : secTitle[scope]) + '</span>' +
+      '<p class="qtext">' + n + ' random questions, each asked once. You see the explanation after every answer and your score at the end.</p>' +
+      '<p class="hint" style="margin:0">Mistakes go to the Wrong bucket, so Practice mode repeats them later.</p>' +
+      '<div class="actions"><button class="btn" id="start-exam">Start exam</button></div>';
+    $("start-exam").onclick = startExam;
+    $("start-exam").focus();
+  }
+
+  // ---------- rendering ----------
+  function renderCard() {
+    const card = $("card");
+    if (!current) { card.innerHTML = ""; return; }
+    const q = byId[current.id];
+    const r = rec(q.id);
+    const again = !current.answered && r.s === "w";
+    const progress = exam ? '<span class="hint">Question ' + (exam.idx + 1) + ' of ' + exam.ids.length + '</span>' : (again ? '<span class="tag again">Asked again: you missed this one</span>' : '');
+    let html =
+      '<div class="qmeta"><span class="tag">' + esc(secTitle[q.s] || q.s) + '</span>' + progress + '</div>' +
+      '<p class="qtext">' + esc(q.q) + '</p><div class="opts">';
+    current.order.forEach((oi, slot) => {
+      let cls = "opt";
+      if (current.answered) {
+        if (oi === 0) cls += " is-right";
+        else if (slot === current.picked) cls += " is-wrong";
+      }
+      html += '<button class="' + cls + '" data-slot="' + slot + '"' + (current.answered ? " disabled" : "") + '>' +
+        '<span class="k">' + "ABCD"[slot] + '</span><span>' + esc(q.options[oi]) + '</span></button>';
+    });
+    html += '</div>';
+    if (current.answered) {
+      html += '<div class="feedback ' + (current.ok ? "ok" : "no") + '"><strong>' +
+        (current.ok ? "Correct" : "Not quite. It goes to the Wrong bucket and will come back.") + '</strong>' +
+        (current.ok ? "" : '<p>Correct answer: ' + esc(q.options[0]) + '</p>') +
+        '<p>' + esc(q.e) + '</p></div>' +
+        '<div class="actions"><span class="hint">Seen ' + (r.c + r.w) + '×, correct ' + r.c + '×</span>' +
+        '<button class="btn" id="next">' + (exam && exam.idx + 1 >= exam.ids.length ? "See result" : "Next question") + '</button></div>';
+    }
+    card.innerHTML = html;
+    card.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(Number(b.dataset.slot)));
+    const n = $("next"); if (n) n.onclick = next;
+  }
+
+  function counts(sc) {
+    const p = pool(sc); let right = 0, wrong = 0, fresh = 0;
+    p.forEach(q => { const s = rec(q.id).s; if (s === "r") right++; else if (s === "w") wrong++; else fresh++; });
+    return { right, wrong, fresh, total: p.length };
+  }
+  function barHtml(c) {
+    const g = c.total ? 100 * c.right / c.total : 0, b = c.total ? 100 * c.wrong / c.total : 0;
+    return '<div class="bar"><i class="g" style="width:' + g + '%"></i><i class="b" style="width:' + b + '%"></i></div>';
+  }
+  function renderStats() {
+    const c = counts(scope);
+    $("n-right").textContent = c.right; $("n-wrong").textContent = c.wrong; $("n-new").textContent = c.fresh;
+    const bar = $("scope-bar").children;
+    bar[0].style.width = (c.total ? 100 * c.right / c.total : 0) + "%";
+    bar[1].style.width = (c.total ? 100 * c.wrong / c.total : 0) + "%";
+    $("mastered").hidden = !(c.total && c.right === c.total) || mode === "exam";
+
+    const wrongQs = pool(scope).filter(q => rec(q.id).s === "w");
+    $("wrong-count").textContent = wrongQs.length;
+    $("wrong-list").innerHTML = wrongQs.length
+      ? wrongQs.map(q => '<li>' + esc(q.q) + '<span>' + esc(secTitle[q.s]) + ' · missed ' + rec(q.id).w + '×</span></li>').join("")
+      : '<li>Empty. Nothing to repeat in this scope.</li>';
+
+    $("section-table").innerHTML = SECTIONS.map(s => {
+      const k = counts(s.key);
+      return '<tr><td>' + esc(s.title) + '</td><td class="num">' + k.right + '</td><td class="num">' + k.wrong + '</td><td class="num">' + k.fresh + '</td><td>' + barHtml(k) + '</td></tr>';
+    }).join("");
+
+    const ex = state.exams.slice().reverse().slice(0, 15);
+    $("exam-history").innerHTML = ex.length
+      ? ex.map(e => '<li>' + esc(e.scope === "all" ? "Comprehensive" : (secTitle[e.scope] || e.scope)) + ': <b>' + e.score + ' / ' + e.total + '</b><span>' + esc(new Date(e.at).toLocaleString()) + '</span></li>').join("")
+      : '<li>No exams yet.</li>';
+  }
+
+  function renderScopes() {
+    const items = [{ key: "all", title: "Comprehensive" }].concat(SECTIONS);
+    $("scopes").innerHTML = items.map(s => {
+      const c = counts(s.key);
+      return '<button class="chip" data-scope="' + esc(s.key) + '" aria-pressed="' + (s.key === scope) + '">' + esc(s.title) + ' · ' + c.total + '</button>';
+    }).join("");
+    $("scopes").querySelectorAll(".chip").forEach(b => b.onclick = () => setScope(b.dataset.scope));
+  }
+
+  function renderAll(newQuestion) {
+    renderScopes(); renderStats();
+    if (mode === "exam") { if (!exam) examIntro(); else renderCard(); }
+    else if (newQuestion || !current) showQuestion(pickNext());
+    else renderCard();
+  }
+
+  function setScope(s) { scope = s; exam = null; current = null; renderAll(true); }
+  function setMode(m) {
+    mode = m; exam = null; current = null;
+    $("mode-practice").setAttribute("aria-pressed", m === "practice");
+    $("mode-exam").setAttribute("aria-pressed", m === "exam");
+    $("mode-hint").textContent = m === "practice" ? "Adaptive: wrong answers repeat until correct." : "Fixed set of up to " + EXAM_SIZE + " questions, scored at the end.";
+    renderAll(true);
+  }
+
+  $("mode-practice").onclick = () => setMode("practice");
+  $("mode-exam").onclick = () => setMode("exam");
+  $("reset").onclick = () => { $("reset-row").hidden = true; $("reset-confirm").hidden = false; };
+  $("reset-no").onclick = () => { $("reset-row").hidden = false; $("reset-confirm").hidden = true; };
+  $("reset-yes").onclick = () => {
+    state = { v: 1, turn: 0, q: {}, exams: [] }; save();
+    $("reset-row").hidden = false; $("reset-confirm").hidden = true;
+    exam = null; current = null; renderAll(true);
+  };
+
+  document.addEventListener("keydown", e => {
+    if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    const k = e.key.toLowerCase();
+    const map = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 };
+    if (current && !current.answered && k in map) { e.preventDefault(); answer(map[k]); }
+    else if (current && current.answered && e.key === "Enter" && !(e.target && e.target.tagName === "BUTTON")) { e.preventDefault(); next(); }
+  });
+
+  const local = loadLocal();
+  if (local) { state = local; if (!Array.isArray(state.exams)) state.exams = []; }
+  renderAll(true);
+  connectDb();
+})();
+</script>
