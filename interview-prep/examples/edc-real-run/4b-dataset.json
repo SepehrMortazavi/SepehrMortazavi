@@ -1,0 +1,39 @@
+{
+  "@id": "assetId",
+  "@type": "Dataset",
+  "hasPolicy": [
+    {
+      "@id": "MQ==:YXNzZXRJZA==:YTg3ZmM1ZGEtZGQzNy00NmYyLWI1MDYtNjliODRiOTUwMjA2",
+      "@type": "Offer"
+    }
+  ],
+  "distribution": [
+    {
+      "@type": "Distribution",
+      "format": "HttpData-PULL",
+      "accessService": {
+        "@id": "b57e85ce-1006-4912-96a0-7c1502611643",
+        "@type": "DataService",
+        "endpointDescription": "dspace:connector",
+        "endpointURL": "http://localhost:19194/protocol/2025-1"
+      }
+    },
+    {
+      "@type": "Distribution",
+      "format": "HttpData-PUSH",
+      "accessService": {
+        "@id": "1a3e9e63-babb-4157-b375-ab807e95d378",
+        "@type": "DataService",
+        "endpointDescription": "dspace:connector",
+        "endpointURL": "http://localhost:19194/protocol/2025-1"
+      }
+    }
+  ],
+  "edc:name": "product description",
+  "id": "assetId",
+  "edc:contenttype": "application/json",
+  "@context": [
+    "https://w3id.org/dspace/2025/1/context.jsonld",
+    "https://w3id.org/edc/dspace/v0.0.1"
+  ]
+}
