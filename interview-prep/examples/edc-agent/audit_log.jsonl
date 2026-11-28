@@ -1,0 +1,2 @@
+{"time": "2026-11-28T20:55:03", "tool": "request_data", "dataset": "brake-disc-stock", "purpose": "production-planning", "decision": "accepted", "agreement": "55bb59b2-d514-4fff-9e11-e74c7d31fd62", "transfer": "e2c8611f-4f39-49f2-9d61-b1ca5a23accc", "http_status": 200}
+{"time": "2026-11-28T20:55:03", "tool": "request_data", "dataset": "brake-disc-prices", "purpose": "price-benchmarking", "decision": "refused: the agent has no mandate to accept contracts for purpose 'price-benchmarking'"}

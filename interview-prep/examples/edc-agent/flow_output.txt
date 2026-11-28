@@ -1,0 +1,28 @@
+== provider: asset, policy, contract definition
+policy with a 'purpose' constraint rejected: 400
+    leftOperand 'http://www.w3.org/ns/odrl/2/purpose' is not bound to any scopes: Rule { Permission constraints: [Constrai
+    leftOperand 'http://www.w3.org/ns/odrl/2/purpose' is not bound to any functions: Rule { Permission constraints: [Const
+== consumer: catalog
+{
+ "@id": "brake-disc-stock-a2ae9b",
+ "edc:purpose": "production-planning",
+ "hasPolicy": [
+  {
+   "@id": "Y2QtYTJhZTli:YnJha2UtZGlzYy1zdG9jay1hMmFlOWI=:ZDA4MmZlMzEtNWMxMC00ZTgxLWJlYWQtNmMyNmQ5ODU2OGIw",
+   "@type": "Offer"
+  }
+ ],
+ "formats": [
+  "HttpData-PULL",
+  "HttpData-PUSH"
+ ]
+}
+== consumer: negotiation
+states seen: INITIAL -> REQUESTED -> AGREED -> VERIFIED -> FINALIZED
+agreement: 18f67b60-879f-4883-8c6c-5659cbc08f36 | policy: {"@id": "06533c76-6b02-4ff1-b7f7-d0527883a7a8", "@type": "odrl:Agreement", "odrl:permission": [], "odrl:prohibition": [], "odrl:obligation": [], "odrl:assignee": "consumer", "odrl:assigner": "provider", "odrl:target": {"@id": "brake-disc-stock-a2ae9b"}}
+== consumer: transfer
+states seen: INITIAL -> REQUESTED -> STARTUP_REQUESTED -> STARTED
+EDR endpoint: http://localhost:19291/public | token: eyJraWQiOiJwdWJsaWMt...
+== data plane
+with token   : 200 {'BS-100': {'name': 'Bremsscheibe vorne', 'quantity': 42}, 'BS-200': {'name': 'Bremsscheibe hinten', 'quantity': 17}}
+wrong token  : 403
