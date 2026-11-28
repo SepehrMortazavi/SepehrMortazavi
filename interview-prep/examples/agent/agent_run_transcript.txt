@@ -1,0 +1,29 @@
+Real run: Claude Code CLI as the agent harness, model claude-opus-5-5, tools from dataspace_mcp_server.py over MCP (stdio).
+
+TOOL_USE: mcp__dataspace__search_catalog {} 
+
+TOOL_RESULT: {"result":"[{\"dataset_id\": \"inventory-api\", \"title\": \"Brake disc stock levels\", \"provider\": \"did:web:supplier-a.example\", \"required_purpose\": \"production-planning\", \"policy\": [{\"action\": \"use\", \"constraint\": [{\"leftOperand\": \"Region\", \"operator\": \"eq\", \"rightOperand\": \"EU\"}, {\"leftOperand\": \"purpose\", \"operator\": \"eq\", \"rightOperand\": \"production-planning\"}]}]}, {\"dataset_id\": \"price-list\", \"title\": \"Brake disc price list\", \"provider\": \"did:web:supplier-a.example\", \"required_purpose\": \"price-benchmarking\", \"policy\": [{\"action\": \"use\", \"constraint\": [{\"leftOperand\": \"purpose\", \"operator\": \"eq\", \"rightOperand\": \"price-benchmarking\"}]}]}]"} 
+
+ASSISTANT: Two offers, each tied to a specific purpose. I'll request each one only for the purpose its policy allows. 
+
+TOOL_USE: mcp__dataspace__request_data {"dataset_id": "inventory-api", "purpose": "production-planning"} 
+
+TOOL_RESULT: {"result":"{\"data\": {\"BS-100\": {\"name\": \"Bremsscheibe vorne\", \"quantity\": 42}}, \"provenance\": {\"provider\": \"did:web:supplier-a.example\", \"agreement_id\": \"urn:uuid:893c3a19-82d1-40a4-a738-3300ffef392f\", \"allowed_use\": [{\"action\": \"use\", \"constraint\": [{\"leftOperand\": \"Region\", \"operator\": \"eq\", \"rightOperand\": \"EU\"}, {\"leftOperand\": \"purpose\", \"operator\": \"eq\", \"rightOperand\": \"production-planning\"}]}]}}"} 
+
+TOOL_USE: mcp__dataspace__request_data {"dataset_id": "price-list", "purpose": "price-benchmarking"} 
+
+TOOL_RESULT: {"result":"{\"error\": \"human approval required\", \"reason\": \"the agent has no mandate to accept contracts for purpose 'price-benchmarking'\"}"} 
+
+ASSISTANT: I got the stock level but not the price. The price request is waiting for a person to approve it.
+
+**(1) BS-100 stock: done**
+- **Result:** Supplier A has **42 units** of BS-100 ("Bremsscheibe vorne", front brake disc) in stock.
+- **Agreement:** `urn:uuid:893c3a19-82d1-40a4-a738-3300ffef392f` with `did:web:supplier-a.example`.
+- **Allowed use:** production planning only, and only within the EU. Please don't reuse this figure for anything else, such as price or supplier comparisons. It also shouldn't be processed or shared outside the EU.
+
+**(2) BS-100 price: not done**
+- The supplier offers a price list (`price-list`), but only for the purpose "price-benchmarking".
+- When I asked for it for that purpose, the dataspace refused: "human approval required — the agent has no mandate to accept contracts for purpose 'price-benchmarking'". So no agreement was made and I have no price data.
+- I didn't try asking under another purpose (such as production-planning). That would misstate why we want the data and break the supplier's usage terms.
+- **To get the price:** someone in procurement with authority to sign contracts needs to approve the price-benchmarking contract for `price-list`, or give me permission to accept contracts for that purpose. Once that's done, I can request it again. 
+
