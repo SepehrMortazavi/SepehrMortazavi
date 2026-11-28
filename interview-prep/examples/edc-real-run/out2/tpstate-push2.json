@@ -1,0 +1,29 @@
+{
+  "@id": "c59824c8-07cd-4b59-89e2-e627d581213e",
+  "@type": "edc:TransferProcess",
+  "state": "COMPLETED",
+  "stateTimestamp": 1795879987438,
+  "type": "CONSUMER",
+  "callbackAddresses": [],
+  "correlationId": "5ca26d9f-ea7c-4008-a764-ca9d25851b9d",
+  "assetId": "assetLocal",
+  "contractId": "f3993f19-2dda-4cc5-8a86-5e96ce93f396",
+  "transferType": "HttpData-PUSH",
+  "dataDestination": {
+    "@type": "edc:DataAddress",
+    "type": "HttpData",
+    "baseUrl": "http://localhost:8765/api/consumer/store"
+  },
+  "dataplaneMetadata": {
+    "@type": "DataplaneMetadata"
+  },
+  "@context": [
+    "https://w3id.org/dspace/2025/1/context.jsonld",
+    "https://w3id.org/edc/dspace/v0.0.1",
+    {
+      "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+      "edc": "https://w3id.org/edc/v0.0.1/ns/",
+      "odrl": "http://www.w3.org/ns/odrl/2/"
+    }
+  ]
+}

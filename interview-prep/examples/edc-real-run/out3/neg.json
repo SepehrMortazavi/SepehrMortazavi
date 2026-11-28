@@ -1,0 +1,8 @@
+{
+  "@type": "IdResponse",
+  "@id": "7f4de5f5-072b-44e5-bf3e-a13f8b75d351",
+  "createdAt": 1795880099696,
+  "@context": [
+    "https://w3id.org/edc/connector/management/v2"
+  ]
+}
