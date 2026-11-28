@@ -1,0 +1,39 @@
+{
+  "@type": "ContractNegotiation",
+  "@id": "f5853613-0494-44a1-8364-fc62056f99a9",
+  "type": "CONSUMER",
+  "protocol": "dataspace-protocol-http:2025-1",
+  "profile": "dataspace-protocol-http:2025-1",
+  "state": "FINALIZED",
+  "pending": false,
+  "counterPartyId": "provider",
+  "counterPartyAddress": "http://localhost:19194/protocol/2025-1",
+  "callbackAddresses": [],
+  "createdAt": 1795880136142,
+  "assetId": "test-document",
+  "policy": {
+    "@id": "05757c4a-568a-4d26-a046-dfe3f050c8fd",
+    "@type": "Offer",
+    "permission": [
+      {
+        "action": "use",
+        "constraint": [
+          {
+            "leftOperand": "edc:location",
+            "operator": "eq",
+            "rightOperand": "eu"
+          }
+        ]
+      }
+    ],
+    "prohibition": [],
+    "obligation": [],
+    "odrl:assigner": "provider",
+    "target": "test-document"
+  },
+  "contractAgreementId": "677cf127-f677-434a-8261-b6708cedfe4d",
+  "correlationId": "ba4b96d6-2025-4124-8f2b-2435f930cf9f",
+  "@context": [
+    "https://w3id.org/edc/connector/management/v2"
+  ]
+}

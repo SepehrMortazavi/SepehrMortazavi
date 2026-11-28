@@ -1,0 +1,32 @@
+{
+  "@id": "ec28394b-eacb-410e-a850-5f1db61a20f6",
+  "@type": "edc:TransferProcess",
+  "state": "STARTED",
+  "stateTimestamp": 1795879949372,
+  "type": "CONSUMER",
+  "callbackAddresses": [],
+  "correlationId": "02f7730b-4f3f-4faa-85ab-edecf0a44786",
+  "assetId": "assetLocal",
+  "contractId": "f3993f19-2dda-4cc5-8a86-5e96ce93f396",
+  "transferType": "HttpData-PULL",
+  "dataDestination": {
+    "@type": "edc:DataAddress",
+    "type": "https://w3id.org/idsa/v4.1/HTTP",
+    "endpoint": "http://localhost:19291/public",
+    "authType": "bearer",
+    "endpointType": "https://w3id.org/idsa/v4.1/HTTP",
+    "authorization": "eyJraWQiOiJwd...<token shortened>"
+  },
+  "dataplaneMetadata": {
+    "@type": "DataplaneMetadata"
+  },
+  "@context": [
+    "https://w3id.org/dspace/2025/1/context.jsonld",
+    "https://w3id.org/edc/dspace/v0.0.1",
+    {
+      "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+      "edc": "https://w3id.org/edc/v0.0.1/ns/",
+      "odrl": "http://www.w3.org/ns/odrl/2/"
+    }
+  ]
+}

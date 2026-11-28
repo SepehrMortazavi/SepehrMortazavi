@@ -1,0 +1,15 @@
+{
+  "@context": {
+    "@vocab": "https://w3id.org/edc/v0.0.1/ns/"
+  },
+  "@type": "TransferRequestDto",
+  "connectorId": "provider",
+  "counterPartyAddress": "http://localhost:19194/protocol/2025-1",
+  "contractId": "f3993f19-2dda-4cc5-8a86-5e96ce93f396",
+  "protocol": "dataspace-protocol-http:2025-1",
+  "transferType": "HttpData-PUSH",
+  "dataDestination": {
+    "type": "HttpData",
+    "baseUrl": "http://localhost:8765/api/consumer/store"
+  }
+}

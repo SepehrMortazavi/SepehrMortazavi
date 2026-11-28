@@ -1,0 +1,54 @@
+{
+  "@id": "6b4fa5af-9132-434d-89fc-dff9edf3f657",
+  "@type": "Catalog",
+  "dataset": [
+    {
+      "@id": "assetLocal",
+      "@type": "Dataset",
+      "hasPolicy": [
+        {
+          "@id": "MQ==:YXNzZXRMb2NhbA==:YzY2YTJmYmUtY2U2MC00MzhiLTk5NGEtNDdmMWYwNzlmMDNk",
+          "@type": "Offer"
+        }
+      ],
+      "distribution": [
+        {
+          "@type": "Distribution",
+          "format": "HttpData-PULL",
+          "accessService": {
+            "@id": "a9555416-c94a-449c-91b9-41ab9760bafd",
+            "@type": "DataService",
+            "endpointDescription": "dspace:connector",
+            "endpointURL": "http://localhost:19194/protocol/2025-1"
+          }
+        },
+        {
+          "@type": "Distribution",
+          "format": "HttpData-PUSH",
+          "accessService": {
+            "@id": "bbcb210a-955b-4625-8018-c83fc9320d0d",
+            "@type": "DataService",
+            "endpointDescription": "dspace:connector",
+            "endpointURL": "http://localhost:19194/protocol/2025-1"
+          }
+        }
+      ],
+      "edc:name": "product description",
+      "id": "assetLocal",
+      "edc:contenttype": "application/json"
+    }
+  ],
+  "service": [
+    {
+      "@id": "705d5ea7-9382-47ec-b3cf-4e0bab10c2a0",
+      "@type": "DataService",
+      "endpointDescription": "dspace:connector",
+      "endpointURL": "http://localhost:19194/protocol/2025-1"
+    }
+  ],
+  "participantId": "provider",
+  "@context": [
+    "https://w3id.org/dspace/2025/1/context.jsonld",
+    "https://w3id.org/edc/dspace/v0.0.1"
+  ]
+}

@@ -17,3 +17,17 @@ run locally with two connectors (provider and consumer). Tokens are shortened.
 
 The connectors talk to each other over the DSP endpoint `http://localhost:19194/protocol/2025-1`
 (protocol id `dataspace-protocol-http:2025-1`).
+
+## Additional runs
+
+- `out2/`: the same pull flow against a local backend (the documented data source
+  `jsonplaceholder.typicode.com` was not reachable from the test machine, so the documented final
+  fetch returned 502). With the local backend the data plane returned HTTP 200 with the token,
+  401 without a token and 403 with a wrong token. Also a provider-push transfer that reached COMPLETED.
+- `out3/`: `policy/policy-01-policy-enforcement` from the current Samples HEAD (commit 09fba54,
+  EDC 1.0.0-RC8, Management API v4). With the consumer's region set to `us` the negotiation ended
+  TERMINATED ("Policy in scope contract.negotiation not fulfilled ... 'location' EQ 'eu'");
+  with region `eu` it reached FINALIZED.
+
+Notes: the `transfer/` samples were removed from the Samples repository in October 2026 and were run
+here from commit 71a16a7 (EDC 0.18.1, Management API v3, which logs a deprecation notice in favour of v4).

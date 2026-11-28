@@ -1,0 +1,38 @@
+{
+  "@type": "ContractNegotiation",
+  "@id": "7f4de5f5-072b-44e5-bf3e-a13f8b75d351",
+  "type": "CONSUMER",
+  "protocol": "dataspace-protocol-http:2025-1",
+  "profile": "dataspace-protocol-http:2025-1",
+  "state": "TERMINATED",
+  "pending": false,
+  "counterPartyId": "provider",
+  "counterPartyAddress": "http://localhost:19194/protocol/2025-1",
+  "callbackAddresses": [],
+  "createdAt": 1795880099696,
+  "assetId": "test-document",
+  "policy": {
+    "@id": "a10e0d92-db0e-4220-81ff-eac727f9c0f7",
+    "@type": "Offer",
+    "permission": [
+      {
+        "action": "use",
+        "constraint": [
+          {
+            "leftOperand": "edc:location",
+            "operator": "eq",
+            "rightOperand": "eu"
+          }
+        ]
+      }
+    ],
+    "prohibition": [],
+    "obligation": [],
+    "odrl:assigner": "provider",
+    "target": "test-document"
+  },
+  "errorDetail": "Failed to request contract to provider: Counter Party responded with Response{protocol=http/1.1, code=400, message=Bad Request, url=http://localhost:19194/protocol/2025-1/negotiations/request}. Body: {\"@type\":\"ContractNegotiationError\",\"code\":\"400\",\"reason\":[\"Contract offer is not valid: Policy in scope contract.negotiation not fulfilled: [Permission constraints: [Constraint 'https://w3id.org/edc/v0.0.1/ns/location' EQ 'eu']]\"],\"@context\":[\"https://w3id.org/dspace/2025/1/context.jsonld\",\"https://w3id.org/edc/dspace/v0.0.1\"]}.",
+  "@context": [
+    "https://w3id.org/edc/connector/management/v2"
+  ]
+}

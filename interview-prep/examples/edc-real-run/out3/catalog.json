@@ -1,0 +1,44 @@
+{
+  "@id": "03e919d4-8e4d-43eb-ad44-23143222fce7",
+  "@type": "Catalog",
+  "dataset": [
+    {
+      "@id": "test-document",
+      "@type": "Dataset",
+      "hasPolicy": [
+        {
+          "@id": "MQ==:dGVzdC1kb2N1bWVudA==:YmM3OWYxZDYtMGIzOC00MGNmLTg4MTQtODFhODM1ZWE2OGMw",
+          "@type": "Offer",
+          "permission": [
+            {
+              "action": "use",
+              "constraint": [
+                {
+                  "leftOperand": "edc:location",
+                  "operator": "eq",
+                  "rightOperand": "eu"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "distribution": [],
+      "edc:contenttype": "application/json",
+      "edc:name": "product description"
+    }
+  ],
+  "service": [
+    {
+      "@id": "1a2a4832-8c0c-4e72-9d9b-3c7ac5ea6918",
+      "@type": "DataService",
+      "endpointDescription": "dspace:connector",
+      "endpointURL": "http://localhost:19194/protocol/2025-1"
+    }
+  ],
+  "participantId": "provider",
+  "@context": [
+    "https://w3id.org/dspace/2025/1/context.jsonld",
+    "https://w3id.org/edc/dspace/v0.0.1"
+  ]
+}

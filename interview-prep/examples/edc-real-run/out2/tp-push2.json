@@ -1,0 +1,14 @@
+{
+  "@type": "IdResponse",
+  "@id": "c59824c8-07cd-4b59-89e2-e627d581213e",
+  "createdAt": 1795879984373,
+  "@context": [
+    "https://w3id.org/dspace/2025/1/context.jsonld",
+    "https://w3id.org/edc/dspace/v0.0.1",
+    {
+      "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+      "edc": "https://w3id.org/edc/v0.0.1/ns/",
+      "odrl": "http://www.w3.org/ns/odrl/2/"
+    }
+  ]
+}
