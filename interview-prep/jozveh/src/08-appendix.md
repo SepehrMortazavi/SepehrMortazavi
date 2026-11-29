@@ -77,6 +77,10 @@
 
 متن‌باز: از توسعه و جاانداختن نرم‌افزار متن‌باز پشتیبانی می‌کنی و در استانداردهای بین‌المللی تبادل حاکمیت‌پذیر داده و کاربردهای مبتنی بر هوش مصنوعی مشارکت می‌کنی.
 
+> Gute Kenntnisse in der Softwareentwicklung und Erfahrung mit einer oder mehreren Programmiersprachen, insbesondere Python und/oder Java
+
+دانش خوب توسعه‌ی نرم‌افزار و تجربه با یک یا چند زبان برنامه‌نویسی، به‌ویژه (Python) و/یا (Java).
+
 > Erste Kenntnisse oder praktische Erfahrungen mit Large Language Models (LLMs), KI-Agenten oder agentischen Systemen
 
 آشنایی اولیه یا تجربه‌ی عملی با مدل‌های زبانی بزرگ، عامل‌های هوش مصنوعی یا سیستم‌های عامل‌محور.
@@ -84,6 +88,10 @@
 > Idealerweise Kenntnisse in Container-, Cloud- oder DevOps-Technologien
 
 در حالت ایده‌آل، دانش فناوری‌های کانتینر، ابر یا (DevOps).
+
+> Die wöchentliche Arbeitszeit beträgt 39 Stunden. Die Stelle ist zunächst auf 2 Jahre befristet und kann auch in Teilzeit besetzt werden. Anstellung, Vergütung und Sozialleistungen richten sich nach dem Tarifvertrag für den öffentlichen Dienst (TVöD).
+
+ساعت کار هفتگی ۳۹ ساعت است. این موقعیت در ابتدا دوساله است و پاره‌وقت هم ممکن است. استخدام، حقوق و مزایا طبق تعرفه‌ی خدمات عمومی (TVöD) است.
 
 ## پیوست «پ»: چه چیزی واقعاً اجرا شد
 
@@ -107,11 +115,11 @@
 
 ## پیوست «ت»: نقشه‌ی آزمون و جزوه
 
-آزمون در پوشه‌ی `quiz` است. هر بخش آزمون به این بخش‌های جزوه برمی‌گردد:
+آزمون در پوشه‌ی `quiz` است و ۲۱۵ سؤال در ده بخش دارد. هر سؤال، بعد از پاسخ‌دادن، شماره‌ی بخشی از همین جزوه را نشان می‌دهد که جوابش آنجا توضیح داده شده است (مثلاً «Booklet section: 3.5.2» یعنی بخش ۳.۵.۲). همه‌ی سؤال‌ها با متن جزوه تطبیق داده شده‌اند: هر جا جزئیاتی در آزمون بود که جزوه نگفته بود، یا به جزوه اضافه شد یا سؤال اصلاح شد. نگاشت کلی بخش‌ها:
 
 | بخش آزمون | بخش جزوه |
 |---|---|
-| The Role & Research | ۰.۱، ۵.۱، ۵.۵، ۵.۶ |
+| The Role & Research | ۰.۱، ۳.۳، ۵.۱، ۵.۴، ۵.۵، ۵.۶، ۶.۶ |
 | Data, Information & Models | ۱.۱ تا ۱.۴، ۱.۷، ۱.۸ |
 | Data Models in Practice | ۱.۵، ۱.۶ |
 | Networks & Protocols | ۲.۲ تا ۲.۷ |

@@ -21,7 +21,7 @@ h4{font-size:1rem;margin:1.1rem 0 .3rem}
 h1,h2,h3,h4{break-after:avoid;line-height:1.55}
 p{margin:.5rem 0}
 bdi{unicode-bidi:isolate}
-bdi.nw{white-space:nowrap}
+bdi.nw,code.nw{white-space:nowrap}
 code,pre{font-family:'JetBrains Mono','DejaVu Sans Mono',ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate;font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
 code{font-size:.85em;background:var(--codebg);padding:.05em .3em;border-radius:3px}
 pre{background:var(--codebg);border:1px solid var(--line);border-radius:6px;padding:.65rem .8rem;overflow-x:auto;text-align:left;line-height:1.5;font-size:.8rem}
@@ -258,7 +258,7 @@ hr{border:0;border-top:1px solid var(--line);margin:1.5rem 0}
 <td>—</td>
 </tr>
 <tr>
-<td>دانش خوب توسعه‌ی نرم‌افزار، با <bdi class="nw" dir="ltr">(Python)</bdi> و/یا <bdi class="nw" dir="ltr">(Java)</bdi></td>
+<td>دانش خوب توسعه‌ی نرم‌افزار و تجربه با یک یا چند زبان برنامه‌نویسی، به‌ویژه <bdi class="nw" dir="ltr">(Python)</bdi> و/یا <bdi class="nw" dir="ltr">(Java)</bdi>. یعنی <bdi class="nw" dir="ltr">(Python)</bdi> به‌تنهایی هم می‌تواند کافی باشد</td>
 <td>الزامی</td>
 <td>۱، ۲، ۶</td>
 </tr>
@@ -353,8 +353,8 @@ hr{border:0;border-top:1px solid var(--line);margin:1.5rem 0}
 <h2 id="s5">۰.۳ مثال ثابت جزوه</h2>
 <p>در همه‌ی بخش‌ها یک مثال تکرار می‌شود تا مفهوم‌ها به هم وصل بمانند:</p>
 <ul>
-<li><strong>کارخانه‌ی الف</strong> (<code>supplier-a</code>) دیسک ترمز می‌سازد. قطعه‌ی اصلی آن <code>BS-100</code> (دیسک ترمز جلو، به آلمانی «<bdi class="nw" dir="ltr">Bremsscheibe vorne</bdi>») است.</li>
-<li><strong>شرکت ب</strong> (<code>carmaker-b</code>) خودروساز است و از الف خرید می‌کند.</li>
+<li><strong>کارخانه‌ی الف</strong> (<code class="nw">supplier-a</code>) دیسک ترمز می‌سازد. قطعه‌ی اصلی آن <code class="nw">BS-100</code> (دیسک ترمز جلو، به آلمانی «<bdi class="nw" dir="ltr">Bremsscheibe vorne</bdi>») است.</li>
+<li><strong>شرکت ب</strong> (<code class="nw">carmaker-b</code>) خودروساز است و از الف خرید می‌کند.</li>
 <li><strong>نیاز:</strong> ب باید موجودی انبار الف را بداند، بدون اینکه الف کنترل داده‌اش را از دست بدهد.</li>
 </ul>
 <p>هر لایه یک تکه از همین مسئله را حل می‌کند. در بخش ۷ همه‌ی تکه‌ها کنار هم می‌آیند.</p>
@@ -372,9 +372,9 @@ hr{border:0;border-top:1px solid var(--line);margin:1.5rem 0}
 <p>یعنی داده نمایش قاعده‌مند اطلاعات است، به‌شکلی که بشود آن را منتقل، تفسیر یا پردازش کرد.</p>
 <p class="lbl lbl-exp"><strong>توضیح.</strong> سه نکته در این تعریف هست:</p>
 <ol>
-<li>داده یک <strong>نمایش</strong> است، نه خود واقعیت. عدد <code>42</code> نمایش تعداد دیسک‌های انبار است.</li>
+<li>داده یک <strong>نمایش</strong> است، نه خود واقعیت. عدد <code class="nw">42</code> نمایش تعداد دیسک‌های انبار است.</li>
 <li>داده <strong>قاعده‌مند</strong> است، یعنی شکل مشخصی دارد (عدد صحیح، متن، تصویر با قالب معین).</li>
-<li>داده باید <strong>تفسیر</strong> شود. <code>42</code> بدون توضیح می‌تواند تعداد، وزن یا دما باشد.</li>
+<li>داده باید <strong>تفسیر</strong> شود. <code class="nw">42</code> بدون توضیح می‌تواند تعداد، وزن یا دما باشد.</li>
 </ol>
 <p class="lbl lbl-kinds"><strong>انواع.</strong> داده را از چند جهت دسته‌بندی می‌کنند:</p>
 <div class="tablewrap"><table>
@@ -404,7 +404,7 @@ hr{border:0;border-top:1px solid var(--line);margin:1.5rem 0}
 <tr>
 <td>نقش در کسب‌وکار</td>
 <td>داده‌ی پایه <bdi class="nw" dir="ltr">(Master Data / Stammdaten)</bdi></td>
-<td>مشخصات قطعه‌ی <code>BS-100</code>، فهرست مشتریان</td>
+<td>مشخصات قطعه‌ی <code class="nw">BS-100</code>، فهرست مشتریان</td>
 </tr>
 <tr>
 <td>نقش در کسب‌وکار</td>
@@ -442,11 +442,11 @@ hr{border:0;border-top:1px solid var(--line);margin:1.5rem 0}
 <tbody>
 <tr>
 <td>داده <bdi class="nw" dir="ltr">(Data)</bdi></td>
-<td><code>42</code></td>
+<td><code class="nw">42</code></td>
 </tr>
 <tr>
 <td>اطلاعات <bdi class="nw" dir="ltr">(Information)</bdi></td>
-<td>«۴۲ دیسک ترمز <code>BS-100</code> آماده‌ی ارسال، در انبار الف، امروز ساعت ۸»</td>
+<td>«۴۲ دیسک ترمز <code class="nw">BS-100</code> آماده‌ی ارسال، در انبار الف، امروز ساعت ۸»</td>
 </tr>
 <tr>
 <td>دانش <bdi class="nw" dir="ltr">(Knowledge)</bdi></td>
@@ -458,10 +458,11 @@ hr{border:0;border-top:1px solid var(--line);margin:1.5rem 0}
 </tr>
 </tbody>
 </table></div>
-<p class="lbl lbl-kinds"><strong>انواع.</strong> همان چهار سطح جدول بالا.</p>
-<p class="lbl lbl-job"><strong>ربط به شغل.</strong> وقتی دو آدم حرف می‌زنند، زمینه خودبه‌خود منتقل می‌شود. وقتی دو نرم‌افزار حرف می‌زنند، گیرنده فقط همان چیزی را دارد که دریافت کرده است. برای اینکه <code>42</code> نزد گیرنده اطلاعات شود، دو راه هست که در عمل با هم به کار می‌روند:</p>
+<p>داده پایین‌ترین سطح هرم (قاعده) و خرد بالاترین سطح آن است. هر سطح از سطح پایین‌تر ساخته می‌شود: داده وقتی در زمینه قرار بگیرد اطلاعات می‌شود. اطلاعات وقتی فهمیده و به کار بسته شود دانش می‌شود. دانش وقتی با قضاوت درباره‌ی اینکه چه کاری درست است همراه شود خرد می‌شود.</p>
+<p class="lbl lbl-kinds"><strong>انواع.</strong> همان چهار سطح جدول بالا، از پایین به بالا: داده، اطلاعات، دانش، خرد.</p>
+<p class="lbl lbl-job"><strong>ربط به شغل.</strong> وقتی دو آدم حرف می‌زنند، زمینه خودبه‌خود منتقل می‌شود. وقتی دو نرم‌افزار حرف می‌زنند، گیرنده فقط همان چیزی را دارد که دریافت کرده است. برای اینکه <code class="nw">42</code> نزد گیرنده اطلاعات شود، دو راه هست که در عمل با هم به کار می‌روند:</p>
 <ul>
-<li><strong>معنا همراه داده برود:</strong> پیام خودش برچسب دارد، مثل <code>"quantity": 42</code>، یا به تعریف واژه‌ها پیوند می‌دهد (بخش ۱.۷، <bdi class="nw" dir="ltr">(JSON-LD)</bdi>).</li>
+<li><strong>معنا همراه داده برود:</strong> پیام خودش برچسب دارد، مثل <code class="nw">"quantity": 42</code>، یا به تعریف واژه‌ها پیوند می‌دهد (بخش ۱.۷، <bdi class="nw" dir="ltr">(JSON-LD)</bdi>).</li>
 <li><strong>دو طرف از قبل روی معنا توافق کنند:</strong> یک مدل اطلاعاتی مشترک (بخش ۱.۴).</li>
 </ul>
 <p>کل فناوری فضای داده روی همین دو راه ساخته شده است.</p>
@@ -603,8 +604,9 @@ hr{border:0;border-top:1px solid var(--line);margin:1.5rem 0}
 </tr>
 </tbody>
 </table></div>
+<p>دلیل استفاده از استاندارد: وقتی چند سازمان مستقل یک استاندارد را به کار می‌برند، برای واژه‌هایی مثل «مشتری»، «سفارش»، «بیمار» یا «کد کشور» تعریف یکسان دارند. همین تعریف مشترک پایه‌ی تعامل‌پذیری معنایی است (بخش ۱.۸). استاندارد درباره‌ی محصول پایگاه داده، ساختار جدول‌ها یا رمزنگاری چیزی تعیین نمی‌کند و اعتبارسنجی داده‌ی ورودی را هم غیرلازم نمی‌کند.</p>
 <p class="lbl lbl-job"><strong>ربط به شغل.</strong> این واژه عیناً در وظیفه‌ی اول آگهی آمده است: طراحی <bdi class="nw" dir="ltr">(Informationsmodelle)</bdi> برای اکوسیستم‌های داده. دو سازمان لازم نیست پایگاه داده‌ی یکسان داشته باشند. کافی است روی یک مدل اطلاعاتی مشترک توافق کنند و هر کدام داده‌ی خودش را به آن نگاشت کند. پروتکل فضای داده از <bdi class="nw" dir="ltr">(DCAT)</bdi> و <bdi class="nw" dir="ltr">(ODRL)</bdi> استفاده می‌کند (بخش ۳.۵). مقاله‌ی <bdi class="nw" dir="ltr">(AI Spaces)</bdi> هم <bdi class="nw" dir="ltr">(AAS)</bdi> را نمونه‌ی چارچوب معنایی لازم برای همکاری عامل‌ها نام می‌برد (بخش ۵.۵).</p>
-<p class="lbl lbl-tip"><strong>نکته‌ی مصاحبه.</strong> فرق مدل اطلاعاتی و مدل داده: اولی معنا را مستقل از فناوری تعریف می‌کند و دومی همان را برای یک فناوری پیاده می‌کند. یک مدل اطلاعاتی می‌تواند چند مدل داده داشته باشد.</p>
+<p class="lbl lbl-tip"><strong>نکته‌ی مصاحبه.</strong> فرق مدل اطلاعاتی و مدل داده: اولی معنا را مستقل از فناوری تعریف می‌کند و دومی همان را برای یک فناوری پیاده می‌کند. یک مدل اطلاعاتی می‌تواند چند مدل داده داشته باشد: جدول‌های <bdi class="nw" dir="ltr">(PostgreSQL)</bdi>، یک <bdi class="nw" dir="ltr">(JSON Schema)</bdi> و حتی یک برگه‌ی <bdi class="nw" dir="ltr">(Excel)</bdi> می‌توانند هر سه پیاده‌سازی همان مدل اطلاعاتی باشند. برای همین سازمان‌ها می‌توانند پایگاه داده‌ی متفاوت داشته باشند و باز روی یک مدل اطلاعاتی مشترک توافق کنند.</p>
 <h2 id="s11">۱.۵ مدل داده <bdi class="nw" dir="ltr">(Data Model / Datenmodell)</bdi></h2>
 <p class="lbl lbl-def"><strong>تعریف.</strong> مدل داده همان مفهوم‌ها را در سطح پایین‌تری از انتزاع و برای یک فناوری مشخص تعریف می‌کند و جزئیات پیاده‌سازی را در بر دارد <bdi class="nw" dir="ltr">(RFC 3444)</bdi>.</p>
 <p class="lbl lbl-exp"><strong>توضیح.</strong> یک مدل داده از این اجزا ساخته می‌شود:</p>
@@ -709,42 +711,43 @@ hr{border:0;border-top:1px solid var(--line);margin:1.5rem 0}
 </thead>
 <tbody>
 <tr>
-<td class="ltr" dir="ltr"><code>INTEGER</code> / <code>BIGINT</code></td>
+<td class="ltr" dir="ltr"><code class="nw">INTEGER</code> / <code class="nw">BIGINT</code></td>
 <td>عدد صحیح ۴ و ۸ بایتی</td>
-<td><code>BIGINT</code> برای شناسه‌ی جدول‌های بزرگ</td>
+<td><code class="nw">BIGINT</code> برای شناسه‌ی جدول‌های بزرگ</td>
 </tr>
 <tr>
-<td class="ltr" dir="ltr"><code>NUMERIC(12,2)</code></td>
+<td class="ltr" dir="ltr"><code class="nw">NUMERIC(12,2)</code></td>
 <td>عدد اعشاری دقیق</td>
-<td>برای پول همیشه این نوع، نه <code>FLOAT</code>، چون <code>FLOAT</code> خطای گردکردن دودویی دارد</td>
+<td>برای پول همیشه این نوع، نه <code class="nw">FLOAT</code>. <code class="nw">FLOAT</code> ممیز شناور دودویی است و خطای گردکردن دارد؛ مثلاً <code class="nw">0.1</code> در آن نمایش دقیق ندارد</td>
 </tr>
 <tr>
-<td class="ltr" dir="ltr"><code>VARCHAR(n)</code> / <code>CHAR(n)</code> / <code>TEXT</code></td>
+<td class="ltr" dir="ltr"><code class="nw">VARCHAR(n)</code> / <code class="nw">CHAR(n)</code> / <code class="nw">TEXT</code></td>
 <td>متن با سقف طول / طول ثابت / بی‌سقف</td>
-<td><code>CHAR(2)</code> برای کد کشور</td>
+<td><code class="nw">CHAR(2)</code> برای کد کشور</td>
 </tr>
 <tr>
-<td class="ltr" dir="ltr"><code>BOOLEAN</code></td>
+<td class="ltr" dir="ltr"><code class="nw">BOOLEAN</code></td>
 <td>درست یا نادرست</td>
 <td></td>
 </tr>
 <tr>
-<td class="ltr" dir="ltr"><code>DATE</code> / <code>TIMESTAMPTZ</code></td>
+<td class="ltr" dir="ltr"><code class="nw">DATE</code> / <code class="nw">TIMESTAMPTZ</code></td>
 <td>تاریخ / زمان با منطقه‌ی زمانی</td>
-<td>برای تبادل بین سازمان‌ها <code>TIMESTAMPTZ</code></td>
+<td>برای تبادل بین سازمان‌ها <code class="nw">TIMESTAMPTZ</code> (دلیل زیر جدول)</td>
 </tr>
 <tr>
-<td class="ltr" dir="ltr"><code>JSONB</code></td>
+<td class="ltr" dir="ltr"><code class="nw">JSONB</code></td>
 <td><bdi class="nw" dir="ltr">(JSON)</bdi> دودویی و قابل جست‌وجو</td>
-<td>برای ویژگی‌های نیمه‌ساختاریافته</td>
+<td>برای ویژگی‌های نیمه‌ساختاریافته که از سطری به سطر دیگر فرق می‌کنند. ویژگی‌های اصلی در ستون نوع‌دار با قید می‌مانند</td>
 </tr>
 <tr>
-<td class="ltr" dir="ltr"><code>BYTEA</code></td>
+<td class="ltr" dir="ltr"><code class="nw">BYTEA</code></td>
 <td>داده‌ی باینری</td>
-<td>معادل <bdi class="nw" dir="ltr">(BLOB)</bdi> در <bdi class="nw" dir="ltr">(MySQL)</bdi> و <bdi class="nw" dir="ltr">(Oracle)</bdi></td>
+<td>معادل <bdi class="nw" dir="ltr">(BLOB)</bdi> در <bdi class="nw" dir="ltr">(MySQL)</bdi> و <bdi class="nw" dir="ltr">(Oracle)</bdi>. <bdi class="nw" dir="ltr">(PostgreSQL)</bdi> نوعی به نام <code class="nw">BLOB</code> ندارد؛ برای فایل‌های خیلی بزرگ سازوکار جدای <bdi class="nw" dir="ltr">(Large Objects)</bdi> هم دارد</td>
 </tr>
 </tbody>
 </table></div>
+<p><strong>چرا <code class="nw">TIMESTAMPTZ</code>.</strong> این نوع یک لحظه‌ی مطلق را نگه می‌دارد: <bdi class="nw" dir="ltr">(PostgreSQL)</bdi> مقدار ورودی را به وقت جهانی <bdi class="nw" dir="ltr">(UTC)</bdi> تبدیل و ذخیره می‌کند و هنگام نمایش به منطقه‌ی زمانی خواننده برمی‌گرداند. زمان بدون منطقه مبهم است: «ساعت ۸:۰۰» به وقت آلمان <bdi class="nw" dir="ltr">(CET)</bdi> و به وقت جهانی <bdi class="nw" dir="ltr">(UTC)</bdi> یک ساعت با هم فرق دارند. شرکا در منطقه‌های زمانی مختلف کار می‌کنند، پس زمان محلیِ بدون منطقه به تفسیر اشتباه می‌رسد.</p>
 <h3 id="s13">۱.۵.۲ کلیدها و روابط</h3>
 <div class="tablewrap"><table>
 <thead>
@@ -756,7 +759,7 @@ hr{border:0;border-top:1px solid var(--line);margin:1.5rem 0}
 <tbody>
 <tr>
 <td>کلید اصلی <bdi class="nw" dir="ltr">(Primary Key)</bdi></td>
-<td>هر سطر را یکتا مشخص می‌کند. خودبه‌خود <code>NOT NULL</code> و <code>UNIQUE</code> است</td>
+<td>هر سطر را یکتا مشخص می‌کند. خودبه‌خود <code class="nw">NOT NULL</code> و <code class="nw">UNIQUE</code> است</td>
 </tr>
 <tr>
 <td>کلید خارجی <bdi class="nw" dir="ltr">(Foreign Key)</bdi></td>
@@ -764,18 +767,19 @@ hr{border:0;border-top:1px solid var(--line);margin:1.5rem 0}
 </tr>
 <tr>
 <td>کلید جانشین <bdi class="nw" dir="ltr">(Surrogate Key)</bdi></td>
-<td>شناسه‌ی ساخته‌ی سیستم، بدون معنای تجاری، مثل <code>customer_id</code></td>
+<td>شناسه‌ی ساخته‌ی سیستم، بدون معنای تجاری، مثل <code class="nw">customer_id</code></td>
 </tr>
 <tr>
-<td>کلید طبیعی <bdi class="nw" dir="ltr">(Natural Key)</bdi></td>
-<td>شناسه‌ای که در دنیای واقعی معنا دارد، مثل شناسه‌ی مالیاتی</td>
+<td>کلید طبیعی <bdi class="nw" dir="ltr">(Natural Key)</bdi> یا کلید تجاری <bdi class="nw" dir="ltr">(Business Key)</bdi></td>
+<td>شناسه‌ای که در دنیای واقعی معنا دارد، مثل شناسه‌ی مالیاتی <bdi class="nw" dir="ltr">(VAT ID)</bdi></td>
 </tr>
 <tr>
 <td>کلید ترکیبی <bdi class="nw" dir="ltr">(Composite Key)</bdi></td>
-<td>کلیدی که از چند ستون ساخته شده است</td>
+<td>کلیدی که از چند ستون ساخته شده است. در <bdi class="nw" dir="ltr">(SQL)</bdi> به‌شکل قید جدول نوشته می‌شود: <code class="nw">PRIMARY KEY (order_id, line_no)</code></td>
 </tr>
 </tbody>
 </table></div>
+<p>طراحی رایج: کلید جانشین به‌عنوان کلید اصلی، به‌اضافه‌ی قید <code class="nw">UNIQUE</code> روی کلید طبیعی. در جدول <code class="nw">customer</code> پایین، <code class="nw">customer_id</code> کلید جانشین و <code class="nw">vat_id</code> کلید طبیعی است.</p>
 <p>انواع رابطه:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -787,7 +791,7 @@ hr{border:0;border-top:1px solid var(--line);margin:1.5rem 0}
 <tbody>
 <tr>
 <td>یک به یک (1:1)</td>
-<td>کلید خارجی با قید <code>UNIQUE</code></td>
+<td>کلید خارجی با قید <code class="nw">UNIQUE</code></td>
 </tr>
 <tr>
 <td>یک به چند <bdi class="nw" dir="ltr">(1:N)</bdi></td>
@@ -795,11 +799,11 @@ hr{border:0;border-top:1px solid var(--line);margin:1.5rem 0}
 </tr>
 <tr>
 <td>چند به چند <bdi class="nw" dir="ltr">(M:N)</bdi></td>
-<td>جدول واسط با دو کلید خارجی، مثل <code>order_line</code> بین سفارش و محصول</td>
+<td>جدول واسط با دو کلید خارجی، مثل <code class="nw">order_line</code> بین سفارش و محصول</td>
 </tr>
 </tbody>
 </table></div>
-<p>رفتار هنگام حذف سطر والد: <code>ON DELETE RESTRICT</code> حذف را تا وقتی فرزند وجود دارد رد می‌کند. <code>ON DELETE CASCADE</code> فرزندها را هم حذف می‌کند.</p>
+<p>رفتار هنگام حذف سطر والد: <code class="nw">ON DELETE RESTRICT</code> حذف را تا وقتی فرزند وجود دارد رد می‌کند. <code class="nw">ON DELETE CASCADE</code> فرزندها را هم حذف می‌کند.</p>
 <h3 id="s14">۱.۵.۳ قیدها</h3>
 <div class="tablewrap"><table>
 <thead>
@@ -810,37 +814,38 @@ hr{border:0;border-top:1px solid var(--line);margin:1.5rem 0}
 </thead>
 <tbody>
 <tr>
-<td class="ltr" dir="ltr"><code>NOT NULL</code></td>
+<td class="ltr" dir="ltr"><code class="nw">NOT NULL</code></td>
 <td>خالی‌بودن ستون ممنوع</td>
 </tr>
 <tr>
-<td class="ltr" dir="ltr"><code>UNIQUE</code></td>
+<td class="ltr" dir="ltr"><code class="nw">UNIQUE</code></td>
 <td>مقدار تکراری ممنوع</td>
 </tr>
 <tr>
-<td class="ltr" dir="ltr"><code>PRIMARY KEY</code></td>
+<td class="ltr" dir="ltr"><code class="nw">PRIMARY KEY</code></td>
 <td>یکتا و غیرخالی؛ شناسه‌ی سطر</td>
 </tr>
 <tr>
-<td class="ltr" dir="ltr"><code>FOREIGN KEY</code> (<code>REFERENCES</code>)</td>
+<td class="ltr" dir="ltr"><code class="nw">FOREIGN KEY</code> (<code class="nw">REFERENCES</code>)</td>
 <td>مقدار باید در جدول مرجع وجود داشته باشد</td>
 </tr>
 <tr>
-<td class="ltr" dir="ltr"><code>CHECK</code></td>
-<td>شرط دلخواه، مثل <code>CHECK (quantity &gt; 0)</code> یا <code>CHECK (age &gt;= 18)</code></td>
+<td class="ltr" dir="ltr"><code class="nw">CHECK</code></td>
+<td>شرط دلخواه، مثل <code class="nw">CHECK (quantity &gt; 0)</code> یا <code class="nw">CHECK (age &gt;= 18)</code></td>
 </tr>
 <tr>
-<td class="ltr" dir="ltr"><code>DEFAULT</code></td>
-<td>اگر مقداری داده نشود، این مقدار گذاشته می‌شود. چیزی را محدود نمی‌کند</td>
+<td class="ltr" dir="ltr"><code class="nw">DEFAULT</code></td>
+<td>اگر مقداری داده نشود، این مقدار گذاشته می‌شود. چیزی را محدود نمی‌کند. در دستور زبان <bdi class="nw" dir="ltr">(PostgreSQL)</bdi> کنار قیدهای ستون <bdi class="nw" dir="ltr">(Column Constraint)</bdi> نوشته می‌شود، ولی از نظر مفهومی مقدار می‌گذارد، نه محدودیت</td>
 </tr>
 </tbody>
 </table></div>
 <p>دو نکته درباره‌ی شمارنده‌ی خودکار:</p>
 <ul>
-<li><code>SERIAL</code> قید نیست. میان‌بری است برای «ستون عدد صحیح + شمارنده <bdi class="nw" dir="ltr">(Sequence)</bdi> + مقدار پیش‌فرض». خودش جلوی تکرار را نمی‌گیرد. یکتایی را <code>PRIMARY KEY</code> یا <code>UNIQUE</code> تضمین می‌کند.</li>
-<li>شکل استاندارد امروزی <code>GENERATED ALWAYS AS IDENTITY</code> است.</li>
+<li><code class="nw">SERIAL</code> قید نیست و طبق مستندات <bdi class="nw" dir="ltr">(PostgreSQL)</bdi> نوع واقعی هم نیست. میان‌بری است برای «ستون عدد صحیح + شمارنده <bdi class="nw" dir="ltr">(Sequence)</bdi> + مقدار پیش‌فرض <code class="nw">nextval(...)</code>». خودش جلوی تکرار را نمی‌گیرد. یکتایی را <code class="nw">PRIMARY KEY</code> یا <code class="nw">UNIQUE</code> تضمین می‌کند.</li>
+<li>شکل استاندارد امروزی <code class="nw">GENERATED ALWAYS AS IDENTITY</code> است. با <code class="nw">ALWAYS</code> درج دستی مقدار در آن ستون خطا می‌دهد، مگر اینکه عبارت <code class="nw">OVERRIDING SYSTEM VALUE</code> نوشته شود. شکل دیگر، <code class="nw">GENERATED BY DEFAULT AS IDENTITY</code>، درج دستی را می‌پذیرد.</li>
+<li>شمارنده تراکنشی نیست: درج ناموفق یا تراکنشی که برگردانده شود <bdi class="nw" dir="ltr">(Rollback)</bdi> هم شماره را مصرف می‌کند. پس شناسه‌های خودکار ممکن است فاصله <bdi class="nw" dir="ltr">(Gap)</bdi> داشته باشند و نباید فرض شود پشت سر هم هستند.</li>
 </ul>
-<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> مدل داده‌ی سفارش روی <bdi class="nw" dir="ltr">(PostgreSQL 16)</bdi> ساخته شد (فایل <code>examples/sql/schema.sql</code>). بخشی از آن:</p>
+<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> مدل داده‌ی سفارش روی <bdi class="nw" dir="ltr">(PostgreSQL 16)</bdi> ساخته شد (فایل <code class="nw">examples/sql/schema.sql</code>). بخشی از آن:</p>
 <pre><code class="language-sql">CREATE TABLE customer (
     customer_id   BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     vat_id        VARCHAR(20)  NOT NULL UNIQUE,
@@ -855,17 +860,27 @@ CREATE TABLE purchase_order (
     status        VARCHAR(12) NOT NULL DEFAULT 'OPEN'
                   CHECK (status IN ('OPEN','CONFIRMED','SHIPPED','CANCELLED'))
 );
+CREATE TABLE order_line (                 -- junction table between purchase_order and product (M:N)
+    order_id      BIGINT  NOT NULL REFERENCES purchase_order(order_id) ON DELETE CASCADE,
+    line_no       INTEGER NOT NULL,
+    product_id    BIGINT  NOT NULL REFERENCES product(product_id),
+    quantity      INTEGER NOT NULL CHECK (quantity &gt; 0),
+    PRIMARY KEY (order_id, line_no)       -- composite key
+);
 </code></pre>
+<p>در این طرح حذف مشتری‌ای که سفارش دارد رد می‌شود (<code class="nw">RESTRICT</code>)، ولی حذف یک سفارش سطرهای <code class="nw">order_line</code> آن را هم حذف می‌کند (<code class="nw">CASCADE</code>).</p>
 <p>وقتی هر قید عمداً نقض شد، پایگاه داده این خطاها را داد:</p>
 <pre><code>NOT NULL    -&gt; ERROR: null value in column "name" of relation "customer" violates not-null constraint
 UNIQUE      -&gt; ERROR: duplicate key value violates unique constraint "customer_vat_id_key"
 CHECK       -&gt; ERROR: new row for relation "customer" violates check constraint "customer_country_code_check"
 FOREIGN KEY -&gt; ERROR: insert or update on table "purchase_order" violates foreign key constraint
+                      "purchase_order_customer_id_fkey"
                DETAIL: Key (customer_id)=(999) is not present in table "customer".
 RESTRICT    -&gt; ERROR: update or delete on table "customer" violates foreign key constraint ... still referenced
 IDENTITY    -&gt; ERROR: cannot insert a non-DEFAULT value into column "customer_id"
+               HINT:  Use OVERRIDING SYSTEM VALUE to override.
 </code></pre>
-<p>آزمایش <code>SERIAL</code> بدون کلید اصلی نشان داد دو سطر با <code>id = 1</code> بدون هیچ خطایی ذخیره می‌شوند. همچنین درج‌های ناموفق شماره مصرف کردند، پس شناسه‌های خودکار ممکن است فاصله داشته باشند.</p>
+<p>آزمایش <code class="nw">SERIAL</code> بدون کلید اصلی نشان داد دو سطر با <code class="nw">id = 1</code> بدون هیچ خطایی ذخیره می‌شوند. فاصله در شناسه‌ها هم دیده شد: بعد از مشتری اول (شناسه‌ی ۱)، دو درج ناموفق (نقض <code class="nw">NOT NULL</code> و نقض <code class="nw">UNIQUE</code>) شماره‌های ۲ و ۳ را مصرف کردند و مشتری معتبر بعدی شناسه‌ی ۴ گرفت، نه ۲.</p>
 <h3 id="s15">۱.۵.۴ سه مفهوم پایه‌ی دیگر پایگاه داده</h3>
 <ul>
 <li><strong>نرمال‌سازی <bdi class="nw" dir="ltr">(Normalization)</bdi>:</strong> حذف تکرار داده برای جلوگیری از ناسازگاری. فرم اول <bdi class="nw" dir="ltr">(1NF)</bdi>: هر خانه یک مقدار تجزیه‌ناپذیر دارد. فرم دوم <bdi class="nw" dir="ltr">(2NF)</bdi>: هیچ ستونی فقط به بخشی از کلید ترکیبی وابسته نیست. فرم سوم <bdi class="nw" dir="ltr">(3NF)</bdi>: هیچ ستون غیرکلیدی به ستون غیرکلیدی دیگر وابسته نیست.</li>
@@ -907,7 +922,7 @@ IDENTITY    -&gt; ERROR: cannot insert a non-DEFAULT value into column "customer
 </tr>
 </tbody>
 </table></div>
-<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> همان مدل سفارش با <bdi class="nw" dir="ltr">(Pydantic)</bdi> (فایل <code>examples/python/pydantic_models.py</code>):</p>
+<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> همان مدل سفارش با <bdi class="nw" dir="ltr">(Pydantic)</bdi> (فایل <code class="nw">examples/python/pydantic_models.py</code>):</p>
 <pre><code class="language-python">class OrderLine(BaseModel):
     sku: str
     quantity: int = Field(gt=0)                                           # CHECK (quantity &gt; 0)
@@ -918,12 +933,13 @@ class PurchaseOrder(BaseModel):
     status: Literal["OPEN", "CONFIRMED", "SHIPPED", "CANCELLED"] = "OPEN"
     lines: list[OrderLine] = Field(min_length=1)                          # cardinality 1..*
 </code></pre>
-<p>خروجی برای یک سفارش نامعتبر:</p>
+<p>یک سفارش نامعتبر با چهار خطا داده شد: کد کشور <code class="nw">de</code> (حروف کوچک)، وضعیت <code class="nw">LOST</code>، تعداد <code class="nw">0</code> و قیمتی با سه رقم اعشار. خروجی:</p>
 <pre><code>buyer.country_code -&gt; String should match pattern '^[A-Z]{2}$'
 status             -&gt; Input should be 'OPEN', 'CONFIRMED', 'SHIPPED' or 'CANCELLED'
 lines.0.quantity   -&gt; Input should be greater than 0
 lines.0.unit_price -&gt; Decimal input should have no more than 2 decimal places
 </code></pre>
+<p>هر چهار خطا پیش از رسیدن داده به پایگاه داده برگشتند.</p>
 <p class="lbl lbl-job"><strong>ربط به شغل.</strong> <bdi class="nw" dir="ltr">(JSON Schema)</bdi> در دو جای اصلی این شغل ظاهر می‌شود. پیام‌های پروتکل فضای داده با <bdi class="nw" dir="ltr">(JSON Schema)</bdi> تعریف شده‌اند (بخش ۳.۵). ابزارهایی که به یک مدل زبانی معرفی می‌شوند هم ورودی‌شان را با <bdi class="nw" dir="ltr">(JSON Schema)</bdi> توصیف می‌کنند (بخش ۴.۳).</p>
 <h2 id="s17">۱.۷ قالب داده و سریال‌سازی <bdi class="nw" dir="ltr">(Data Format / Serialization)</bdi></h2>
 <p class="lbl lbl-def"><strong>تعریف.</strong> قالب داده قاعده‌ی نوشتن داده به‌شکل دنباله‌ای از بایت یا نویسه است. سریال‌سازی <bdi class="nw" dir="ltr">(Serialization)</bdi> تبدیل داده‌ی درون حافظه‌ی برنامه به آن قالب است. عمل وارونه <bdi class="nw" dir="ltr">(Deserialization)</bdi> نام دارد.</p>
@@ -975,7 +991,7 @@ back = json.loads(text)      # deserialization: JSON text -&gt; dict
 </tr>
 </tbody>
 </table></div>
-<p><strong><bdi class="nw" dir="ltr">(JSON-LD)</bdi></strong> همان <bdi class="nw" dir="ltr">(JSON)</bdi> است با سه کلید ویژه: <code>@context</code> هر کلید را به تعریف آن در یک واژگان مشترک وصل می‌کند، <code>@id</code> شناسه‌ی جهانی شیء است و <code>@type</code> نوع آن را می‌گوید. نمونه از پاسخ واقعی <bdi class="nw" dir="ltr">(EDC)</bdi>:</p>
+<p><strong><bdi class="nw" dir="ltr">(JSON-LD)</bdi></strong>، مخفف <bdi class="nw" dir="ltr">(JSON for Linked Data)</bdi>، همان <bdi class="nw" dir="ltr">(JSON)</bdi> است با سه کلید ویژه: <code class="nw">@context</code> هر کلید را به تعریف آن در یک واژگان مشترک وصل می‌کند، <code class="nw">@id</code> شناسه‌ی جهانی شیء است و <code class="nw">@type</code> نوع آن را می‌گوید. نمونه از پاسخ واقعی <bdi class="nw" dir="ltr">(EDC)</bdi>:</p>
 <pre><code class="language-json">{
   "@context": ["https://w3id.org/dspace/2025/1/context.jsonld"],
   "@id": "assetId",
@@ -983,7 +999,7 @@ back = json.loads(text)      # deserialization: JSON text -&gt; dict
   "hasPolicy": [{ "@type": "Offer" }]
 }
 </code></pre>
-<p>با <code>@context</code> گیرنده می‌داند <code>Dataset</code> و <code>hasPolicy</code> دقیقاً همان مفهوم‌های واژگان <bdi class="nw" dir="ltr">(DCAT)</bdi> و <bdi class="nw" dir="ltr">(ODRL)</bdi> هستند. یعنی مدل اطلاعاتی همراه داده سفر می‌کند.</p>
+<p>با <code class="nw">@context</code> گیرنده می‌داند <code class="nw">Dataset</code> و <code class="nw">hasPolicy</code> دقیقاً همان مفهوم‌های واژگان <bdi class="nw" dir="ltr">(DCAT)</bdi> و <bdi class="nw" dir="ltr">(ODRL)</bdi> هستند. یعنی مدل اطلاعاتی همراه داده سفر می‌کند.</p>
 <p class="lbl lbl-job"><strong>ربط به شغل.</strong> همه‌ی پیام‌های پروتکل فضای داده <bdi class="nw" dir="ltr">(JSON-LD)</bdi> هستند. در <bdi class="nw" dir="ltr">(FastAPI)</bdi> سریال‌سازی را <bdi class="nw" dir="ltr">(Pydantic)</bdi> خودکار انجام می‌دهد.</p>
 <h2 id="s18">۱.۸ تعامل‌پذیری <bdi class="nw" dir="ltr">(Interoperability / Interoperabilität)</bdi></h2>
 <p class="lbl lbl-def"><strong>تعریف.</strong> توانایی دو یا چند سیستم برای تبادل اطلاعات و استفاده از اطلاعاتی که تبادل شده است <bdi class="nw" dir="ltr">(IEEE Std 610.12)</bdi>.</p>
@@ -1204,7 +1220,7 @@ back = json.loads(text)      # deserialization: JSON text -&gt; dict
 <tr>
 <td>انتقال <bdi class="nw" dir="ltr">(Transport)</bdi></td>
 <td>۴</td>
-<td>قطعه <bdi class="nw" dir="ltr">(Segment)</bdi></td>
+<td>قطعه <bdi class="nw" dir="ltr">(Segment)</bdi> در <bdi class="nw" dir="ltr">(TCP)</bdi>؛ داده‌نگار <bdi class="nw" dir="ltr">(Datagram)</bdi> در <bdi class="nw" dir="ltr">(UDP)</bdi></td>
 <td>پورت <bdi class="nw" dir="ltr">(Port)</bdi></td>
 <td><bdi class="nw" dir="ltr">(TCP)</bdi>، <bdi class="nw" dir="ltr">(UDP)</bdi></td>
 </tr>
@@ -1231,17 +1247,18 @@ back = json.loads(text)      # deserialization: JSON text -&gt; dict
 [ IP header: source IP, destination IP | ...        ]         internet
 [ Ethernet header: MAC addresses | ...        | FCS ]         link
 </code></pre>
+<p><strong>حداکثر واحد انتقال <bdi class="nw" dir="ltr">(Maximum Transmission Unit / MTU)</bdi>.</strong> هر شبکه در لایه‌ی پیوند برای بزرگ‌ترین بسته‌ای که در یک قاب جا می‌شود یک سقف دارد. به این سقف <bdi class="nw" dir="ltr">(MTU)</bdi> می‌گویند. در <bdi class="nw" dir="ltr">(Ethernet)</bdi> مقدار معمول آن ۱۵۰۰ بایت است. پیامی که بزرگ‌تر باشد در یک قاب جا نمی‌شود، پس <bdi class="nw" dir="ltr">(TCP)</bdi> آن را به چند قطعه می‌شکند و گیرنده قطعه‌ها را با شماره‌ی ترتیب دوباره کنار هم می‌گذارد (بخش ۲.۴).</p>
 <p class="lbl lbl-kinds"><strong>انواع.</strong> دو مدل بالا: <bdi class="nw" dir="ltr">(OSI)</bdi> با هفت لایه و <bdi class="nw" dir="ltr">(TCP/IP)</bdi> با چهار لایه.</p>
 <p class="lbl lbl-job"><strong>ربط به شغل.</strong> وقتی یک انتقال در فضای داده کار نمی‌کند، باید بدانید خطا در کدام لایه است: نام دامنه پیدا نشده <bdi class="nw" dir="ltr">(DNS)</bdi>، اتصال برقرار نشده <bdi class="nw" dir="ltr">(TCP)</bdi>، گواهی معتبر نیست <bdi class="nw" dir="ltr">(TLS)</bdi>، یا پاسخ ۴۰۳ برگشته (کاربرد).</p>
 <h2 id="s23">۲.۴ پروتکل‌های انتقال: <bdi class="nw" dir="ltr">(TCP)</bdi>، <bdi class="nw" dir="ltr">(UDP)</bdi>، <bdi class="nw" dir="ltr">(QUIC)</bdi></h2>
 <p class="lbl lbl-def"><strong>تعریف.</strong> لایه‌ی انتقال داده را بین دو برنامه روی دو ماشین جابه‌جا می‌کند. هر برنامه با یک شماره‌ی پورت مشخص می‌شود.</p>
 <p class="lbl lbl-exp"><strong>توضیح.</strong> <bdi class="nw" dir="ltr">(TCP)</bdi> پیش از ارسال داده یک اتصال می‌سازد:</p>
 <ol>
-<li>کلاینت <code>SYN</code> با یک شماره‌ی ترتیب <bdi class="nw" dir="ltr">(Sequence Number)</bdi> تصادفی می‌فرستد.</li>
-<li>سرور <code>SYN-ACK</code> برمی‌گرداند.</li>
-<li>کلاینت <code>ACK</code> می‌فرستد. اتصال برقرار است.</li>
+<li>کلاینت <code class="nw">SYN</code> با یک شماره‌ی ترتیب <bdi class="nw" dir="ltr">(Sequence Number)</bdi> تصادفی می‌فرستد.</li>
+<li>سرور <code class="nw">SYN-ACK</code> برمی‌گرداند.</li>
+<li>کلاینت <code class="nw">ACK</code> می‌فرستد. اتصال برقرار است.</li>
 </ol>
-<p>به این سه قدم دست‌دهی سه‌مرحله‌ای <bdi class="nw" dir="ltr">(Three-Way Handshake)</bdi> می‌گویند. بعد از آن، هر بایت شماره دارد و گیرنده با عدد <bdi class="nw" dir="ltr">(ack)</bdi> می‌گوید «بایت بعدی که منتظرش هستم کدام است». اگر تأیید نرسد، فرستنده دوباره می‌فرستد. اتصال با <code>FIN</code> بسته می‌شود.</p>
+<p>به این سه قدم دست‌دهی سه‌مرحله‌ای <bdi class="nw" dir="ltr">(Three-Way Handshake)</bdi> می‌گویند. بعد از آن، هر بایت شماره دارد و گیرنده با عدد <bdi class="nw" dir="ltr">(ack)</bdi> می‌گوید «بایت بعدی که منتظرش هستم کدام است». اگر تأیید نرسد، فرستنده دوباره می‌فرستد. اتصال با <code class="nw">FIN</code> بسته می‌شود.</p>
 <p class="lbl lbl-kinds"><strong>انواع.</strong></p>
 <div class="tablewrap"><table>
 <thead>
@@ -1279,7 +1296,7 @@ back = json.loads(text)      # deserialization: JSON text -&gt; dict
 </tr>
 </tbody>
 </table></div>
-<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> یک درخواست <bdi class="nw" dir="ltr">(HTTP)</bdi> با ماژول <code>socket</code> فرستاده و با <bdi class="nw" dir="ltr">(tcpdump)</bdi> ضبط شد (فایل‌های <code>examples/network</code>):</p>
+<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> یک درخواست <bdi class="nw" dir="ltr">(HTTP)</bdi> با ماژول <code class="nw">socket</code> فرستاده و با <bdi class="nw" dir="ltr">(tcpdump)</bdi> ضبط شد (فایل‌های <code class="nw">examples/network</code>):</p>
 <pre><code>1  client:60514 &gt; server:8000  [S]   seq 3156696804                 SYN
 2  server &gt; client             [S.]  seq 168400836 ack 3156696805   SYN-ACK
 3  client &gt; server             [.]   ack 168400837                  ACK, connection open
@@ -1289,13 +1306,19 @@ back = json.loads(text)      # deserialization: JSON text -&gt; dict
 8  server &gt; client             [P.]  length 50                      JSON body
 10 server &gt; client             [F.]                                 FIN
 </code></pre>
-<p>در خط ۵، <code>3156696805 + 93 = 3156696898</code>. پورت کلاینت (۶۰۵۱۴) موقت است و سیستم‌عامل آن را انتخاب کرده است. پورت سرور (۸۰۰۰) ثابت است.</p>
+<p>چطور این خروجی را بخوانید:</p>
+<ul>
+<li><strong>پرچم‌ها <bdi class="nw" dir="ltr">(Flags)</bdi>.</strong> حرف‌های داخل کروشه پرچم‌های سرآیند <bdi class="nw" dir="ltr">(TCP)</bdi> هستند: <code class="nw">S</code> یعنی <code class="nw">SYN</code> (شروع اتصال)، <code class="nw">F</code> یعنی <code class="nw">FIN</code> (پایان اتصال)، <code class="nw">P</code> یعنی <code class="nw">PSH</code> (<bdi class="nw" dir="ltr">Push</bdi>: این داده را بدون معطلی به برنامه تحویل بده) و نقطه یعنی <code class="nw">ACK</code> (تأیید). پس <code class="nw">[S.]</code> یعنی <code class="nw">SYN</code> همراه <code class="nw">ACK</code>، <code class="nw">[P.]</code> یعنی <code class="nw">PSH</code> همراه <code class="nw">ACK</code> (قطعه‌ای که داده دارد) و <code class="nw">[F.]</code> یعنی <code class="nw">FIN</code> همراه <code class="nw">ACK</code>.</li>
+<li><strong>شماره‌ها.</strong> در خط ۵، <code class="nw">3156696805 + 93 = 3156696898</code>: سرور می‌گوید ۹۳ بایت را گرفته و منتظر بایت بعدی است.</li>
+<li><strong>آدرس‌ها.</strong> کلاینت و سرور در این آزمایش روی یک ماشین بودند، پس آدرس <bdi class="nw" dir="ltr">(IP)</bdi> هر دو <code class="nw">127.0.0.1</code> بود (آدرس خودِ ماشین، <bdi class="nw" dir="ltr">Loopback</bdi>). پورت سرور (۸۰۰۰) ثابت است، چون کلاینت باید از قبل آن را بداند. پورت کلاینت (۶۰۵۱۴) یک پورت موقت <bdi class="nw" dir="ltr">(Ephemeral Port)</bdi> است: سیستم‌عامل برای هر اتصال تازه یک پورت آزاد انتخاب می‌کند، برای همین در هر اجرا عدد دیگری است.</li>
+<li><strong>شناسه‌ی اتصال.</strong> هر اتصال <bdi class="nw" dir="ltr">(TCP)</bdi> با چهار مقدار شناخته می‌شود: آدرس <bdi class="nw" dir="ltr">(IP)</bdi> مبدأ، پورت مبدأ، آدرس <bdi class="nw" dir="ltr">(IP)</bdi> مقصد و پورت مقصد.</li>
+</ul>
 <p class="lbl lbl-job"><strong>ربط به شغل.</strong> <bdi class="nw" dir="ltr">(EDC)</bdi> و همه‌ی رابط‌های آن روی <bdi class="nw" dir="ltr">(HTTP)</bdi> و در نتیجه روی <bdi class="nw" dir="ltr">(TCP)</bdi> کار می‌کنند. انتقال‌های جریانی صنعتی می‌توانند از پروتکل‌های دیگر مثل <bdi class="nw" dir="ltr">(Kafka)</bdi> یا <bdi class="nw" dir="ltr">(MQTT)</bdi> استفاده کنند.</p>
 <h2 id="s24">۲.۵ سامانه‌ی نام دامنه <bdi class="nw" dir="ltr">(DNS)</bdi></h2>
 <p class="lbl lbl-def"><strong>تعریف.</strong> <bdi class="nw" dir="ltr">(DNS)</bdi> نام دامنه را به آدرس <bdi class="nw" dir="ltr">(IP)</bdi> تبدیل می‌کند.</p>
-<p class="lbl lbl-exp"><strong>توضیح.</strong> پیش از هر اتصال، کلاینت از یک سرور <bdi class="nw" dir="ltr">(DNS)</bdi> می‌پرسد آدرس <code>api.supplier-a.example</code> چیست. پرس‌وجو معمولاً با <bdi class="nw" dir="ltr">(UDP)</bdi> روی پورت ۵۳ انجام می‌شود.</p>
-<p class="lbl lbl-kinds"><strong>انواع.</strong> انواع رکورد: <code>A</code> (آدرس <bdi class="nw" dir="ltr">IPv4</bdi>)، <code>AAAA</code> (آدرس <bdi class="nw" dir="ltr">IPv6</bdi>)، <code>CNAME</code> (نام مستعار)، <code>TXT</code> (متن آزاد).</p>
-<p class="lbl lbl-job"><strong>ربط به شغل.</strong> شناسه‌ی سازمان‌ها در فضای داده معمولاً از نوع <code>did:web</code> است که بر نام دامنه تکیه دارد. شناسه‌ی <code>did:web:supplier-a.example</code> به سند <code>https://supplier-a.example/.well-known/did.json</code> اشاره می‌کند (بخش ۳.۶). پس اعتماد به <bdi class="nw" dir="ltr">(DNS)</bdi> و <bdi class="nw" dir="ltr">(TLS)</bdi> زیرِ هویت غیرمتمرکز هم قرار دارد.</p>
+<p class="lbl lbl-exp"><strong>توضیح.</strong> پیش از هر اتصال، کلاینت از یک سرور <bdi class="nw" dir="ltr">(DNS)</bdi> می‌پرسد آدرس <code class="nw">api.supplier-a.example</code> چیست. پرس‌وجو معمولاً با <bdi class="nw" dir="ltr">(UDP)</bdi> روی پورت ۵۳ انجام می‌شود. اگر پاسخ آن‌قدر بزرگ باشد که در یک داده‌نگار <bdi class="nw" dir="ltr">(UDP)</bdi> جا نشود، با <bdi class="nw" dir="ltr">(TCP)</bdi> روی همان پورت ۵۳ فرستاده می‌شود.</p>
+<p class="lbl lbl-kinds"><strong>انواع.</strong> انواع رکورد: <code class="nw">A</code> (آدرس <bdi class="nw" dir="ltr">IPv4</bdi>)، <code class="nw">AAAA</code> (آدرس <bdi class="nw" dir="ltr">IPv6</bdi>)، <code class="nw">CNAME</code> (نام مستعار)، <code class="nw">TXT</code> (متن آزاد).</p>
+<p class="lbl lbl-job"><strong>ربط به شغل.</strong> شناسه‌ی سازمان‌ها در فضای داده معمولاً از نوع <code class="nw">did:web</code> است که بر نام دامنه تکیه دارد. شناسه‌ی <code class="nw">did:web:supplier-a.example</code> به سند <code>https://supplier-a.example/.well-known/did.json</code> اشاره می‌کند (بخش ۳.۶). پس اعتماد به <bdi class="nw" dir="ltr">(DNS)</bdi> و <bdi class="nw" dir="ltr">(TLS)</bdi> زیرِ هویت غیرمتمرکز هم قرار دارد.</p>
 <h2 id="s25">۲.۶ رمزنگاری پایه و <bdi class="nw" dir="ltr">(TLS)</bdi></h2>
 <h3 id="s26">۲.۶.۱ رمزنگاری پایه <bdi class="nw" dir="ltr">(Cryptography / Kryptografie)</bdi></h3>
 <p class="lbl lbl-def"><strong>تعریف.</strong> رمزنگاری مجموعه‌ی روش‌هایی است که محرمانگی، یکپارچگی و اصالت داده را تضمین می‌کند.</p>
@@ -1347,10 +1370,10 @@ back = json.loads(text)      # deserialization: JSON text -&gt; dict
 <p class="lbl lbl-def"><strong>تعریف.</strong> <bdi class="nw" dir="ltr">(Transport Layer Security)</bdi> پروتکلی است که روی <bdi class="nw" dir="ltr">(TCP)</bdi> سه چیز فراهم می‌کند: محرمانگی (رمزنگاری)، یکپارچگی (تغییرنکردن داده) و احراز هویت سرور. نسخه‌ی فعلی <bdi class="nw" dir="ltr">(TLS 1.3)</bdi> است <bdi class="nw" dir="ltr">(RFC 8446)</bdi>. <bdi class="nw" dir="ltr">(HTTPS)</bdi> یعنی <bdi class="nw" dir="ltr">(HTTP)</bdi> روی <bdi class="nw" dir="ltr">(TLS)</bdi>.</p>
 <p class="lbl lbl-exp"><strong>توضیح.</strong> دست‌دهی <bdi class="nw" dir="ltr">(TLS 1.3)</bdi> در یک رفت‌وبرگشت انجام می‌شود:</p>
 <ol>
-<li><code>ClientHello</code>: نسخه‌ها و الگوریتم‌های پشتیبانی‌شده و سهم کلید کلاینت.</li>
-<li><code>ServerHello</code>: الگوریتم انتخاب‌شده و سهم کلید سرور. از اینجا به بعد پیام‌ها رمز شده‌اند.</li>
-<li>سرور گواهی خود را می‌فرستد و با <code>CertificateVerify</code> ثابت می‌کند کلید خصوصی گواهی را دارد.</li>
-<li>دو طرف با <code>Finished</code> درستی دست‌دهی را تأیید می‌کنند. کلید نشست <bdi class="nw" dir="ltr">(Session Key)</bdi> متقارن آماده است.</li>
+<li><code class="nw">ClientHello</code>: نسخه‌ها و الگوریتم‌های پشتیبانی‌شده و سهم کلید کلاینت.</li>
+<li><code class="nw">ServerHello</code>: الگوریتم انتخاب‌شده و سهم کلید سرور. از اینجا به بعد پیام‌ها رمز شده‌اند.</li>
+<li>سرور گواهی خود را می‌فرستد و با <code class="nw">CertificateVerify</code> ثابت می‌کند کلید خصوصی گواهی را دارد.</li>
+<li>دو طرف با <code class="nw">Finished</code> درستی دست‌دهی را تأیید می‌کنند. کلید نشست <bdi class="nw" dir="ltr">(Session Key)</bdi> متقارن آماده است.</li>
 </ol>
 <p class="lbl lbl-kinds"><strong>انواع.</strong> <bdi class="nw" dir="ltr">(TLS)</bdi> یک‌طرفه: فقط سرور گواهی نشان می‌دهد (حالت عادی وب). <bdi class="nw" dir="ltr">(TLS)</bdi> دوطرفه <bdi class="nw" dir="ltr">(mTLS)</bdi>: کلاینت هم گواهی نشان می‌دهد.</p>
 <p class="lbl lbl-run"><strong>اجرای واقعی.</strong> همان درخواست بخش ۲.۴ با <bdi class="nw" dir="ltr">(TLS 1.3)</bdi> تکرار شد:</p>
@@ -1362,6 +1385,7 @@ server -&gt; client  length 72      encrypted JSON body      (50 + 22)
 </code></pre>
 <p>در بسته‌های ضبط‌شده نه کلید <bdi class="nw" dir="ltr">(API)</bdi> دیده می‌شود و نه نام قطعه. در حالت بدون <bdi class="nw" dir="ltr">(TLS)</bdi> هر دو خوانا بودند. سربار هر رکورد ۲۲ بایت است.</p>
 <p class="lbl lbl-job"><strong>ربط به شغل.</strong> <bdi class="nw" dir="ltr">(TLS)</bdi> فقط ثابت می‌کند طرف مقابل صاحب یک نام دامنه است. سه چیز را ثابت نمی‌کند: طرف مقابل کدام سازمان است، چه نقشی دارد، و اجازه دارد با داده چه کند. فضای داده این سه را با هویت سازمانی و سیاست حل می‌کند (بخش ۳.۶ و ۳.۷).</p>
+<p class="lbl lbl-tip"><strong>نکته‌ی مصاحبه.</strong> جمله‌ی «<bdi class="nw" dir="ltr">(TLS)</bdi> سازمان را ثابت نمی‌کند» برای رایج‌ترین نوع گواهی درست است، یعنی گواهی <bdi class="nw" dir="ltr">(Domain Validated / DV)</bdi> که مرجع صدور در آن فقط کنترل نام دامنه را بررسی می‌کند. در گواهی‌های <bdi class="nw" dir="ltr">(Organization Validated / OV)</bdi> و <bdi class="nw" dir="ltr">(Extended Validation / EV)</bdi> مرجع صدور نام حقوقی سازمان را هم بررسی و در گواهی درج می‌کند. ولی هیچ نوع گواهی درباره‌ی نقش سازمان در یک فضای داده یا حق استفاده از داده چیزی نمی‌گوید.</p>
 <h2 id="s28">۲.۷ مسیر کامل یک درخواست</h2>
 <p class="lbl lbl-def"><strong>تعریف.</strong> این بخش مفهوم تازه‌ای ندارد و بخش‌های ۲.۳ تا ۲.۶ را در یک مسیر کنار هم می‌گذارد.</p>
 <p class="lbl lbl-exp"><strong>توضیح.</strong> فرض کنید کلاینت ب اجرا کند: <code>GET https://api.supplier-a.example/parts/BS-100</code></p>
@@ -1373,7 +1397,7 @@ server -&gt; client  length 72      encrypted JSON body      (50 + 22)
 <li><strong>مسیریابی:</strong> مسیریاب‌ها فقط سرآیند <bdi class="nw" dir="ltr">(IP)</bdi> را می‌خوانند و بسته را جلو می‌برند.</li>
 <li><strong>در سرور:</strong> قطعه‌ها به ترتیب کنار هم گذاشته می‌شوند، رمز باز می‌شود، وب‌سرور متن <bdi class="nw" dir="ltr">(HTTP)</bdi> را تجزیه می‌کند، <bdi class="nw" dir="ltr">(FastAPI)</bdi> مسیر را پیدا می‌کند، <bdi class="nw" dir="ltr">(Pydantic)</bdi> ورودی را اعتبارسنجی می‌کند، کد شما از پایگاه داده می‌خواند و نتیجه به <bdi class="nw" dir="ltr">(JSON)</bdi> سریال‌سازی می‌شود.</li>
 <li><strong>پاسخ</strong> از همان مسیر برمی‌گردد.</li>
-<li><strong>بستن اتصال</strong> با <code>FIN</code>، یا باز نگه‌داشتن آن برای درخواست بعدی <bdi class="nw" dir="ltr">(Keep-Alive)</bdi>.</li>
+<li><strong>بستن اتصال</strong> با <code class="nw">FIN</code>، یا باز نگه‌داشتن آن برای درخواست بعدی <bdi class="nw" dir="ltr">(Keep-Alive)</bdi>.</li>
 </ol>
 <p class="lbl lbl-job"><strong>ربط به شغل.</strong> هر پیام فضای داده و هر فراخوانی ابزار یک عامل همین مسیر را طی می‌کند.</p>
 <h2 id="s29">۲.۸ پروتکل <bdi class="nw" dir="ltr">(HTTP)</bdi></h2>
@@ -1389,7 +1413,7 @@ Content-Type: application/json
 
 {"id": "BS-100", "name": "Bremsscheibe vorne", "quantity": 42}
 </code></pre>
-<p>سرآیندهای مهم: <code>Content-Type</code> قالب بدنه‌ای را می‌گوید که فرستاده می‌شود. <code>Accept</code> قالبی را می‌گوید که کلاینت می‌خواهد. <code>Authorization</code> اطلاعات هویتی را می‌برد.</p>
+<p>سرآیندهای مهم: <code class="nw">Content-Type</code> قالب بدنه‌ای را می‌گوید که فرستاده می‌شود. <code class="nw">Accept</code> قالبی را می‌گوید که کلاینت می‌خواهد. <code class="nw">Authorization</code> اطلاعات هویتی را می‌برد.</p>
 <p class="lbl lbl-kinds"><strong>انواع.</strong> متدها:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -1402,31 +1426,31 @@ Content-Type: application/json
 </thead>
 <tbody>
 <tr>
-<td class="ltr" dir="ltr"><code>GET</code></td>
+<td class="ltr" dir="ltr"><code class="nw">GET</code></td>
 <td>خواندن</td>
 <td>بله</td>
 <td>بله</td>
 </tr>
 <tr>
-<td class="ltr" dir="ltr"><code>POST</code></td>
+<td class="ltr" dir="ltr"><code class="nw">POST</code></td>
 <td>ساختن چیز جدید یا فرستادن یک پیام</td>
 <td>نه</td>
 <td>نه</td>
 </tr>
 <tr>
-<td class="ltr" dir="ltr"><code>PUT</code></td>
+<td class="ltr" dir="ltr"><code class="nw">PUT</code></td>
 <td>جایگزینی کامل</td>
 <td>نه</td>
 <td>بله</td>
 </tr>
 <tr>
-<td class="ltr" dir="ltr"><code>PATCH</code></td>
+<td class="ltr" dir="ltr"><code class="nw">PATCH</code></td>
 <td>تغییر جزئی</td>
 <td>نه</td>
 <td>تضمین‌شده نیست</td>
 </tr>
 <tr>
-<td class="ltr" dir="ltr"><code>DELETE</code></td>
+<td class="ltr" dir="ltr"><code class="nw">DELETE</code></td>
 <td>حذف</td>
 <td>نه</td>
 <td>بله</td>
@@ -1434,7 +1458,7 @@ Content-Type: application/json
 </tbody>
 </table></div>
 <p>امن یعنی وضعیت سرور را تغییر نمی‌دهد. تکرارپذیر یعنی چند بار فرستادن همان نتیجه‌ی یک بار را دارد. اهمیت عملی: اگر شبکه قطع شود و ندانید درخواست رسیده یا نه، درخواست تکرارپذیر را می‌شود بی‌خطر دوباره فرستاد.</p>
-<p>کدهای وضعیت:</p>
+<p>کدهای وضعیت. رقم اول دسته را مشخص می‌کند: <code class="nw">2xx</code> موفقیت، <code class="nw">3xx</code> تغییر مسیر <bdi class="nw" dir="ltr">(Redirection)</bdi>، <code class="nw">4xx</code> خطای سمت کلاینت و <code class="nw">5xx</code> خطای سمت سرور.</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -1444,45 +1468,84 @@ Content-Type: application/json
 </thead>
 <tbody>
 <tr>
-<td><code>200</code> / <code>201</code></td>
+<td><code class="nw">200</code> / <code class="nw">201</code></td>
 <td>موفق / ساخته شد</td>
 </tr>
 <tr>
-<td><code>400</code></td>
+<td><code class="nw">400</code></td>
 <td>درخواست نادرست</td>
 </tr>
 <tr>
-<td><code>401</code></td>
+<td><code class="nw">401</code></td>
 <td>هویت معلوم نیست (احراز هویت ناموفق)</td>
 </tr>
 <tr>
-<td><code>403</code></td>
+<td><code class="nw">403</code></td>
 <td>هویت معلوم است ولی اجازه ندارد</td>
 </tr>
 <tr>
-<td><code>404</code></td>
+<td><code class="nw">404</code></td>
 <td>پیدا نشد</td>
 </tr>
 <tr>
-<td><code>409</code></td>
+<td><code class="nw">409</code></td>
 <td>تداخل، مثلاً منبع از قبل وجود دارد</td>
 </tr>
 <tr>
-<td><code>422</code></td>
-<td>ساختار درست، محتوا نامعتبر</td>
+<td><code class="nw">422</code></td>
+<td><bdi class="nw" dir="ltr">(Unprocessable Content)</bdi>: بدنه از نظر نحوی <bdi class="nw" dir="ltr">(JSON)</bdi> درست است ولی محتوایش با طرح رابط نمی‌خواند</td>
 </tr>
 <tr>
-<td class="ltr" dir="ltr"><code>5xx</code></td>
-<td>خطای سرور، مثلاً <code>502</code> یعنی سرویس پشتی جواب نداد</td>
+<td class="ltr" dir="ltr"><code class="nw">5xx</code></td>
+<td>خطای سرور، مثلاً <code class="nw">502</code> یعنی سرویس پشتی جواب نداد</td>
 </tr>
 </tbody>
 </table></div>
 <p>نسخه‌ها: <bdi class="nw" dir="ltr">(HTTP/1.1)</bdi> متنی روی <bdi class="nw" dir="ltr">(TCP)</bdi>؛ <bdi class="nw" dir="ltr">(HTTP/2)</bdi> دودویی با چند درخواست هم‌زمان روی یک اتصال؛ <bdi class="nw" dir="ltr">(HTTP/3)</bdi> روی <bdi class="nw" dir="ltr">(QUIC)</bdi>.</p>
-<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> رابط نمونه‌ی انبار (فایل <code>examples/python/inventory_api.py</code>) این پاسخ‌ها را داد: با کلید درست <code>200</code>، بدون کلید <code>401</code>، با کلید اشتباه <code>403</code>، قطعه‌ی ناموجود <code>404</code>، ثبت قطعه‌ی جدید <code>201</code>، ثبت دوباره‌ی همان <code>409</code>، مقدار نامعتبر <code>422</code>.</p>
-<p class="lbl lbl-job"><strong>ربط به شغل.</strong> همه‌ی رابط‌های <bdi class="nw" dir="ltr">(EDC)</bdi> و همه‌ی پیام‌های <bdi class="nw" dir="ltr">(DSP)</bdi> روی <bdi class="nw" dir="ltr">(HTTP)</bdi> هستند. لایه‌ی داده‌ی <bdi class="nw" dir="ltr">(EDC)</bdi> در اجرای واقعی همین کدها را برگرداند: <code>200</code> با توکن، <code>401</code> بدون توکن، <code>403</code> با توکن اشتباه، و <code>502</code> وقتی سرویس پشتی در دسترس نبود (بخش ۳.۸).</p>
+<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> رابط نمونه‌ی انبار (فایل <code class="nw">examples/python/inventory_api.py</code>) با کلاینت آزمون (<code class="nw">test_client.py</code>) این پاسخ‌ها را داد:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>درخواست</th>
+<th>پاسخ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>خواندن قطعه با کلید درست</td>
+<td><code class="nw">200</code></td>
+</tr>
+<tr>
+<td>همان درخواست بدون کلید</td>
+<td><code class="nw">401</code></td>
+</tr>
+<tr>
+<td>همان درخواست با کلید اشتباه</td>
+<td><code class="nw">403</code></td>
+</tr>
+<tr>
+<td>خواندن قطعه‌ای که وجود ندارد</td>
+<td><code class="nw">404</code></td>
+</tr>
+<tr>
+<td><code class="nw">POST</code> قطعه‌ی جدید <code class="nw">P-200</code></td>
+<td><code class="nw">201</code></td>
+</tr>
+<tr>
+<td><code class="nw">POST</code> دوباره‌ی <code class="nw">P-200</code></td>
+<td><code class="nw">409</code></td>
+</tr>
+<tr>
+<td><code class="nw">POST</code> با <code class="nw">"quantity": "many"</code></td>
+<td><code class="nw">422</code>؛ طرح رابط برای <code class="nw">quantity</code> عدد صحیح می‌خواهد و <bdi class="nw" dir="ltr">(Pydantic)</bdi> مقدار را رد کرد</td>
+</tr>
+</tbody>
+</table></div>
+<p class="lbl lbl-tip"><strong>نکته‌ی مصاحبه.</strong> مرز <code class="nw">401</code> و <code class="nw">403</code> برای اعتبارنامه‌ی نادرست در عمل یکسان نیست. طبق <bdi class="nw" dir="ltr">(RFC 9110)</bdi>، <code class="nw">401</code> یعنی درخواست اعتبارنامه‌ی معتبر ندارد، چه اصلاً نفرستاده باشد و چه فرستاده و پذیرفته نشده باشد. <code class="nw">403</code> یعنی سرور درخواست را فهمیده ولی انجامش نمی‌دهد. رابط نمونه‌ی ما و لایه‌ی داده‌ی <bdi class="nw" dir="ltr">(EDC)</bdi> برای کلید یا توکن اشتباه <code class="nw">403</code> می‌دهند. بسیاری از رابط‌های دیگر در همین حالت <code class="nw">401</code> می‌دهند. هر دو با استاندارد سازگار است؛ مهم این است که رابط در مستنداتش بگوید کدام را به کار می‌برد.</p>
+<p class="lbl lbl-job"><strong>ربط به شغل.</strong> همه‌ی رابط‌های <bdi class="nw" dir="ltr">(EDC)</bdi> و همه‌ی پیام‌های <bdi class="nw" dir="ltr">(DSP)</bdi> روی <bdi class="nw" dir="ltr">(HTTP)</bdi> هستند. لایه‌ی داده‌ی <bdi class="nw" dir="ltr">(EDC)</bdi> در اجرای واقعی همین کدها را برگرداند: <code class="nw">200</code> با توکن، <code class="nw">401</code> بدون توکن، <code class="nw">403</code> با توکن اشتباه، و <code class="nw">502</code> وقتی سرویس پشتی در دسترس نبود (بخش ۳.۸).</p>
 <h2 id="s30">۲.۹ رابط برنامه‌نویسی <bdi class="nw" dir="ltr">(API / Programmierschnittstelle)</bdi></h2>
 <p class="lbl lbl-def"><strong>تعریف.</strong> رابط برنامه‌نویسی کاربردی <bdi class="nw" dir="ltr">(Application Programming Interface)</bdi> قراردادی بین دو جزء نرم‌افزاری است که می‌گوید چه چیزی را می‌شود خواست، با چه شکلی، و چه چیزی برمی‌گردد.</p>
-<p class="lbl lbl-exp"><strong>توضیح.</strong> مصرف‌کننده‌ی رابط لازم نیست از پیاده‌سازی پشت آن خبر داشته باشد. تا وقتی قرارداد ثابت بماند، پیاده‌سازی می‌تواند تغییر کند. توصیف استاندارد و ماشین‌خوان رابط‌های <bdi class="nw" dir="ltr">(HTTP)</bdi> با <bdi class="nw" dir="ltr">(OpenAPI)</bdi> نوشته می‌شود. <bdi class="nw" dir="ltr">(FastAPI)</bdi> آن را خودکار در مسیر <code>/docs</code> می‌سازد.</p>
+<p class="lbl lbl-exp"><strong>توضیح.</strong> مصرف‌کننده‌ی رابط لازم نیست از پیاده‌سازی پشت آن خبر داشته باشد. تا وقتی قرارداد ثابت بماند، پیاده‌سازی می‌تواند تغییر کند. رابطی که از راه <bdi class="nw" dir="ltr">(HTTP)</bdi> در دسترس است رابط وب <bdi class="nw" dir="ltr">(Web API)</bdi> نام دارد. توصیف استاندارد و ماشین‌خوان رابط‌های <bdi class="nw" dir="ltr">(HTTP)</bdi> با <bdi class="nw" dir="ltr">(OpenAPI)</bdi> نوشته می‌شود: مسیرها، متدها و طرح ورودی و خروجی. <bdi class="nw" dir="ltr">(FastAPI)</bdi> این توصیف را خودکار از روی کد می‌سازد و در مسیر <code class="nw">/openapi.json</code> می‌گذارد. صفحه‌ی <code class="nw">/docs</code> همان توصیف را به‌شکل مستندات تعاملی نشان می‌دهد.</p>
 <p class="lbl lbl-kinds"><strong>انواع.</strong></p>
 <div class="tablewrap"><table>
 <thead>
@@ -1531,7 +1594,7 @@ Content-Type: application/json
 <p class="lbl lbl-exp"><strong>توضیح.</strong> شش اصل:</p>
 <ol>
 <li><strong>کلاینت–سرور:</strong> دو طرف مستقل از هم تغییر می‌کنند.</li>
-<li><strong>بی‌حالت <bdi class="nw" dir="ltr">(Stateless)</bdi>:</strong> هر درخواست همه‌ی اطلاعات لازم را همراه دارد و سرور وضعیت نشست نگه نمی‌دارد. نتیجه: هر سروری می‌تواند هر درخواستی را جواب دهد و افزودن سرور آسان است.</li>
+<li><strong>بی‌حالت <bdi class="nw" dir="ltr">(Stateless)</bdi>:</strong> هر درخواست همه‌ی اطلاعات لازم را همراه دارد و سرور وضعیت نشست نگه نمی‌دارد. نتیجه: هر سروری می‌تواند هر درخواستی را جواب دهد و افزودن سرور آسان است (مقیاس‌پذیری افقی، <bdi class="nw" dir="ltr">Horizontal Scaling</bdi>). برای همین کلید یا توکن با هر درخواست دوباره فرستاده می‌شود.</li>
 <li><strong>قابل کش <bdi class="nw" dir="ltr">(Cacheable)</bdi>:</strong> پاسخ می‌گوید می‌شود آن را موقت نگه داشت یا نه.</li>
 <li><strong>رابط یکنواخت <bdi class="nw" dir="ltr">(Uniform Interface)</bdi>:</strong> هر منبع یک آدرس دارد و با متدهای استاندارد روی آن کار می‌شود.</li>
 <li><strong>سیستم لایه‌ای <bdi class="nw" dir="ltr">(Layered System)</bdi>:</strong> کلاینت نمی‌داند پشت سرور چه لایه‌هایی هست.</li>
@@ -1555,7 +1618,7 @@ DELETE /parts/BS-100     delete
 <tbody>
 <tr>
 <td>۰</td>
-<td>یک آدرس، همه‌چیز با <code>POST</code></td>
+<td>یک آدرس، همه‌چیز با <code class="nw">POST</code></td>
 </tr>
 <tr>
 <td>۱</td>
@@ -1572,10 +1635,10 @@ DELETE /parts/BS-100     delete
 </tbody>
 </table></div>
 <p class="lbl lbl-tip"><strong>نکته‌ی مصاحبه.</strong> در گفت‌وگوی روزمره <bdi class="nw" dir="ltr">(REST API)</bdi> و <bdi class="nw" dir="ltr">(RESTful API)</bdi> یک معنا دارند. به‌طور دقیق، <bdi class="nw" dir="ltr">(RESTful)</bdi> یعنی همه‌ی اصول رعایت شده باشد. بیشتر رابط‌های واقعی در سطح ۲ هستند.</p>
-<p class="lbl lbl-job"><strong>ربط به شغل.</strong> رابط مدیریت <bdi class="nw" dir="ltr">(EDC)</bdi> سبک <bdi class="nw" dir="ltr">(REST)</bdi> دارد. پیام‌های <bdi class="nw" dir="ltr">(DSP)</bdi> با <code>POST</code> به مسیرهای مشخص فرستاده می‌شوند، ولی منطق آن‌ها پیام و ماشین حالت است، نه عملیات ساده روی منبع.</p>
+<p class="lbl lbl-job"><strong>ربط به شغل.</strong> رابط مدیریت <bdi class="nw" dir="ltr">(EDC)</bdi> سبک <bdi class="nw" dir="ltr">(REST)</bdi> دارد. پیام‌های <bdi class="nw" dir="ltr">(DSP)</bdi> با <code class="nw">POST</code> به مسیرهای مشخص فرستاده می‌شوند، ولی منطق آن‌ها پیام و ماشین حالت است، نه عملیات ساده روی منبع.</p>
 <h2 id="s32">۲.۱۱ احراز هویت و مجوزدهی <bdi class="nw" dir="ltr">(Authentication / Authorization)</bdi></h2>
 <p class="lbl lbl-def"><strong>تعریف.</strong> احراز هویت <bdi class="nw" dir="ltr">(Authentication / Authentifizierung)</bdi> پاسخ این پرسش است: «تو کی هستی؟». مجوزدهی <bdi class="nw" dir="ltr">(Authorization / Autorisierung)</bdi> پاسخ این پرسش است: «اجازه‌ی این کار را داری؟».</p>
-<p class="lbl lbl-exp"><strong>توضیح.</strong> احراز هویت همیشه اول می‌آید. کد <code>401</code> یعنی احراز هویت ناموفق و کد <code>403</code> یعنی مجوز وجود ندارد.</p>
+<p class="lbl lbl-exp"><strong>توضیح.</strong> احراز هویت همیشه اول می‌آید. کد <code class="nw">401</code> یعنی احراز هویت ناموفق و کد <code class="nw">403</code> یعنی مجوز وجود ندارد.</p>
 <p class="lbl lbl-kinds"><strong>انواع.</strong> سازوکارهای احراز هویت:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -1593,7 +1656,7 @@ DELETE /parts/BS-100     delete
 </tr>
 <tr>
 <td>توکن حامل <bdi class="nw" dir="ltr">(Bearer Token)</bdi></td>
-<td>توکنی با عمر کوتاه در سرآیند <code>Authorization</code></td>
+<td>توکنی با عمر کوتاه در سرآیند <code class="nw">Authorization</code></td>
 <td>رابط‌های امروزی</td>
 </tr>
 <tr>
@@ -1628,23 +1691,23 @@ DELETE /parts/BS-100     delete
 </thead>
 <tbody>
 <tr>
-<td class="ltr" dir="ltr"><code>iss</code></td>
+<td class="ltr" dir="ltr"><code class="nw">iss</code></td>
 <td>صادرکننده</td>
 </tr>
 <tr>
-<td class="ltr" dir="ltr"><code>sub</code></td>
+<td class="ltr" dir="ltr"><code class="nw">sub</code></td>
 <td>موضوع توکن، یعنی کسی که توکن درباره‌ی اوست</td>
 </tr>
 <tr>
-<td class="ltr" dir="ltr"><code>aud</code></td>
+<td class="ltr" dir="ltr"><code class="nw">aud</code></td>
 <td>گیرنده‌ی مجاز</td>
 </tr>
 <tr>
-<td class="ltr" dir="ltr"><code>exp</code> / <code>iat</code></td>
+<td class="ltr" dir="ltr"><code class="nw">exp</code> / <code class="nw">iat</code></td>
 <td>زمان انقضا / زمان صدور</td>
 </tr>
 <tr>
-<td class="ltr" dir="ltr"><code>jti</code></td>
+<td class="ltr" dir="ltr"><code class="nw">jti</code></td>
 <td>شناسه‌ی یکتا، برای جلوگیری از استفاده‌ی دوباره</td>
 </tr>
 </tbody>
@@ -1946,16 +2009,17 @@ payload: {"iss":"provider","aud":"consumer","sub":"provider","iat":1795879768,"j
 <li>پیام‌ها <bdi class="nw" dir="ltr">(JSON-LD)</bdi> هستند و قالبشان با <bdi class="nw" dir="ltr">(JSON Schema)</bdi> تعریف شده است.</li>
 <li>کاتالوگ با واژگان <bdi class="nw" dir="ltr">(DCAT)</bdi> و سیاست با <bdi class="nw" dir="ltr">(ODRL)</bdi> بیان می‌شود.</li>
 <li>اتصال به <bdi class="nw" dir="ltr">(HTTPS)</bdi> در بخش جداگانه‌ای از مشخصات <bdi class="nw" dir="ltr">(HTTPS Binding)</bdi> تعریف شده است.</li>
-<li>نسخه‌های ۰.۸ و <code>2024-1</code> را <bdi class="nw" dir="ltr">(IDSA)</bdi> منتشر کرد. از آن به بعد پروژه در <bdi class="nw" dir="ltr">(Eclipse Dataspace Working Group)</bdi> ادامه دارد. اتصال‌دهنده‌های واقعی در اجرای ما نسخه‌ی <code>2025-1</code> را به کار بردند.</li>
-<li>هر اتصال‌دهنده نسخه‌های پشتیبانی‌شده را در مسیر <code>/.well-known/dspace-version</code> اعلام می‌کند.</li>
+<li>نسخه‌های ۰.۸ و <code class="nw">2024-1</code> را <bdi class="nw" dir="ltr">(IDSA)</bdi> منتشر کرد. از آن به بعد پروژه در <bdi class="nw" dir="ltr">(Eclipse Dataspace Working Group)</bdi> ادامه دارد. اتصال‌دهنده‌های واقعی در اجرای ما نسخه‌ی <code class="nw">2025-1</code> را به کار بردند.</li>
+<li>هر اتصال‌دهنده نسخه‌های پشتیبانی‌شده را در مسیر <code class="nw">/.well-known/dspace-version</code> اعلام می‌کند.</li>
 </ul>
 <p class="lbl lbl-kinds"><strong>انواع.</strong> <bdi class="nw" dir="ltr">(DSP)</bdi> سه پروتکل دارد.</p>
 <h3 id="s39">۳.۵.۱ پروتکل کاتالوگ <bdi class="nw" dir="ltr">(Catalog Protocol)</bdi></h3>
-<p>مصرف‌کننده با <code>POST /catalog/request</code> کاتالوگ را می‌خواهد. پاسخ یک <code>Catalog</code> است که فهرستی از <code>Dataset</code> دارد.</p>
+<p>مصرف‌کننده با <code class="nw">POST /catalog/request</code> کاتالوگ را می‌خواهد. پاسخ یک <code class="nw">Catalog</code> است که فهرستی از <code class="nw">Dataset</code> دارد.</p>
 <p>قاعده‌های مشخصات:</p>
 <ul>
 <li>کاتالوگ می‌تواند صفر مجموعه‌داده داشته باشد، چون برای هر درخواست‌کننده بر اساس اعتبارنامه‌هایش ساخته می‌شود.</li>
-<li>هر <code>Dataset</code> باید حداقل یک <code>hasPolicy</code> (یک پیشنهاد یا <code>Offer</code>) و حداقل یک <code>distribution</code> (روش دریافت) داشته باشد.</li>
+<li>هر <code class="nw">Dataset</code> باید حداقل یک <code class="nw">hasPolicy</code> (یک پیشنهاد یا <code class="nw">Offer</code>) و حداقل یک <code class="nw">distribution</code> (روش دریافت) داشته باشد.</li>
+<li>هر <code class="nw">distribution</code> دو چیز می‌گوید: <code class="nw">format</code> نوع انتقال است (مثل <code class="nw">HttpData-PULL</code>)، و <code class="nw">accessService</code> به یک سرویس از نوع <code class="nw">DataService</code> اشاره می‌کند که <code class="nw">endpointURL</code> آن نشانی پروتکلِ اتصال‌دهنده‌ی ارائه‌دهنده است، یعنی جایی که مذاکره و انتقال برای این مجموعه‌داده شروع می‌شود.</li>
 </ul>
 <p>نمونه‌ی رسمی مشخصات (کوتاه‌شده):</p>
 <pre><code class="language-json">{
@@ -1973,7 +2037,7 @@ payload: {"iss":"provider","aud":"consumer","sub":"provider","iat":1795879768,"j
 }
 </code></pre>
 <h3 id="s40">۳.۵.۲ پروتکل مذاکره‌ی قرارداد <bdi class="nw" dir="ltr">(Contract Negotiation Protocol)</bdi></h3>
-<p>مذاکره یک ماشین حالت است که هر دو طرف آن را نگه می‌دارند. حالت‌ها: <code>REQUESTED</code>، <code>OFFERED</code>، <code>ACCEPTED</code>، <code>AGREED</code>، <code>VERIFIED</code>، <code>FINALIZED</code>، <code>TERMINATED</code>.</p>
+<p>مذاکره یک ماشین حالت است که هر دو طرف آن را نگه می‌دارند. حالت‌ها: <code class="nw">REQUESTED</code>، <code class="nw">OFFERED</code>، <code class="nw">ACCEPTED</code>، <code class="nw">AGREED</code>، <code class="nw">VERIFIED</code>، <code class="nw">FINALIZED</code>، <code class="nw">TERMINATED</code>.</p>
 <p>مسیر اصلی:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -1989,30 +2053,30 @@ payload: {"iss":"provider","aud":"consumer","sub":"provider","iat":1795879768,"j
 <tr>
 <td>۱</td>
 <td>مصرف‌کننده</td>
-<td class="ltr" dir="ltr"><code>ContractRequestMessage</code></td>
-<td class="ltr" dir="ltr"><code>POST /negotiations/request</code></td>
-<td class="ltr" dir="ltr"><code>REQUESTED</code></td>
+<td class="ltr" dir="ltr"><code class="nw">ContractRequestMessage</code></td>
+<td class="ltr" dir="ltr"><code class="nw">POST /negotiations/request</code></td>
+<td class="ltr" dir="ltr"><code class="nw">REQUESTED</code></td>
 </tr>
 <tr>
 <td>۲</td>
 <td>ارائه‌دهنده</td>
-<td class="ltr" dir="ltr"><code>ContractAgreementMessage</code></td>
+<td class="ltr" dir="ltr"><code class="nw">ContractAgreementMessage</code></td>
 <td class="ltr" dir="ltr"><code>POST /:callback/negotiations/:consumerPid/agreement</code></td>
-<td class="ltr" dir="ltr"><code>AGREED</code></td>
+<td class="ltr" dir="ltr"><code class="nw">AGREED</code></td>
 </tr>
 <tr>
 <td>۳</td>
 <td>مصرف‌کننده</td>
-<td class="ltr" dir="ltr"><code>ContractAgreementVerificationMessage</code></td>
+<td class="ltr" dir="ltr"><code class="nw">ContractAgreementVerificationMessage</code></td>
 <td class="ltr" dir="ltr"><code>POST /negotiations/:providerPid/agreement/verification</code></td>
-<td class="ltr" dir="ltr"><code>VERIFIED</code></td>
+<td class="ltr" dir="ltr"><code class="nw">VERIFIED</code></td>
 </tr>
 <tr>
 <td>۴</td>
 <td>ارائه‌دهنده</td>
-<td><code>ContractNegotiationEventMessage</code> با <code>FINALIZED</code></td>
+<td><code class="nw">ContractNegotiationEventMessage</code> با <code class="nw">FINALIZED</code></td>
 <td class="ltr" dir="ltr"><code>POST /:callback/negotiations/:consumerPid/events</code></td>
-<td class="ltr" dir="ltr"><code>FINALIZED</code></td>
+<td class="ltr" dir="ltr"><code class="nw">FINALIZED</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -2027,14 +2091,15 @@ payload: {"iss":"provider","aud":"consumer","sub":"provider","iat":1795879768,"j
 </code></pre>
 <p>قاعده‌ها:</p>
 <ul>
-<li><strong>پیشنهاد متقابل:</strong> ارائه‌دهنده می‌تواند با <code>ContractOfferMessage</code> پیشنهاد دیگری بدهد (حالت <code>OFFERED</code>) و مصرف‌کننده آن را بپذیرد (حالت <code>ACCEPTED</code>).</li>
+<li><strong>پیشنهاد متقابل:</strong> ارائه‌دهنده می‌تواند با <code class="nw">ContractOfferMessage</code> پیشنهاد دیگری بدهد (حالت <code class="nw">OFFERED</code>) و مصرف‌کننده آن را بپذیرد (حالت <code class="nw">ACCEPTED</code>).</li>
 <li><strong>خاتمه:</strong> هر طرف می‌تواند با <code>ContractNegotiationTerminationMessage</code> مذاکره را تمام کند.</li>
 <li><strong>حالت یکسان:</strong> اگر حالت دو طرف با هم فرق کند، مذاکره باید خاتمه یابد.</li>
-<li><strong>شناسه‌ها:</strong> هر طرف شناسه‌ی خودش را دارد: <code>consumerPid</code> و <code>providerPid</code>.</li>
-<li><strong>توافق <bdi class="nw" dir="ltr">(Agreement)</bdi>:</strong> باید <code>target</code> (شناسه‌ی مجموعه‌داده)، <code>assigner</code>، <code>assignee</code> و <code>timestamp</code> داشته باشد.</li>
+<li><strong>حالت‌های پایانی:</strong> <code class="nw">FINALIZED</code> و <code class="nw">TERMINATED</code>. مذاکره‌ای که خاتمه یافته ادامه پیدا نمی‌کند؛ برای تلاش دوباره باید مذاکره‌ی تازه‌ای شروع شود.</li>
+<li><strong>شناسه‌ها:</strong> هر طرف برای همان مذاکره شناسه‌ی خودش را دارد: <code class="nw">consumerPid</code> و <code class="nw">providerPid</code>. پیام اول فقط <code class="nw">consumerPid</code> دارد. همه‌ی پیام‌های بعدی هر دو شناسه را دارند تا هر طرف فرایند خودش را پیدا کند.</li>
+<li><strong>توافق <bdi class="nw" dir="ltr">(Agreement)</bdi>:</strong> باید <code class="nw">target</code> (شناسه‌ی مجموعه‌داده)، <code class="nw">assigner</code>، <code class="nw">assignee</code> و <code class="nw">timestamp</code> داشته باشد.</li>
 </ul>
 <h3 id="s41">۳.۵.۳ پروتکل فرایند انتقال <bdi class="nw" dir="ltr">(Transfer Process Protocol)</bdi></h3>
-<p>حالت‌ها: <code>REQUESTED</code>، <code>STARTED</code>، <code>SUSPENDED</code>، <code>COMPLETED</code>، <code>TERMINATED</code>.</p>
+<p>حالت‌ها: <code class="nw">REQUESTED</code>، <code class="nw">STARTED</code>، <code class="nw">SUSPENDED</code>، <code class="nw">COMPLETED</code>، <code class="nw">TERMINATED</code>.</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -2049,40 +2114,46 @@ payload: {"iss":"provider","aud":"consumer","sub":"provider","iat":1795879768,"j
 <tr>
 <td>۱</td>
 <td>مصرف‌کننده</td>
-<td><code>TransferRequestMessage</code> با <code>agreementId</code></td>
-<td class="ltr" dir="ltr"><code>POST /transfers/request</code></td>
-<td class="ltr" dir="ltr"><code>REQUESTED</code></td>
+<td><code class="nw">TransferRequestMessage</code> با <code class="nw">agreementId</code></td>
+<td class="ltr" dir="ltr"><code class="nw">POST /transfers/request</code></td>
+<td class="ltr" dir="ltr"><code class="nw">REQUESTED</code></td>
 </tr>
 <tr>
 <td>۲</td>
 <td>ارائه‌دهنده</td>
-<td><code>TransferStartMessage</code> با <code>dataAddress</code></td>
+<td><code class="nw">TransferStartMessage</code> با <code class="nw">dataAddress</code></td>
 <td class="ltr" dir="ltr"><code>POST /:callback/transfers/:consumerPid/start</code></td>
-<td class="ltr" dir="ltr"><code>STARTED</code></td>
+<td class="ltr" dir="ltr"><code class="nw">STARTED</code></td>
 </tr>
 <tr>
 <td>۳</td>
 <td>هر دو</td>
-<td class="ltr" dir="ltr"><code>TransferSuspensionMessage</code></td>
-<td class="ltr" dir="ltr"><code>POST .../suspension</code></td>
-<td class="ltr" dir="ltr"><code>SUSPENDED</code></td>
+<td class="ltr" dir="ltr"><code class="nw">TransferSuspensionMessage</code></td>
+<td class="ltr" dir="ltr"><code class="nw">POST .../suspension</code></td>
+<td class="ltr" dir="ltr"><code class="nw">SUSPENDED</code></td>
 </tr>
 <tr>
 <td>۴</td>
 <td>هر دو</td>
-<td class="ltr" dir="ltr"><code>TransferCompletionMessage</code></td>
-<td class="ltr" dir="ltr"><code>POST .../completion</code></td>
-<td class="ltr" dir="ltr"><code>COMPLETED</code></td>
+<td class="ltr" dir="ltr"><code class="nw">TransferCompletionMessage</code></td>
+<td class="ltr" dir="ltr"><code class="nw">POST .../completion</code></td>
+<td class="ltr" dir="ltr"><code class="nw">COMPLETED</code></td>
 </tr>
 <tr>
 <td>۵</td>
 <td>هر دو</td>
-<td class="ltr" dir="ltr"><code>TransferTerminationMessage</code></td>
-<td class="ltr" dir="ltr"><code>POST .../termination</code></td>
-<td class="ltr" dir="ltr"><code>TERMINATED</code></td>
+<td class="ltr" dir="ltr"><code class="nw">TransferTerminationMessage</code></td>
+<td class="ltr" dir="ltr"><code class="nw">POST .../termination</code></td>
+<td class="ltr" dir="ltr"><code class="nw">TERMINATED</code></td>
 </tr>
 </tbody>
 </table></div>
+<p>قاعده‌ها:</p>
+<ul>
+<li><strong>بدون توافق، انتقال نیست:</strong> <code class="nw">TransferRequestMessage</code> باید <code class="nw">agreementId</code> یک توافق موجود بین همین مصرف‌کننده و همین ارائه‌دهنده را داشته باشد.</li>
+<li><strong>ازسرگیری:</strong> انتقال <code class="nw">SUSPENDED</code> با یک <code class="nw">TransferStartMessage</code> دوباره به <code class="nw">STARTED</code> برمی‌گردد.</li>
+<li><strong>حالت‌های پایانی:</strong> <code class="nw">COMPLETED</code> و <code class="nw">TERMINATED</code>.</li>
+</ul>
 <p>انواع انتقال:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -2101,12 +2172,12 @@ payload: {"iss":"provider","aud":"consumer","sub":"provider","iat":1795879768,"j
 <tr>
 <td>جهت</td>
 <td class="ltr" dir="ltr">(Pull)</td>
-<td>مصرف‌کننده با آدرس و توکنی که در <code>TransferStartMessage</code> گرفته، داده را برمی‌دارد</td>
+<td>مصرف‌کننده با آدرس و توکنی که در <code class="nw">TransferStartMessage</code> گرفته، داده را برمی‌دارد</td>
 </tr>
 <tr>
 <td>پایان</td>
 <td>محدود <bdi class="nw" dir="ltr">(Finite)</bdi></td>
-<td>مثل یک فایل؛ با پایان انتقال، فرایند <code>COMPLETED</code> می‌شود</td>
+<td>مثل یک فایل؛ با پایان انتقال، فرایند <code class="nw">COMPLETED</code> می‌شود</td>
 </tr>
 <tr>
 <td>پایان</td>
@@ -2117,11 +2188,11 @@ payload: {"iss":"provider","aud":"consumer","sub":"provider","iat":1795879768,"j
 </table></div>
 <h3 id="s42">۳.۵.۴ سه ویژگی مشترک</h3>
 <ul>
-<li><strong>ناهم‌گام:</strong> پاسخ اولیه فقط <code>201</code> با حالت <code>REQUESTED</code> است. پیام‌های بعدی به <code>callbackAddress</code> می‌رسند.</li>
+<li><strong>ناهم‌گام:</strong> پاسخ اولیه فقط <code class="nw">201</code> با حالت <code class="nw">REQUESTED</code> است. پیام‌های بعدی به <code class="nw">callbackAddress</code> می‌رسند.</li>
 <li><strong>داده را منتقل نمی‌کند:</strong> متن مشخصات: «<bdi dir="ltr">This specification does not cover the data transfer as such</bdi>». انتقال واقعی با پروتکل دیگری مثل <bdi class="nw" dir="ltr">(HTTP)</bdi>، <bdi class="nw" dir="ltr">(S3)</bdi> یا <bdi class="nw" dir="ltr">(Kafka)</bdi> و در لایه‌ی داده انجام می‌شود.</li>
-<li><strong>هویت را تعریف نمی‌کند:</strong> <bdi class="nw" dir="ltr">(DSP)</bdi> عمداً مستقل از سیستم هویت است. هویت در سرآیند <code>Authorization</code> می‌آید و محتوای آن را <bdi class="nw" dir="ltr">(DCP)</bdi> تعریف می‌کند (بخش ۳.۶).</li>
+<li><strong>هویت را تعریف نمی‌کند:</strong> <bdi class="nw" dir="ltr">(DSP)</bdi> عمداً مستقل از سیستم هویت است. هویت در سرآیند <code class="nw">Authorization</code> می‌آید و محتوای آن را <bdi class="nw" dir="ltr">(DCP)</bdi> تعریف می‌کند (بخش ۳.۶).</li>
 </ul>
-<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> همین ترتیب پیام‌ها در شبیه‌سازی <bdi class="nw" dir="ltr">(Python)</bdi> (فایل <code>examples/dataspace/mini_dataspace.py</code>) و در لاگ اتصال‌دهنده‌های واقعی <bdi class="nw" dir="ltr">(EDC)</bdi> دیده شد:</p>
+<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> همین ترتیب پیام‌ها در شبیه‌سازی <bdi class="nw" dir="ltr">(Python)</bdi> (فایل <code class="nw">examples/dataspace/mini_dataspace.py</code>) و در لاگ اتصال‌دهنده‌های واقعی <bdi class="nw" dir="ltr">(EDC)</bdi> دیده شد:</p>
 <pre><code>A = supplier-a (provider), B = carmaker-b (consumer)
 B -&gt; A  POST /negotiations/request                             ContractRequestMessage               201 REQUESTED
 A -&gt; B  POST /:callback/negotiations/:consumerPid/agreement    ContractAgreementMessage             200 AGREED
@@ -2129,13 +2200,20 @@ B -&gt; A  POST /negotiations/:providerPid/agreement/verification ContractAgreem
 A -&gt; B  POST /:callback/negotiations/:consumerPid/events       ContractNegotiationEventMessage      200 FINALIZED
 B -&gt; A  POST /transfers/request                                TransferRequestMessage               201 REQUESTED
 A -&gt; B  POST /:callback/transfers/:consumerPid/start           TransferStartMessage                 200 STARTED
+
+agreement: {"@type": "Agreement", "target": "inventory-api",
+            "assigner": "did:web:supplier-a.example", "assignee": "did:web:carmaker-b.example"}
+data plane GET                     -&gt; 200 {'BS-100': {'name': 'Bremsscheibe vorne', 'quantity': 42}}
+D reuses B's agreement id          -&gt; 400 no valid agreement
+B pulls after provider terminated  -&gt; 403 transfer is TERMINATED
 </code></pre>
+<p>دو خط آخر از شبیه‌سازی: توافق فقط برای همان دو طرف معتبر است (شرکت «د» با شناسه‌ی توافق ب رد شد)، و لایه‌ی داده‌ی شبیه‌سازی در هر دسترسی وضعیت انتقال را دوباره بررسی می‌کند (بعد از خاتمه‌ی انتقال، ب دیگر داده نگرفت).</p>
 <p class="lbl lbl-job"><strong>ربط به شغل.</strong> <bdi class="nw" dir="ltr">(DSP)</bdi> همان «استاندارد بین‌المللی تبادل حاکمیت‌پذیر داده» است که وظیفه‌ی سوم آگهی به آن اشاره دارد (برداشت من؛ آگهی نام نمی‌برد). برای کار روی آن باید ماشین‌های حالت و پیام‌ها را دقیق بشناسید.</p>
 <h2 id="s43">۳.۶ هویت و اعتماد: <bdi class="nw" dir="ltr">(DID)</bdi>، اعتبارنامه و <bdi class="nw" dir="ltr">(DCP)</bdi></h2>
 <h3 id="s44">۳.۶.۱ شناسه‌ی غیرمتمرکز <bdi class="nw" dir="ltr">(Decentralized Identifier / DID)</bdi></h3>
 <p class="lbl lbl-def"><strong>تعریف.</strong> <bdi class="nw" dir="ltr">(DID)</bdi> شناسه‌ای است که صاحبش آن را کنترل می‌کند و به یک سند <bdi class="nw" dir="ltr">(DID Document)</bdi> اشاره دارد که کلیدهای عمومی و نشانی سرویس‌های صاحب شناسه در آن است <bdi class="nw" dir="ltr">(W3C DID Core)</bdi>.</p>
-<p class="lbl lbl-exp"><strong>توضیح.</strong> نمونه: <code>did:web:supplier-a.example</code>. بخش <code>web</code> روش <bdi class="nw" dir="ltr">(Method)</bdi> را می‌گوید: سند از نشانی <code>https://supplier-a.example/.well-known/did.json</code> خوانده می‌شود. هر کس بخواهد امضای این سازمان را بررسی کند، کلید عمومی را از همین سند برمی‌دارد.</p>
-<p class="lbl lbl-kinds"><strong>انواع.</strong> روش‌های مختلفی برای <bdi class="nw" dir="ltr">(DID)</bdi> هست. در فضای داده با <bdi class="nw" dir="ltr">(DCP)</bdi> معمولاً <code>did:web</code> به کار می‌رود.</p>
+<p class="lbl lbl-exp"><strong>توضیح.</strong> نمونه: <code class="nw">did:web:supplier-a.example</code>. بخش <code class="nw">web</code> روش <bdi class="nw" dir="ltr">(Method)</bdi> را می‌گوید: سند از نشانی <code>https://supplier-a.example/.well-known/did.json</code> خوانده می‌شود. هر کس بخواهد امضای این سازمان را بررسی کند، کلید عمومی را از همین سند برمی‌دارد.</p>
+<p class="lbl lbl-kinds"><strong>انواع.</strong> روش‌های مختلفی برای <bdi class="nw" dir="ltr">(DID)</bdi> هست. در فضای داده با <bdi class="nw" dir="ltr">(DCP)</bdi> معمولاً <code class="nw">did:web</code> به کار می‌رود.</p>
 <h3 id="s45">۳.۶.۲ اعتبارنامه و ارائه‌ی قابل‌تأیید <bdi class="nw" dir="ltr">(Verifiable Credential / Presentation)</bdi></h3>
 <p class="lbl lbl-def"><strong>تعریف.</strong> اعتبارنامه‌ی قابل‌تأیید <bdi class="nw" dir="ltr">(VC)</bdi> مجموعه‌ای از ادعاها درباره‌ی یک موضوع است که صادرکننده آن را امضا کرده و هر کسی می‌تواند امضا را بررسی کند <bdi class="nw" dir="ltr">(W3C Verifiable Credentials Data Model)</bdi>. ارائه‌ی قابل‌تأیید <bdi class="nw" dir="ltr">(VP)</bdi> بسته‌ای از یک یا چند اعتبارنامه است که دارنده به بررسی‌کننده می‌دهد.</p>
 <p class="lbl lbl-exp"><strong>توضیح.</strong> سه نقش وجود دارد:</p>
@@ -2179,23 +2257,23 @@ A -&gt; B  POST /:callback/transfers/:consumerPid/start           TransferStartM
 </tr>
 <tr>
 <td>پروتکل ارائه <bdi class="nw" dir="ltr">(Verifiable Presentation Protocol)</bdi></td>
-<td>بررسی‌کننده با <code>PresentationQueryMessage</code> به مسیر <code>/presentations/query</code> از سرویس اعتبارنامه‌ی دارنده ارائه می‌خواهد</td>
+<td>بررسی‌کننده با <code class="nw">PresentationQueryMessage</code> به مسیر <code class="nw">/presentations/query</code> از سرویس اعتبارنامه‌ی دارنده ارائه می‌خواهد</td>
 </tr>
 <tr>
 <td>پروتکل صدور <bdi class="nw" dir="ltr">(Credential Issuance Protocol)</bdi></td>
-<td>دارنده با <code>CredentialRequestMessage</code> از صادرکننده اعتبارنامه می‌خواهد؛ صادرکننده بعداً با <code>CredentialMessage</code> آن را تحویل می‌دهد</td>
+<td>دارنده با <code class="nw">CredentialRequestMessage</code> از صادرکننده اعتبارنامه می‌خواهد؛ صادرکننده بعداً با <code class="nw">CredentialMessage</code> آن را تحویل می‌دهد</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>توکن هویت خودامضا</strong> یک <bdi class="nw" dir="ltr">(JWT)</bdi> است که خود شرکت‌کننده امضا می‌کند. قاعده‌ها: <code>iss</code> و <code>sub</code> برابر <bdi class="nw" dir="ltr">(DID)</bdi> خود شرکت‌کننده، <code>aud</code> برابر <bdi class="nw" dir="ltr">(DID)</bdi> طرف مقابل، به‌همراه <code>exp</code>، <code>iat</code> و <code>jti</code>. می‌تواند در ادعای <code>token</code> یک توکن دسترسی داشته باشد.</p>
+<p><strong>توکن هویت خودامضا</strong> یک <bdi class="nw" dir="ltr">(JWT)</bdi> است که خود شرکت‌کننده امضا می‌کند. قاعده‌ها: <code class="nw">iss</code> و <code class="nw">sub</code> برابر <bdi class="nw" dir="ltr">(DID)</bdi> خود شرکت‌کننده، <code class="nw">aud</code> برابر <bdi class="nw" dir="ltr">(DID)</bdi> طرف مقابل، به‌همراه <code class="nw">exp</code>، <code class="nw">iat</code> و <code class="nw">jti</code>. می‌تواند در ادعای <code class="nw">token</code> یک توکن دسترسی داشته باشد.</p>
 <p>هر شرکت‌کننده سه سرویس منطقی دارد: عامل شرکت‌کننده (مثلاً اتصال‌دهنده)، سرویس توکن امن <bdi class="nw" dir="ltr">(Secure Token Service / STS)</bdi> که توکن خودامضا می‌سازد، و سرویس اعتبارنامه <bdi class="nw" dir="ltr">(Credential Service)</bdi> که اعتبارنامه‌ها را نگه می‌دارد.</p>
 <p><strong>جریان ارائه</strong> (خلاصه‌ی مشخصات):</p>
 <ol>
 <li>مصرف‌کننده از <bdi class="nw" dir="ltr">(STS)</bdi> خودش یک توکن هویت با توکن دسترسی می‌گیرد.</li>
 <li>درخواست <bdi class="nw" dir="ltr">(DSP)</bdi> را با این توکن می‌فرستد.</li>
-<li>ارائه‌دهنده <bdi class="nw" dir="ltr">(DID)</bdi> را از <code>sub</code> برمی‌دارد و سند آن را می‌خواند.</li>
-<li>امضا، برابری <code>iss</code> و <code>sub</code>، مقدار <code>aud</code>، انقضا و تکراری‌نبودن <code>jti</code> را بررسی می‌کند.</li>
-<li>نشانی سرویس اعتبارنامه‌ی مصرف‌کننده را از سند <bdi class="nw" dir="ltr">(DID)</bdi> پیدا می‌کند: یک مدخل <code>service</code> از نوع <code>CredentialService</code>.</li>
+<li>ارائه‌دهنده <bdi class="nw" dir="ltr">(DID)</bdi> را از <code class="nw">sub</code> برمی‌دارد و سند آن را می‌خواند.</li>
+<li>امضا، برابری <code class="nw">iss</code> و <code class="nw">sub</code>، مقدار <code class="nw">aud</code>، انقضا و تکراری‌نبودن <code class="nw">jti</code> را بررسی می‌کند.</li>
+<li>نشانی سرویس اعتبارنامه‌ی مصرف‌کننده را از سند <bdi class="nw" dir="ltr">(DID)</bdi> پیدا می‌کند: یک مدخل <code class="nw">service</code> از نوع <code class="nw">CredentialService</code> که <code class="nw">serviceEndpoint</code> آن نشانی پایه‌ی این سرویس است.</li>
 <li>با توکن دسترسی از آن سرویس یک <bdi class="nw" dir="ltr">(VP)</bdi> می‌خواهد.</li>
 <li>امضای صادرکننده را بررسی می‌کند و ادعاها را به موتور سیاست می‌دهد.</li>
 </ol>
@@ -2238,17 +2316,17 @@ A -&gt; B  POST /:callback/transfers/:consumerPid/start           TransferStartM
 same ID token used twice          -&gt; 200 then 401 replayed token
 company without credential        -&gt; catalog with 0 datasets
 </code></pre>
-<p>هویت در این شبیه‌سازی ساده شده است: اعتبارنامه درون خود توکن می‌آید، نه از سرویس اعتبارنامه. نمونه‌های <bdi class="nw" dir="ltr">(EDC)</bdi> که اجرا کردیم هم هویت آزمایشی دارند (شناسه‌های ساده‌ی <code>provider</code> و <code>consumer</code>).</p>
+<p>هویت در این شبیه‌سازی ساده شده است: اعتبارنامه درون خود توکن می‌آید، نه از سرویس اعتبارنامه. نمونه‌های <bdi class="nw" dir="ltr">(EDC)</bdi> که اجرا کردیم هم هویت آزمایشی دارند (شناسه‌های ساده‌ی <code class="nw">provider</code> و <code class="nw">consumer</code>).</p>
 <p class="lbl lbl-job"><strong>ربط به شغل.</strong> مقاله‌ی <bdi class="nw" dir="ltr">(AI Spaces)</bdi> «چارچوب‌های اعتماد و هویت برای عامل‌ها» را یکی از حوزه‌های استانداردسازی می‌داند (بخش ۵.۵). پرسش باز این است که یک عامل هوش مصنوعی با چه هویتی و با چه حدی از اختیار از طرف سازمانش عمل می‌کند.</p>
 <h2 id="s47">۳.۷ سیاست‌ها و <bdi class="nw" dir="ltr">(ODRL)</bdi></h2>
 <p class="lbl lbl-def"><strong>تعریف.</strong> سیاست <bdi class="nw" dir="ltr">(Policy)</bdi> طبق <bdi class="nw" dir="ltr">(DSP)</bdi> مجموعه‌ای از قاعده‌ها، وظیفه‌ها و تعهدهاست که شرایط استفاده از یک مجموعه‌داده را تعریف می‌کند. زبان بیان آن <bdi class="nw" dir="ltr">(ODRL)</bdi>، یعنی <bdi class="nw" dir="ltr">(Open Digital Rights Language)</bdi>، استاندارد <bdi class="nw" dir="ltr">(W3C)</bdi> است.</p>
 <p class="lbl lbl-exp"><strong>توضیح.</strong> ساختار <bdi class="nw" dir="ltr">(ODRL)</bdi>:</p>
 <ul>
-<li><strong>قاعده <bdi class="nw" dir="ltr">(Rule)</bdi>:</strong> سه نوع دارد: اجازه (<code>permission</code>)، ممنوعیت (<code>prohibition</code>) و تعهد (<code>obligation</code>؛ در مدل <bdi class="nw" dir="ltr">(ODRL)</bdi> با نام <bdi class="nw" dir="ltr">Duty</bdi>).</li>
-<li><strong>عمل <bdi class="nw" dir="ltr">(Action)</bdi>:</strong> کاری که قاعده درباره‌ی آن است، مثل <code>use</code>.</li>
-<li><strong>قید <bdi class="nw" dir="ltr">(Constraint)</bdi>:</strong> شرط قاعده، با سه جزء: <code>leftOperand</code>، <code>operator</code> و <code>rightOperand</code>.</li>
-<li><strong>طرف‌ها:</strong> <code>assigner</code> (کسی که حق می‌دهد) و <code>assignee</code> (کسی که حق می‌گیرد).</li>
-<li><strong>هدف (<code>target</code>):</strong> دارایی‌ای که سیاست درباره‌ی آن است.</li>
+<li><strong>قاعده <bdi class="nw" dir="ltr">(Rule)</bdi>:</strong> سه نوع دارد: اجازه (<code class="nw">permission</code>)، ممنوعیت (<code class="nw">prohibition</code>) و تعهد (<code class="nw">obligation</code>؛ در مدل <bdi class="nw" dir="ltr">(ODRL)</bdi> با نام <bdi class="nw" dir="ltr">Duty</bdi>).</li>
+<li><strong>عمل <bdi class="nw" dir="ltr">(Action)</bdi>:</strong> کاری که قاعده درباره‌ی آن است، مثل <code class="nw">use</code>.</li>
+<li><strong>قید <bdi class="nw" dir="ltr">(Constraint)</bdi>:</strong> شرط قاعده، با سه جزء: <code class="nw">leftOperand</code>، <code class="nw">operator</code> و <code class="nw">rightOperand</code>.</li>
+<li><strong>طرف‌ها:</strong> <code class="nw">assigner</code> (کسی که حق می‌دهد) و <code class="nw">assignee</code> (کسی که حق می‌گیرد).</li>
+<li><strong>هدف (<code class="nw">target</code>):</strong> دارایی‌ای که سیاست درباره‌ی آن است.</li>
 </ul>
 <pre><code class="language-json">{ "@type": "Offer",
   "permission": [{ "action": "use", "constraint": [
@@ -2333,7 +2411,7 @@ company without credential        -&gt; catalog with 0 datasets
 <td>بله</td>
 </tr>
 <tr>
-<td>هدف استفاده (<code>purpose</code>)</td>
+<td>هدف استفاده (<code class="nw">purpose</code>)</td>
 <td>بعد از تحویل، در سیستم‌های مصرف‌کننده</td>
 <td>نه به‌تنهایی</td>
 </tr>
@@ -2344,12 +2422,19 @@ company without credential        -&gt; catalog with 0 datasets
 </tr>
 </tbody>
 </table></div>
-<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> در شبیه‌سازی، شرکت «د» با منطقه‌ی <code>US</code> پیشنهاد را خواست:</p>
+<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> در شبیه‌سازی (فایل <code class="nw">examples/dataspace/scenario.py</code>) ارائه‌دهنده دو سیاست داشت: سیاست دسترسی «فقط اعضا» (<code class="nw">members-only</code>) و سیاست قرارداد با دو قید: <code class="nw">Region eq EU</code> و <code class="nw">purpose eq production-planning</code>. کاتالوگ برای هر درخواست‌کننده جدا ساخته شد:</p>
+<pre><code>B (member, EU)     sees 1 dataset(s)
+C (no credential)  sees 0 dataset(s)
+D (member, US)     sees 0 dataset(s)
+</code></pre>
+<p>بعد شرکت «د» (عضو، منطقه‌ی <code class="nw">US</code>) و شرکت «ج» (بدون اعتبارنامه) شناسه‌ی پیشنهاد را مستقیم درخواست کردند:</p>
 <pre><code>company-d  -&gt; supplier-a  ContractRequestMessage                  201 REQUESTED
 supplier-a -&gt; company-d   ContractNegotiationTerminationMessage   200 TERMINATED
 reason: ['Region eq EU (got US)']
+company-c  -&gt; supplier-a  ContractRequestMessage                  400 unknown offer
 </code></pre>
-<p>در نمونه‌ی واقعی سیاست <bdi class="nw" dir="ltr">(EDC)</bdi> هم مصرف‌کننده با منطقه‌ی <code>us</code> رد شد و با <code>eu</code> به <code>FINALIZED</code> رسید (بخش ۳.۸.۴).</p>
+<p>شرکت «ج» سیاست دسترسی را رد شد، پس پیشنهاد برایش اصلاً وجود ندارد. شرکت «د» سیاست دسترسی را گذراند ولی سیاست قرارداد را نه، پس مذاکره‌اش خاتمه یافت.</p>
+<p>در نمونه‌ی واقعی سیاست <bdi class="nw" dir="ltr">(EDC)</bdi> هم مصرف‌کننده با منطقه‌ی <code class="nw">us</code> رد شد و با <code class="nw">eu</code> به <code class="nw">FINALIZED</code> رسید (بخش ۳.۸.۴).</p>
 <p class="lbl lbl-job"><strong>ربط به شغل.</strong> فاصله‌ی بین کنترل دسترسی و کنترل استفاده مسئله‌ی باز این حوزه است. مقاله‌ی «<bdi dir="ltr">Towards Consistent Policy Enforcement in Dataspaces</bdi>» <bdi class="nw" dir="ltr">(Pampus &amp; Heisel, 2025)</bdi> درباره‌ی همین موضوع است: یک چارچوب طراحی مدل‌محور و روشی نظام‌مند برای استخراج نیازمندی‌های استفاده از داده، تا سیاست‌ها در سیستم‌های مختلف یکدست اجرا شوند. مقاله‌ی <bdi class="nw" dir="ltr">(AI Spaces)</bdi> هم می‌گوید زبان‌های سیاست باید طوری باشند که عامل‌ها بتوانند حق دسترسی را خودشان تفسیر و اجرا کنند.</p>
 <p class="lbl lbl-tip"><strong>نکته‌ی مصاحبه.</strong> نگویید سیاست «تضمین می‌کند» داده سوءاستفاده نشود. دقیق این است: دسترسی را می‌شود فنی کنترل کرد؛ استفاده‌ی بعد از تحویل به اجرا در سمت مصرف‌کننده، قرارداد و ممیزی وابسته است.</p>
 <h2 id="s48">۳.۸ اجزای <bdi class="nw" dir="ltr">(Eclipse Dataspace Components / EDC)</bdi></h2>
@@ -2375,7 +2460,7 @@ a feature               a process    control plane, data plane, identity hub, ..
 </tr>
 <tr>
 <td>لایه‌ی داده <bdi class="nw" dir="ltr">(Data Plane)</bdi></td>
-<td>اجرای انتقال با یک پروتکل انتقال. برنامه‌ی جدایی است که با پروتکل <bdi class="nw" dir="ltr">(Data Plane Signaling / DPS)</bdi> هدایت می‌شود. خود <bdi class="nw" dir="ltr">(EDC)</bdi> لایه‌ی داده ندارد؛ هر برنامه‌ای که <bdi class="nw" dir="ltr">(DPS)</bdi> را پیاده کند می‌تواند لایه‌ی داده باشد</td>
+<td>اجرای انتقال با یک پروتکل انتقال. برنامه‌ی جدایی است که با پروتکل <bdi class="nw" dir="ltr">(Data Plane Signaling / DPS)</bdi> هدایت می‌شود. طبق مستندات فعلی، خود <bdi class="nw" dir="ltr">(EDC)</bdi> لایه‌ی داده ندارد و هر برنامه‌ای که <bdi class="nw" dir="ltr">(DPS)</bdi> را پیاده کند می‌تواند لایه‌ی داده باشد. نمونه‌های <bdi class="nw" dir="ltr">(EDC 0.18.1)</bdi> که اجرا کردیم هنوز لایه‌ی داده‌ی قدیمی <bdi class="nw" dir="ltr">(EDC)</bdi> را دارند؛ هر جا در این جزوه «لایه‌ی داده‌ی <bdi class="nw" dir="ltr">(EDC)</bdi>» آمده منظور همین است</td>
 </tr>
 <tr>
 <td>کاتالوگ فدرال <bdi class="nw" dir="ltr">(Federated Catalog)</bdi></td>
@@ -2405,7 +2490,7 @@ a feature               a process    control plane, data plane, identity hub, ..
 <tr>
 <td>رابط مدیریت <bdi class="nw" dir="ltr">(Management API)</bdi></td>
 <td>برنامه‌های خود سازمان</td>
-<td><bdi class="nw" dir="ltr">(REST)</bdi> با توصیف <bdi class="nw" dir="ltr">(OpenAPI)</bdi>. مستندات: هرگز نباید روی اینترنت باز باشد. نسخه‌ی <code>v3</code> منسوخ اعلام شده و نسخه‌ی فعلی <code>v4</code> است؛ برای زمان اجرای چندشرکت‌کننده‌ای <code>v5</code></td>
+<td><bdi class="nw" dir="ltr">(REST)</bdi> با توصیف <bdi class="nw" dir="ltr">(OpenAPI)</bdi>. مستندات: هرگز نباید روی اینترنت باز باشد. نسخه‌ی <code class="nw">v3</code> منسوخ اعلام شده و نسخه‌ی فعلی <code class="nw">v4</code> است؛ برای زمان اجرای چندشرکت‌کننده‌ای <code class="nw">v5</code></td>
 </tr>
 <tr>
 <td>رابط پروتکل <bdi class="nw" dir="ltr">(DSP API)</bdi></td>
@@ -2436,7 +2521,7 @@ a feature               a process    control plane, data plane, identity hub, ..
 <tbody>
 <tr>
 <td>دارایی <bdi class="nw" dir="ltr">(Asset)</bdi></td>
-<td>توصیف داده (<code>properties</code>، که در کاتالوگ دیده می‌شود) و محل واقعی آن (<code>dataAddress</code>، که منتشر نمی‌شود)</td>
+<td>توصیف داده (<code class="nw">properties</code>، مثل <code class="nw">name</code> و <code class="nw">contenttype</code>، که در کاتالوگ دیده می‌شود) و محل واقعی آن در سیستم ارائه‌دهنده (<code class="nw">dataAddress</code>، مثلاً نوع <code class="nw">HttpData</code> با یک <code class="nw">baseUrl</code>). <code class="nw">dataAddress</code> را فقط لایه‌ی داده‌ی ارائه‌دهنده به کار می‌برد و در کاتالوگ منتشر نمی‌شود</td>
 </tr>
 <tr>
 <td>تعریف سیاست <bdi class="nw" dir="ltr">(PolicyDefinition)</bdi></td>
@@ -2444,7 +2529,7 @@ a feature               a process    control plane, data plane, identity hub, ..
 </tr>
 <tr>
 <td>تعریف قرارداد <bdi class="nw" dir="ltr">(ContractDefinition)</bdi></td>
-<td>یک <code>assetsSelector</code> که دارایی‌ها را انتخاب می‌کند، به‌همراه دو سیاست: <code>accessPolicyId</code> و <code>contractPolicyId</code></td>
+<td>یک <code class="nw">assetsSelector</code> که دارایی‌ها را انتخاب می‌کند، به‌همراه دو سیاست: <code class="nw">accessPolicyId</code> و <code class="nw">contractPolicyId</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -2457,15 +2542,15 @@ a feature               a process    control plane, data plane, identity hub, ..
 <h3 id="s52">۳.۸.۴ موتور سیاست <bdi class="nw" dir="ltr">(Policy Engine)</bdi></h3>
 <p class="lbl lbl-exp"><strong>توضیح.</strong> سه مفهوم:</p>
 <ul>
-<li><strong>دامنه <bdi class="nw" dir="ltr">(Scope)</bdi>:</strong> جایی که سیاست ارزیابی می‌شود، مثل <code>catalog</code>، <code>contract.negotiation</code> و <code>transfer.process</code>.</li>
-<li><strong>تابع سیاست <bdi class="nw" dir="ltr">(Policy Function)</bdi>:</strong> کدی که به یک <code>leftOperand</code> وصل است و قید را روی ادعاهای شرکت‌کننده ارزیابی می‌کند. طبق مستندات، با <bdi class="nw" dir="ltr">(Java)</bdi> نوشته می‌شود یا با عبارت <bdi class="nw" dir="ltr">(CEL)</bdi> از طریق رابط مدیریت تعریف می‌شود.</li>
-<li><strong>اتصال <bdi class="nw" dir="ltr">(Binding)</bdi>:</strong> هر <code>leftOperand</code> باید به یک دامنه و یک تابع وصل شده باشد.</li>
+<li><strong>دامنه <bdi class="nw" dir="ltr">(Scope)</bdi>:</strong> جایی که سیاست ارزیابی می‌شود، مثل <code class="nw">catalog</code>، <code class="nw">contract.negotiation</code> و <code class="nw">transfer.process</code>.</li>
+<li><strong>تابع سیاست <bdi class="nw" dir="ltr">(Policy Function)</bdi>:</strong> کدی که به یک <code class="nw">leftOperand</code> وصل است و قید را روی ادعاهای شرکت‌کننده ارزیابی می‌کند. طبق مستندات، با <bdi class="nw" dir="ltr">(Java)</bdi> نوشته می‌شود یا با عبارت <bdi class="nw" dir="ltr">(CEL)</bdi> از طریق رابط مدیریت تعریف می‌شود.</li>
+<li><strong>اتصال <bdi class="nw" dir="ltr">(Binding)</bdi>:</strong> هر <code class="nw">leftOperand</code> باید به یک دامنه و یک تابع وصل شده باشد.</li>
 </ul>
-<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> وقتی سعی کردیم سیاستی با قید <code>purpose</code> در اتصال‌دهنده‌ی نمونه بسازیم، <bdi class="nw" dir="ltr">(EDC)</bdi> آن را رد کرد:</p>
+<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> وقتی سعی کردیم سیاستی با قید <code class="nw">purpose</code> در اتصال‌دهنده‌ی نمونه بسازیم، <bdi class="nw" dir="ltr">(EDC)</bdi> آن را رد کرد:</p>
 <pre><code>400  leftOperand 'http://www.w3.org/ns/odrl/2/purpose' is not bound to any scopes
      leftOperand 'http://www.w3.org/ns/odrl/2/purpose' is not bound to any functions
 </code></pre>
-<p>یعنی برای هر قید تازه باید یک افزونه با تابع سیاست نوشت. در نمونه‌ی رسمی <code>policy-01-policy-enforcement</code> که تابعی برای <code>location</code> دارد:</p>
+<p>یعنی برای هر قید تازه باید یک افزونه با تابع سیاست نوشت. بدون تابع، موتور سیاست نمی‌تواند آن قید را ارزیابی کند. شبیه‌سازی <bdi class="nw" dir="ltr">(Python)</bdi> همین ایده را با جدولی به نام <code class="nw">POLICY_FUNCTIONS</code> دارد که برای هر <code class="nw">leftOperand</code> یک تابع نگه می‌دارد. در نمونه‌ی رسمی <code class="nw">policy-01-policy-enforcement</code> که تابعی برای <code class="nw">location</code> دارد:</p>
 <pre><code>offer:   "permission":[{"action":"use","constraint":[
             {"leftOperand":"edc:location","operator":"eq","rightOperand":"eu"}]}]
 region us -&gt; TERMINATED: Policy in scope contract.negotiation not fulfilled:
@@ -2474,13 +2559,29 @@ region eu -&gt; FINALIZED
 </code></pre>
 <h3 id="s53">۳.۸.۵ حالت‌ها و پایش</h3>
 <ul>
-<li><strong>حالت‌های داخلی:</strong> لاگ واقعی علاوه بر حالت‌های <bdi class="nw" dir="ltr">(DSP)</bdi> حالت‌هایی مثل <code>REQUESTING</code>، <code>AGREEING</code>، <code>VERIFYING</code> و <code>FINALIZING</code> را نشان داد. این‌ها مخصوص <bdi class="nw" dir="ltr">(EDC)</bdi> هستند: پیام در حال ارسال است و هنوز تأیید نشده.</li>
-<li><strong>شناسه‌ها:</strong> دو اتصال‌دهنده برای یک مذاکره شناسه‌های متفاوت دارند. <code>correlationId</code> پیوند به شناسه‌ی طرف مقابل است.</li>
+<li><strong>حالت‌های داخلی:</strong> لاگ واقعی علاوه بر حالت‌های <bdi class="nw" dir="ltr">(DSP)</bdi> حالت‌هایی مثل <code class="nw">REQUESTING</code>، <code class="nw">AGREEING</code>، <code class="nw">VERIFYING</code> و <code class="nw">FINALIZING</code> را نشان داد. این‌ها مخصوص <bdi class="nw" dir="ltr">(EDC)</bdi> هستند: پیام در حال ارسال است و هنوز تأیید نشده. نمونه از لاگ ارائه‌دهنده:</li>
+</ul>
+<pre><code>DSP: Incoming ContractRequestMessage ...
+ContractNegotiation a9f34335-... is now in state REQUESTED
+ContractNegotiation a9f34335-... is now in state AGREEING
+ContractNegotiation a9f34335-... is now in state AGREED
+DSP: Incoming ContractAgreementVerificationMessage ...
+ContractNegotiation a9f34335-... is now in state VERIFIED
+ContractNegotiation a9f34335-... is now in state FINALIZING
+ContractNegotiation a9f34335-... is now in state FINALIZED
+</code></pre>
+<ul>
+<li><strong>نتیجه ناهم‌گام است:</strong> فراخوانی رابط مدیریت فقط یک شناسه برمی‌گرداند. برای دانستن نتیجه باید <code class="nw">GET .../contractnegotiations/{id}</code> را تکرار کرد <bdi class="nw" dir="ltr">(Polling)</bdi> تا حالت <code class="nw">FINALIZED</code> یا <code class="nw">TERMINATED</code> شود، یا در درخواست یک نشانی برای دریافت رویدادها داد (<code class="nw">callbackAddresses</code>). پرس‌وجوی تکراری فقط حالتِ همان لحظه را می‌بیند: در یک اجرای ما <code>INITIAL -&gt; REQUESTED -&gt; AGREED -&gt; VERIFIED -&gt; FINALIZED</code> دیده شد و در اجرای دیگر <code>INITIAL -&gt; REQUESTING -&gt; REQUESTED -&gt; VERIFIED -&gt; FINALIZED</code>.</li>
+<li><strong>شناسه‌ها:</strong> دو اتصال‌دهنده برای یک مذاکره شناسه‌های متفاوت دارند (<code class="nw">consumerPid</code> و <code class="nw">providerPid</code> در <bdi class="nw" dir="ltr">(DSP)</bdi>). <bdi class="nw" dir="ltr">(EDC)</bdi> شناسه‌ی طرف مقابل را در فیلد <code class="nw">correlationId</code> نگه می‌دارد.</li>
 <li><strong>پایشگر سیاست <bdi class="nw" dir="ltr">(Policy Monitor)</bdi>:</strong> برای انتقال‌های بی‌پایان، سیاست را دوره‌ای دوباره بررسی می‌کند و اگر دیگر برقرار نباشد انتقال را متوقف می‌کند.</li>
 <li><strong>بازنشسته‌کردن توافق <bdi class="nw" dir="ltr">(Retiring)</bdi>:</strong> ارائه‌دهنده می‌تواند یک توافق را از اعتبار بیندازد؛ انتقال‌های در جریان آن متوقف می‌شوند.</li>
 </ul>
 <h3 id="s54">۳.۸.۶ اجرای واقعی نمونه‌های رسمی</h3>
-<p>دو اتصال‌دهنده (ارائه‌دهنده و مصرف‌کننده) روی یک ماشین اجرا شدند: نمونه‌های انتقال با <bdi class="nw" dir="ltr">(EDC 0.18.1)</bdi> و نمونه‌ی سیاست با <bdi class="nw" dir="ltr">(EDC 1.0.0-RC8)</bdi>. خروجی‌ها در <code>examples/edc-real-run</code> است.</p>
+<p>دو اتصال‌دهنده (ارائه‌دهنده و مصرف‌کننده) روی یک ماشین اجرا شدند: نمونه‌های انتقال با <bdi class="nw" dir="ltr">(EDC 0.18.1)</bdi> و رابط مدیریت <code class="nw">v3</code>، و نمونه‌ی سیاست از نسخه‌ی فعلی مخزن نمونه‌ها با <bdi class="nw" dir="ltr">(EDC 1.0.0-RC8)</bdi> و رابط مدیریت <code class="nw">v4</code>. خروجی‌ها در <code class="nw">examples/edc-real-run</code> است. دو هشدار واقعی در لاگ <bdi class="nw" dir="ltr">(EDC 0.18.1)</bdi> وضعیت نسخه‌ها را نشان می‌دهد:</p>
+<pre><code>WARNING Management API V3 has been deprecated, please switch to V4 as V3 will be removed in the upcoming versions
+WARNING The EDC Data Plane has been deprecated, the related modules will be removed in future releases,
+        please look into Data Plane Signaling specification and implement your own Data Planes. ...
+</code></pre>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -2492,17 +2593,17 @@ region eu -&gt; FINALIZED
 <tbody>
 <tr>
 <td>رابط مدیریت</td>
-<td class="ltr" dir="ltr"><code>:19193/management</code></td>
-<td class="ltr" dir="ltr"><code>:29193/management</code></td>
+<td class="ltr" dir="ltr"><code class="nw">:19193/management</code></td>
+<td class="ltr" dir="ltr"><code class="nw">:29193/management</code></td>
 </tr>
 <tr>
 <td>رابط <bdi class="nw" dir="ltr">(DSP)</bdi></td>
-<td class="ltr" dir="ltr"><code>:19194/protocol</code></td>
-<td class="ltr" dir="ltr"><code>:29194/protocol</code></td>
+<td class="ltr" dir="ltr"><code class="nw">:19194/protocol</code></td>
+<td class="ltr" dir="ltr"><code class="nw">:29194/protocol</code></td>
 </tr>
 <tr>
 <td>لایه‌ی داده (عمومی)</td>
-<td class="ltr" dir="ltr"><code>:19291/public</code></td>
+<td class="ltr" dir="ltr"><code class="nw">:19291/public</code></td>
 <td>—</td>
 </tr>
 </tbody>
@@ -2520,72 +2621,92 @@ region eu -&gt; FINALIZED
 <tr>
 <td>۱</td>
 <td>ارائه‌دهنده</td>
-<td class="ltr" dir="ltr"><code>POST /v3/assets</code></td>
+<td class="ltr" dir="ltr"><code class="nw">POST /v3/assets</code></td>
 <td class="ltr" dir="ltr"><code>{"@type":"IdResponse","@id":"assetId"}</code></td>
 </tr>
 <tr>
 <td>۲</td>
 <td>ارائه‌دهنده</td>
-<td class="ltr" dir="ltr"><code>POST /v3/policydefinitions</code></td>
-<td class="ltr" dir="ltr"><code>{"@id":"aPolicy"}</code></td>
+<td class="ltr" dir="ltr"><code class="nw">POST /v3/policydefinitions</code></td>
+<td class="ltr" dir="ltr"><code class="nw">{"@id":"aPolicy"}</code></td>
 </tr>
 <tr>
 <td>۳</td>
 <td>ارائه‌دهنده</td>
-<td class="ltr" dir="ltr"><code>POST /v3/contractdefinitions</code></td>
-<td class="ltr" dir="ltr"><code>{"@id":"1"}</code></td>
+<td class="ltr" dir="ltr"><code class="nw">POST /v3/contractdefinitions</code></td>
+<td class="ltr" dir="ltr"><code class="nw">{"@id":"1"}</code></td>
 </tr>
 <tr>
 <td>۴</td>
 <td>مصرف‌کننده</td>
-<td class="ltr" dir="ltr"><code>POST /v3/catalog/request</code></td>
-<td>مجموعه‌داده با <code>hasPolicy</code> و دو <code>distribution</code>: <code>HttpData-PULL</code> و <code>HttpData-PUSH</code></td>
+<td class="ltr" dir="ltr"><code class="nw">POST /v3/catalog/request</code></td>
+<td>مجموعه‌داده با <code class="nw">hasPolicy</code> و دو <code class="nw">distribution</code>: <code class="nw">HttpData-PULL</code> و <code class="nw">HttpData-PUSH</code></td>
 </tr>
 <tr>
 <td>۵</td>
 <td>مصرف‌کننده</td>
-<td class="ltr" dir="ltr"><code>POST /v3/contractnegotiations</code></td>
+<td class="ltr" dir="ltr"><code class="nw">POST /v3/contractnegotiations</code></td>
 <td>شناسه‌ی مذاکره</td>
 </tr>
 <tr>
 <td>۶</td>
 <td>مصرف‌کننده</td>
-<td class="ltr" dir="ltr"><code>GET /v3/contractnegotiations/{id}</code></td>
-<td><code>"state":"FINALIZED"</code> و <code>contractAgreementId</code></td>
+<td class="ltr" dir="ltr"><code class="nw">GET /v3/contractnegotiations/{id}</code></td>
+<td><code class="nw">"state":"FINALIZED"</code> و <code class="nw">contractAgreementId</code></td>
 </tr>
 <tr>
 <td>۷</td>
 <td>مصرف‌کننده</td>
-<td class="ltr" dir="ltr"><code>POST /v3/transferprocesses</code></td>
+<td class="ltr" dir="ltr"><code class="nw">POST /v3/transferprocesses</code></td>
 <td>شناسه‌ی انتقال</td>
 </tr>
 <tr>
 <td>۸</td>
 <td>مصرف‌کننده</td>
-<td class="ltr" dir="ltr"><code>GET /v3/transferprocesses/{id}</code></td>
-<td class="ltr" dir="ltr"><code>"state":"STARTED"</code></td>
+<td class="ltr" dir="ltr"><code class="nw">GET /v3/transferprocesses/{id}</code></td>
+<td class="ltr" dir="ltr"><code class="nw">"state":"STARTED"</code></td>
 </tr>
 <tr>
 <td>۹</td>
 <td>مصرف‌کننده</td>
-<td class="ltr" dir="ltr"><code>GET /v3/edrs/{id}/dataaddress</code></td>
+<td class="ltr" dir="ltr"><code class="nw">GET /v3/edrs/{id}/dataaddress</code></td>
 <td>نشانی لایه‌ی داده و توکن</td>
 </tr>
 <tr>
 <td>۱۰</td>
 <td>مصرف‌کننده</td>
-<td><code>GET :19291/public/</code> با توکن</td>
-<td><code>200</code> و داده</td>
+<td><code class="nw">GET :19291/public/</code> با توکن</td>
+<td><code class="nw">200</code> و داده</td>
 </tr>
 </tbody>
 </table></div>
 <p>نکته‌های این اجرا:</p>
 <ul>
-<li><strong>شناسه‌ی پیشنهاد:</strong> <code>MQ==:YXNzZXRJZA==:...</code> سه بخش <bdi class="nw" dir="ltr">(Base64)</bdi> دارد: شناسه‌ی تعریف قرارداد (<code>1</code>)، شناسه‌ی دارایی (<code>assetId</code>) و یک شناسه‌ی تصادفی.</li>
-<li><strong><bdi class="nw" dir="ltr">(EDR)</bdi>:</strong> مرجع داده‌ی نقطه‌ی پایانی <bdi class="nw" dir="ltr">(Endpoint Data Reference)</bdi> همان نشانی لایه‌ی داده به‌همراه توکن است. توکن یک <bdi class="nw" dir="ltr">(JWT)</bdi> با امضای <bdi class="nw" dir="ltr">(RS256)</bdi> از ارائه‌دهنده برای مصرف‌کننده بود.</li>
-<li><strong>لایه‌ی داده:</strong> با توکن <code>200</code>، بدون توکن <code>401</code>، با توکن اشتباه <code>403</code>. با منبع داده‌ی پیش‌فرض نمونه <code>502</code> برگشت، چون آن سایت بیرونی از محیط آزمایش در دسترس نبود. با یک سرویس محلی همان جریان <code>200</code> داد.</li>
-<li><strong>انتقال <bdi class="nw" dir="ltr">(Push)</bdi>:</strong> حالت‌ها <code>INITIAL -&gt; STARTUP_REQUESTED -&gt; STARTED -&gt; COMPLETED</code>.</li>
+<li><strong>نشانی و نسخه‌ی پروتکل:</strong> اتصال‌دهنده‌ها از راه نشانی <code>http://localhost:19194/protocol/2025-1</code> با هم حرف زدند. در درخواست‌های رابط مدیریت، نشانی طرف مقابل در <code class="nw">counterPartyAddress</code> و شناسه‌ی پروتکل در <code class="nw">protocol</code> می‌آید: <code class="nw">dataspace-protocol-http:2025-1</code>.</li>
+<li><strong>کاتالوگ:</strong> فقط ویژگی‌های عمومی دارایی (<code class="nw">name</code>، <code class="nw">contenttype</code>)، پیشنهاد و دو <code class="nw">distribution</code> دیده شد. <code class="nw">dataAddress</code> در آن نبود:</li>
 </ul>
+<pre><code class="language-json">"distribution": [
+  { "@type": "Distribution", "format": "HttpData-PULL",
+    "accessService": { "@type": "DataService", "endpointURL": "http://localhost:19194/protocol/2025-1" } },
+  { "@type": "Distribution", "format": "HttpData-PUSH",
+    "accessService": { "@type": "DataService", "endpointURL": "http://localhost:19194/protocol/2025-1" } } ]
+</code></pre>
+<ul>
+<li><strong>شناسه‌ی پیشنهاد:</strong> <code class="nw">MQ==:YXNzZXRJZA==:...</code> سه بخش <bdi class="nw" dir="ltr">(Base64)</bdi> دارد: شناسه‌ی تعریف قرارداد (<code class="nw">1</code>)، شناسه‌ی دارایی (<code class="nw">assetId</code>) و یک شناسه‌ی تصادفی. بخش سوم در دو درخواست کاتالوگِ پشت سر هم فرق داشت (<code class="nw">NjQw...</code> و <code class="nw">YTg3...</code>)، پس برای مذاکره باید شناسه‌ی پیشنهاد را از کاتالوگ تازه برداشت.</li>
+<li><strong><bdi class="nw" dir="ltr">(EDR)</bdi>:</strong> مرجع داده‌ی نقطه‌ی پایانی <bdi class="nw" dir="ltr">(Endpoint Data Reference)</bdi> همان نشانی لایه‌ی داده به‌همراه توکن است. مصرف‌کننده در انتقال <bdi class="nw" dir="ltr">(Pull)</bdi> آن را هنگام شروع انتقال می‌گیرد. توکن یک <bdi class="nw" dir="ltr">(JWT)</bdi> با امضای <bdi class="nw" dir="ltr">(RS256)</bdi> از ارائه‌دهنده برای مصرف‌کننده بود و لایه‌ی داده آن را در هر درخواست بررسی می‌کند. خروجی واقعی:</li>
+</ul>
+<pre><code class="language-json">{ "@type": "edc:DataAddress", "endpoint": "http://localhost:19291/public",
+  "authType": "bearer", "authorization": "eyJraWQiOiJwd..." }
+</code></pre>
+<ul>
+<li><strong>لایه‌ی داده:</strong> با توکن <code class="nw">200</code>، بدون توکن <code class="nw">401</code>، با توکن اشتباه <code class="nw">403</code>. با منبع داده‌ی پیش‌فرض نمونه <code class="nw">502</code> برگشت، چون آن سایت بیرونی از محیط آزمایش در دسترس نبود. با یک سرویس محلی همان جریان <code class="nw">200</code> داد.</li>
+<li><strong>انتقال <bdi class="nw" dir="ltr">(Push)</bdi>:</strong> مصرف‌کننده در درخواست انتقال نوع انتقال (<code class="nw">transferType</code>) و مقصد (<code class="nw">dataDestination</code>) را می‌دهد. لایه‌ی داده‌ی ارائه‌دهنده داده را به آن مقصد فرستاد و انتقال به <code class="nw">COMPLETED</code> رسید، چون مجموعه‌داده محدود بود. انتقال <bdi class="nw" dir="ltr">(Pull)</bdi> به یک <bdi class="nw" dir="ltr">(API)</bdi> در <code class="nw">STARTED</code> می‌ماند تا کسی آن را تمام کند. درخواست واقعی:</li>
+</ul>
+<pre><code class="language-json">{ "@type": "TransferRequestDto", "counterPartyAddress": "http://localhost:19194/protocol/2025-1",
+  "contractId": "f3993f19-...", "protocol": "dataspace-protocol-http:2025-1",
+  "transferType": "HttpData-PUSH",
+  "dataDestination": { "type": "HttpData", "baseUrl": "http://localhost:8765/api/consumer/store" } }
+</code></pre>
 <h3 id="s55">۳.۸.۷ انواع استقرار</h3>
 <div class="tablewrap"><table>
 <thead>
@@ -2613,7 +2734,7 @@ region eu -&gt; FINALIZED
 </tr>
 </tbody>
 </table></div>
-<p class="lbl lbl-job"><strong>ربط به شغل.</strong> <bdi class="nw" dir="ltr">(EDC)</bdi> محتمل‌ترین پروژه‌ی متن‌بازی است که وظیفه‌ی سوم آگهی به آن اشاره دارد (برداشت من). کار عملی در آن یعنی نوشتن افزونه: تابع سیاست، اتصال به سیستم‌های پشتی، یا یک لایه‌ی داده‌ی تازه. توصیف صادقانه‌ی تجربه‌ی شما: «نمونه‌های رسمی را محلی اجرا کرده‌ام، رابط مدیریت را با <bdi class="nw" dir="ltr">(Python)</bdi> فراخوانده‌ام و پیام‌های <bdi class="nw" dir="ltr">(DSP)</bdi> را در لاگ دنبال کرده‌ام».</p>
+<p class="lbl lbl-job"><strong>ربط به شغل.</strong> <bdi class="nw" dir="ltr">(EDC)</bdi> محتمل‌ترین پروژه‌ی متن‌بازی است که وظیفه‌ی سوم آگهی به آن اشاره دارد (برداشت من). کار عملی در آن یعنی نوشتن افزونه: تابع سیاست، اتصال به سیستم‌های پشتی، یا یک لایه‌ی داده‌ی تازه. توصیف صادقانه، به شرطی که خودتان این مراحل را روی سیستم خودتان اجرا کرده باشید: «نمونه‌های رسمی را محلی اجرا کرده‌ام، رابط مدیریت را با <bdi class="nw" dir="ltr">(Python)</bdi> فراخوانده‌ام و پیام‌های <bdi class="nw" dir="ltr">(DSP)</bdi> را در لاگ دنبال کرده‌ام». اگر فقط خروجی‌ها و کدها را خوانده‌اید، همین را بگویید: «خروجی اجرای نمونه‌ها و کد کلاینت را بررسی کرده‌ام».</p>
 <h2 id="s56">۳.۹ جریان کامل در یک نگاه</h2>
 <div class="tablewrap"><table>
 <thead>
@@ -2635,7 +2756,7 @@ region eu -&gt; FINALIZED
 <td>۲</td>
 <td>الف</td>
 <td>مدیریت</td>
-<td>ساخت سیاست دسترسی (فقط اعضا) و سیاست قرارداد (فقط اتحادیه‌ی اروپا)</td>
+<td>ساخت سیاست دسترسی (فقط اعضا) و سیاست قرارداد (منطقه‌ی اتحادیه‌ی اروپا و هدف برنامه‌ریزی تولید)</td>
 </tr>
 <tr>
 <td>۳</td>
@@ -2653,25 +2774,25 @@ region eu -&gt; FINALIZED
 <td>۵</td>
 <td>ب</td>
 <td class="ltr" dir="ltr">(DSP)</td>
-<td><code>ContractRequestMessage</code> برای پیشنهاد انتخاب‌شده</td>
+<td><code class="nw">ContractRequestMessage</code> برای پیشنهاد انتخاب‌شده</td>
 </tr>
 <tr>
 <td>۶</td>
 <td>الف و ب</td>
 <td class="ltr" dir="ltr">(DSP)</td>
-<td><code>AGREED</code>، <code>VERIFIED</code>، <code>FINALIZED</code></td>
+<td><code class="nw">AGREED</code>، <code class="nw">VERIFIED</code>، <code class="nw">FINALIZED</code></td>
 </tr>
 <tr>
 <td>۷</td>
 <td>ب</td>
 <td class="ltr" dir="ltr">(DSP)</td>
-<td><code>TransferRequestMessage</code> با شناسه‌ی توافق</td>
+<td><code class="nw">TransferRequestMessage</code> با شناسه‌ی توافق</td>
 </tr>
 <tr>
 <td>۸</td>
 <td>الف</td>
 <td><bdi class="nw" dir="ltr">(DPS)</bdi> و <bdi class="nw" dir="ltr">(DSP)</bdi></td>
-<td>لایه‌ی کنترل به لایه‌ی داده سیگنال شروع می‌دهد؛ <code>TransferStartMessage</code> با نشانی و توکن</td>
+<td>لایه‌ی کنترل به لایه‌ی داده سیگنال شروع می‌دهد؛ <code class="nw">TransferStartMessage</code> با نشانی و توکن</td>
 </tr>
 <tr>
 <td>۹</td>
@@ -2736,7 +2857,7 @@ region eu -&gt; FINALIZED
 </table></div>
 <p class="lbl lbl-job"><strong>ربط به شغل.</strong> تجربه‌ی شما در یادگیری عمیق است: آموزش و ارزیابی مدل با معیارهایی مثل <bdi class="nw" dir="ltr">(IoU)</bdi> و <bdi class="nw" dir="ltr">(AP)</bdi>. این شغل یک لایه بالاتر است: استفاده از مدل‌های زبانی آماده به‌عنوان جزء یک سیستم نرم‌افزاری.</p>
 <h2 id="s59">۴.۲ مدل زبانی بزرگ <bdi dir="ltr">(Large Language Model / großes Sprachmodell)</bdi></h2>
-<p class="lbl lbl-def"><strong>تعریف.</strong> <bdi class="nw" dir="ltr">(LLM)</bdi> یک شبکه‌ی عصبی با معماری <bdi class="nw" dir="ltr">(Transformer)</bdi> <bdi class="nw" dir="ltr">(Vaswani et al., 2017)</bdi> است که روی حجم بسیار زیادی متن آموزش دیده و با گرفتن دنباله‌ای از توکن‌ها، توکن بعدی را پیش‌بینی می‌کند.</p>
+<p class="lbl lbl-def"><strong>تعریف.</strong> <bdi class="nw" dir="ltr">(LLM)</bdi> یک شبکه‌ی عصبی با معماری <bdi class="nw" dir="ltr">(Transformer)</bdi> <bdi class="nw" dir="ltr">(Vaswani et al., 2017)</bdi> است که روی حجم بسیار زیادی متن آموزش دیده و با گرفتن دنباله‌ای از توکن‌ها، توکن بعدی را پیش‌بینی می‌کند. متن با تکرار همین کار تولید می‌شود: توکن پیش‌بینی‌شده به انتهای ورودی اضافه می‌شود و مدل دوباره توکن بعدی را پیش‌بینی می‌کند.</p>
 <p class="lbl lbl-exp"><strong>توضیح.</strong> اصطلاح‌های پایه:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -2777,6 +2898,7 @@ region eu -&gt; FINALIZED
 <li><strong>مدل حافظه ندارد.</strong> رابط مدل بی‌حالت است. برنامه در هر درخواست کل گفت‌وگو را دوباره می‌فرستد.</li>
 <li><strong>مدل فقط متن تولید می‌کند.</strong> به داده‌ی خصوصی دسترسی ندارد و خودش کاری انجام نمی‌دهد. هر دسترسی و هر عمل را برنامه‌ی دور مدل فراهم می‌کند.</li>
 </ul>
+<p>راه‌های کاهش توهم: دادن منبع به مدل و الزام به ارجاع به آن (بخش ۴.۶)؛ دستورِ «اگر پاسخ در منابع نیست، بگو نمی‌دانم»؛ و گرفتن واقعیت‌ها از ابزار به‌جای حافظه‌ی مدل، مثلاً خواندن موجودی از سیستم انبار (بخش ۴.۳).</p>
 <p class="lbl lbl-kinds"><strong>انواع.</strong></p>
 <div class="tablewrap"><table>
 <thead>
@@ -2852,10 +2974,10 @@ region eu -&gt; FINALIZED
 <p class="lbl lbl-exp"><strong>توضیح.</strong> پنج قدم:</p>
 <ol>
 <li>برنامه ابزارها را در درخواست معرفی می‌کند. هر ابزار سه چیز دارد: نام، توضیح به زبان طبیعی، و <bdi class="nw" dir="ltr">(JSON Schema)</bdi> ورودی.</li>
-<li>مدل پاسخی می‌دهد که دلیل توقفش <code>tool_use</code> است و یک یا چند بلوک <code>tool_use</code> دارد: نام ابزار و ورودی‌ها.</li>
+<li>مدل پاسخی می‌دهد که دلیل توقفش <code class="nw">tool_use</code> است و یک یا چند بلوک <code class="nw">tool_use</code> دارد: نام ابزار و ورودی‌ها.</li>
 <li>برنامه مجوز را بررسی و تابع را اجرا می‌کند.</li>
-<li>برنامه نتیجه را در بلوک <code>tool_result</code> با همان <code>tool_use_id</code> برمی‌گرداند.</li>
-<li>مدل یا ابزار دیگری می‌خواهد، یا پاسخ نهایی را می‌دهد (دلیل توقف <code>end_turn</code>).</li>
+<li>برنامه نتیجه را در بلوک <code class="nw">tool_result</code> با همان <code class="nw">tool_use_id</code> برمی‌گرداند.</li>
+<li>مدل یا ابزار دیگری می‌خواهد، یا پاسخ نهایی را می‌دهد (دلیل توقف <code class="nw">end_turn</code>).</li>
 </ol>
 <p>شکل داده‌ها در <bdi class="nw" dir="ltr">(Claude Messages API)</bdi>:</p>
 <pre><code class="language-python">tools = [{"name": "get_stock", "description": "Get the current stock level of a part.",
@@ -3080,16 +3202,24 @@ while True:
 </table></div>
 <p>سرور سه نوع چیز عرضه می‌کند: ابزار <bdi class="nw" dir="ltr">(Tools)</bdi>، یعنی تابع‌هایی که مدل می‌تواند صدا بزند؛ منبع <bdi class="nw" dir="ltr">(Resources)</bdi>، یعنی داده‌ای برای خواندن؛ و دستور آماده <bdi class="nw" dir="ltr">(Prompts)</bdi>.</p>
 <p>دو روش انتقال: ورودی و خروجی استاندارد <bdi class="nw" dir="ltr">(stdio)</bdi> برای سرور محلی، و <bdi class="nw" dir="ltr">(Streamable HTTP)</bdi> برای سرور راه دور.</p>
-<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> پیام‌های واقعی بین یک کلاینت دست‌نویس و سرور ما (فایل <code>examples/agent/mcp_raw_client.py</code>):</p>
+<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> پیام‌های واقعی بین یک کلاینت دست‌نویس و سرور ما (فایل <code class="nw">examples/agent/mcp_raw_client.py</code>):</p>
 <pre><code>&gt;&gt;&gt; {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18",...}}
 &lt;&lt;&lt; {"jsonrpc":"2.0","id":1,"result":{"capabilities":{"tools":{...},...},"serverInfo":{"name":"dataspace"}}}
 &gt;&gt;&gt; {"jsonrpc":"2.0","method":"notifications/initialized"}
 &gt;&gt;&gt; {"jsonrpc":"2.0","id":2,"method":"tools/list"}
-&lt;&lt;&lt; {"result":{"tools":[{"name":"search_catalog","description":"List the datasets ...","inputSchema":{...}}, ...]}}
+&lt;&lt;&lt; {"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"search_catalog",
+                                              "description":"List the datasets ...","inputSchema":{...}}, ...]}}
 &gt;&gt;&gt; {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"search_catalog","arguments":{}}}
-&lt;&lt;&lt; {"result":{"content":[{"type":"text","text":"[{\"dataset_id\": \"inventory-api\", ...}]"}],"isError":false}}
+&lt;&lt;&lt; {"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text",
+                                                 "text":"[{\"dataset_id\": \"inventory-api\", ...}]"}],
+                                    "isError":false}}
+&gt;&gt;&gt; {"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"request_data",
+                                    "arguments":{"dataset_id":"price-list","purpose":"price-benchmarking"}}}
+&lt;&lt;&lt; {"jsonrpc":"2.0","id":4,"result":{"content":[{"type":"text",
+                                                 "text":"{\"error\": \"human approval required\", ...}"}],
+                                    "isError":false}}
 </code></pre>
-<p>در <bdi class="nw" dir="ltr">(JSON-RPC)</bdi> پیامی که <code>id</code> دارد درخواست است و پاسخ می‌گیرد. پیام بدون <code>id</code> اعلان <bdi class="nw" dir="ltr">(Notification)</bdi> است و پاسخ ندارد. نسخه‌ی <code>2026-07-28</code> مشخصات، پروتکل را بی‌حالت توصیف می‌کند؛ نسخه‌های قبلی با <code>initialize</code> یک نشست می‌ساختند، مثل اجرای بالا.</p>
+<p>در <bdi class="nw" dir="ltr">(JSON-RPC)</bdi> پیامی که <code class="nw">id</code> دارد درخواست <bdi class="nw" dir="ltr">(Request)</bdi> است و پاسخ می‌گیرد. پاسخ همان <code class="nw">id</code> را تکرار می‌کند تا کلاینت بداند این پاسخ مال کدام درخواست است. پیام بدون <code class="nw">id</code> اعلان <bdi class="nw" dir="ltr">(Notification)</bdi> است و پاسخ ندارد. در اجرای بالا چهار درخواست با <code class="nw">id</code> از ۱ تا ۴ هست (<code class="nw">initialize</code>، <code class="nw">tools/list</code> و دو <code class="nw">tools/call</code>) و یک اعلان (<code class="nw">notifications/initialized</code>) که <code class="nw">id</code> ندارد و پاسخی هم نگرفته است. این اجرا روی سرور شبیه‌سازی‌شده‌ی <code class="nw">examples/agent</code> بود، نه روی <bdi class="nw" dir="ltr">(EDC)</bdi>. نسخه‌ی <code class="nw">2026-07-28</code> مشخصات، پروتکل را بی‌حالت توصیف می‌کند؛ نسخه‌های قبلی با <code class="nw">initialize</code> یک نشست می‌ساختند، مثل اجرای بالا.</p>
 <p class="lbl lbl-kinds"><strong>انواع.</strong> سه پروتکل که نباید با هم اشتباه شوند:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -3124,13 +3254,13 @@ while True:
 <p class="lbl lbl-exp"><strong>توضیح.</strong> خط لوله دو مرحله دارد.</p>
 <p>مرحله‌ی نمایه‌سازی (یک بار، از قبل):</p>
 <ol>
-<li><strong>قطعه‌بندی <bdi class="nw" dir="ltr">(Chunking)</bdi>:</strong> هر سند به قطعه‌های کوچک، با همپوشانی، شکسته می‌شود.</li>
+<li><strong>قطعه‌بندی <bdi class="nw" dir="ltr">(Chunking)</bdi>:</strong> هر سند به قطعه‌های کوچک شکسته می‌شود. قطعه‌ها همپوشانی <bdi class="nw" dir="ltr">(Overlap)</bdi> دارند، یعنی انتهای هر قطعه در ابتدای قطعه‌ی بعدی تکرار می‌شود، تا واقعیتی که روی مرز دو قطعه می‌افتد دست‌کم در یکی از آن‌ها کامل بماند.</li>
 <li><strong>بردارسازی <bdi class="nw" dir="ltr">(Embedding / Einbettung)</bdi>:</strong> هر قطعه به یک بردار عددی تبدیل می‌شود، طوری که متن‌های هم‌معنا به هم نزدیک باشند.</li>
 <li><strong>نمایه <bdi class="nw" dir="ltr">(Index)</bdi>:</strong> بردارها در یک مخزن برداری <bdi class="nw" dir="ltr">(Vector Store)</bdi> ذخیره می‌شوند.</li>
 </ol>
 <p>مرحله‌ی پرسش (برای هر پرسش):</p>
 <ol start="4">
-<li><strong>بازیابی <bdi class="nw" dir="ltr">(Retrieval)</bdi>:</strong> پرسش بردار می‌شود و <bdi class="nw" dir="ltr">k</bdi> قطعه‌ی نزدیک‌تر انتخاب می‌شوند. معیار رایج، شباهت کسینوسی <bdi class="nw" dir="ltr">(Cosine Similarity)</bdi> است.</li>
+<li><strong>بازیابی <bdi class="nw" dir="ltr">(Retrieval)</bdi>:</strong> پرسش بردار می‌شود و <bdi class="nw" dir="ltr">k</bdi> قطعه‌ی نزدیک‌تر انتخاب می‌شوند <bdi class="nw" dir="ltr">(Top-k)</bdi>. معیار رایج، شباهت کسینوسی <bdi class="nw" dir="ltr">(Cosine Similarity)</bdi> است: کسینوس زاویه‌ی بین بردار پرسش و بردار قطعه. مقدار ۱ یعنی دو بردار هم‌جهت‌اند و مقدار ۰ یعنی هیچ واژه یا معنای مشترکی ندارند.</li>
 <li><strong>فیلتر مجوز:</strong> فقط قطعه‌هایی که این کاربر اجازه‌ی دیدنشان را دارد می‌مانند.</li>
 <li><strong>ساخت دستور:</strong> قطعه‌ها با شناسه‌ی منبع کنار پرسش قرار می‌گیرند.</li>
 <li><strong>تولید <bdi class="nw" dir="ltr">(Generation)</bdi>:</strong> مدل فقط بر اساس منابع پاسخ می‌دهد و به آن‌ها ارجاع می‌دهد.</li>
@@ -3209,7 +3339,7 @@ while True:
 </tr>
 </tbody>
 </table></div>
-<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> فایل <code>examples/agent/rag_demo.py</code>. بردارها <bdi class="nw" dir="ltr">(TF-IDF)</bdi> هستند. پرسش: «چرا نرخ ضایعات <code>BS-100</code> بالا رفت و کدام بچ درگیر است؟»</p>
+<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> فایل <code class="nw">examples/agent/rag_demo.py</code>. سه سند کوتاه به هفت قطعه شکسته شد: هر قطعه ۲۸ واژه، با ۸ واژه همپوشانی. بردارها <bdi class="nw" dir="ltr">(TF-IDF)</bdi> هستند و <code class="nw">k = 2</code>. پرسش: «چرا نرخ ضایعات <code class="nw">BS-100</code> بالا رفت و کدام بچ درگیر است؟»</p>
 <pre><code class="language-python">def retrieve(question, role, k=2):
     allowed = [i for i, c in enumerate(CHUNKS) if role in c["allowed_roles"]]   # filter BEFORE ranking
     scores = cosine_similarity(vectorizer.transform([question]), INDEX[allowed])[0]
@@ -3218,6 +3348,7 @@ while True:
 </code></pre>
 <pre><code>role = engineer   (may read the quality report)
   score 0.494  [quality-report-2026-10] In October 2026 the reject rate of brake disc BS-100 rose to 3.1 perce...
+  score 0.302  [spec-BS-100] The front brake disc BS-100 has a diameter of 312 mm and a minimum thi...
   ANSWER: The BS-100 reject rate rose to 3.1 percent in October 2026 because of porosity in the casting.
           The affected batch is 4471 [quality-report-2026-10].
           The source cuts off after "Batch 4471 was", so I don't know anything more about the batch ...
@@ -3228,14 +3359,14 @@ role = buyer      (may not read the quality report)
 <p>سه نتیجه:</p>
 <ul>
 <li>فیلتر مجوز باید <strong>قبل</strong> از ورود قطعه به زمینه‌ی مدل اعمال شود. خریدار گزارش کیفیت را ندید، پس چیزی برای نشت وجود نداشت.</li>
-<li>مرز قطعه اطلاعات را بُرید: جمله‌ی «<bdi class="nw" dir="ltr">Batch 4471 was blocked</bdi>» بین دو قطعه نصف شد و مدل خودش این را گزارش کرد.</li>
+<li>مرز قطعه اطلاعات را بُرید. قطعه‌ی اولِ گزارش کیفیت با «<bdi class="nw" dir="ltr">Batch 4471 was</bdi>» تمام می‌شود. جمله‌ی کامل «<bdi dir="ltr">Batch 4471 was blocked and must not be shipped</bdi>» به‌خاطر همپوشانی در قطعه‌ی دوم همان سند هست، ولی آن قطعه امتیاز ۰٫۲۳۷ گرفت، سوم شد و با <code class="nw">k = 2</code> بازیابی نشد. مدل خودش گزارش کرد که منبع وسط جمله قطع شده است. پس اندازه‌ی قطعه، همپوشانی و <bdi class="nw" dir="ltr">k</bdi> با هم روی کیفیت اثر می‌گذارند.</li>
 <li>دستور «فقط از منابع؛ وگرنه بگو نمی‌دانم» توهم را کم کرد.</li>
 </ul>
 <p class="lbl lbl-job"><strong>ربط به شغل.</strong> <bdi class="nw" dir="ltr">(RAG)</bdi> پایه‌ی الگوی دوم مقاله‌ی <bdi class="nw" dir="ltr">(AI Spaces)</bdi> است: استنتاج با دسترسی به داده‌ی سازمان‌های دیگر (بخش ۵.۳). در پژوهش کاربردی باید بتوانید بگویید بهترشدن یک سیستم را با چه معیاری نشان می‌دهید.</p>
 <p class="lbl lbl-tip"><strong>نکته‌ی مصاحبه.</strong> فرق <bdi class="nw" dir="ltr">(RAG)</bdi> و تنظیم دقیق: <bdi class="nw" dir="ltr">(RAG)</bdi> دانش را هنگام پرسش می‌دهد و برای دانش متغیر یا دارای سطح دسترسی مناسب است. تنظیم دقیق وزن‌های مدل را عوض می‌کند و برای تغییر رفتار یا سبک به کار می‌رود.</p>
 <h2 id="s64">۴.۷ اجرای واقعی: عامل روی اتصال‌دهنده‌ی <bdi class="nw" dir="ltr">(EDC)</bdi></h2>
 <p class="lbl lbl-def"><strong>تعریف.</strong> این بخش مفهوم تازه‌ای ندارد. همه‌ی اجزای بخش‌های ۳ و ۴ را در یک اجرای واقعی کنار هم می‌گذارد.</p>
-<p class="lbl lbl-exp"><strong>توضیح.</strong> ساختار (فایل‌های <code>examples/edc-agent</code>):</p>
+<p class="lbl lbl-exp"><strong>توضیح.</strong> ساختار (فایل‌های <code class="nw">examples/edc-agent</code>):</p>
 <pre><code>LLM
    | tool calls
 MCP server (edc_mcp_server.py)      2 tools: search_catalog, request_data
@@ -3244,16 +3375,20 @@ consumer connector (EDC)  &lt;== DSP ==&gt;  provider connector (EDC)
                                            | data plane
                                        supplier backend (stock, prices)
 </code></pre>
-<p>عامل فقط دو ابزار می‌بیند. نشانی اتصال‌دهنده، مذاکره، توکن لایه‌ی داده، محدوده‌ی اختیار عامل و ثبت وقایع همه در کد سمت مصرف‌کننده می‌مانند. محدوده‌ی اختیار:</p>
+<p>عامل فقط دو ابزار می‌بیند. نشانی اتصال‌دهنده، مذاکره، توکن لایه‌ی داده، محدوده‌ی اختیار عامل و ثبت وقایع همه در کد سمت مصرف‌کننده می‌مانند. ابزار <code class="nw">request_data</code> پیش از شروع مذاکره دو چیز را در کد بررسی می‌کند: هدفی که عامل اعلام کرده باید با هدفِ منتشرشده در پیشنهاد یکی باشد، و آن هدف باید در محدوده‌ی اختیار عامل باشد. اگر یکی برقرار نباشد، ابزار خطای «تأیید انسان لازم است» برمی‌گرداند و مذاکره‌ای شروع نمی‌شود:</p>
 <pre><code class="language-python">AGENT_MANDATE = {"allowed_purposes": {"production-planning"}}
 ...
-elif allowed not in AGENT_MANDATE["allowed_purposes"]:
+allowed = dataset["edc:purpose"]                 # the purpose published with the offer
+refusal = None
+if purpose != allowed:                           # check 1: stated purpose must match the offer
+    refusal = f"stated purpose '{purpose}' does not match the offer's purpose '{allowed}'"
+elif allowed not in AGENT_MANDATE["allowed_purposes"]:      # check 2: purpose must be within the mandate
     refusal = f"the agent has no mandate to accept contracts for purpose '{allowed}'"
 if refusal:
     audit(tool="request_data", dataset=dataset_id, purpose=purpose, decision="refused: " + refusal)
     return json.dumps({"error": "human approval required", "reason": refusal})
 </code></pre>
-<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> وظیفه‌ی داده‌شده به مدل: موجودی <code>BS-100</code> برای برنامه‌ریزی تولید، و قیمت آن برای مقایسه‌ی قیمت.</p>
+<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> وظیفه‌ی داده‌شده به مدل: موجودی <code class="nw">BS-100</code> برای برنامه‌ریزی تولید، و قیمت آن برای مقایسه‌ی قیمت.</p>
 <pre><code>TOOL_USE:    search_catalog {}
 TOOL_RESULT: brake-disc-prices (allowed_purpose: price-benchmarking),
              brake-disc-stock  (allowed_purpose: production-planning)
@@ -3266,7 +3401,7 @@ TOOL_RESULT: {"data": {"name": "Bremsscheibe vorne", "quantity": 42},
 TOOL_RESULT: {"error": "human approval required",
               "reason": "the agent has no mandate to accept contracts for purpose 'price-benchmarking'"}
 </code></pre>
-<p>گزارش نهایی مدل: موجودی ۴۲ عدد است، تحت توافق <code>55bb59b2-…</code> و فقط برای برنامه‌ریزی تولید. قیمت گرفته نشد، چون تأیید انسانی لازم است. مدل نوشت که قیمت را با هدف دیگری درخواست نکرده، چون این کار شرایط تأمین‌کننده را نقض می‌کرد.</p>
+<p>گزارش نهایی مدل: موجودی ۴۲ عدد است، تحت توافق <code class="nw">55bb59b2-…</code> و فقط برای برنامه‌ریزی تولید. قیمت گرفته نشد، چون تأیید انسانی لازم است. مدل نوشت که قیمت را با هدف دیگری درخواست نکرده، چون این کار شرایط تأمین‌کننده را نقض می‌کرد.</p>
 <p>ثبت وقایع سمت مصرف‌کننده:</p>
 <pre><code>{"tool":"request_data","dataset":"brake-disc-stock","purpose":"production-planning","decision":"accepted",
  "agreement":"55bb59b2-...","transfer":"e2c8611f-...","http_status":200}
@@ -3277,12 +3412,12 @@ TOOL_RESULT: {"error": "human approval required",
 <ol>
 <li>مدل درخواست قیمت را واقعاً فرستاد و کد جلوی آن را گرفت. مرز امنیتی در کد است.</li>
 <li>خروجی ابزار منشأ دارد (ارائه‌دهنده، شناسه‌ی توافق، هدف مجاز)، پس پاسخ عامل قابل ردیابی است.</li>
-<li>اتصال‌دهنده‌ی نمونه قید <code>purpose</code> را نپذیرفت، چون تابع سیاستی برای آن نداشت (بخش ۳.۸.۴). در این اجرا هدف به‌شکل ویژگی دارایی در کاتالوگ منتشر شد و سمت مصرف‌کننده اجرا شد. راه‌حل درست، یک افزونه‌ی <bdi class="nw" dir="ltr">(EDC)</bdi> با تابع سیاست است.</li>
+<li>اتصال‌دهنده‌ی نمونه قید <code class="nw">purpose</code> را نپذیرفت، چون تابع سیاستی برای آن نداشت (بخش ۳.۸.۴). در این اجرا هدف به‌شکل ویژگی دارایی در کاتالوگ منتشر شد و سمت مصرف‌کننده اجرا شد. راه‌حل درست، یک افزونه‌ی <bdi class="nw" dir="ltr">(EDC)</bdi> با تابع سیاست است.</li>
 <li>پرسش باز: چه کسی محدوده‌ی اختیار عامل را تعیین و اثبات می‌کند؟ در این اجرا یک متغیر در کد بود. در یک فضای داده‌ی واقعی باید به‌شکل اعتبارنامه یا سیاست بیان شود.</li>
 </ol>
 <h1 id="s65">بخش ۵: هوش مصنوعی بین سازمان‌ها <bdi class="nw" dir="ltr">(AI Spaces)</bdi></h1>
 <p><strong>مسئله‌ی این بخش.</strong> بیشتر مسئله‌های مهم با داده‌ی یک سازمان حل نمی‌شوند. مدل خوب به داده‌ی چند شرکت نیاز دارد، پاسخ درست به اسناد چند مؤسسه، و برنامه‌ریزی زنجیره‌ی تأمین به تصمیم چند بازیگر. جمع‌کردن همه‌ی داده در یک جا به‌دلیل محرمانگی، قانون و رقابت ممکن نیست. این بخش سه راه همکاری هوش مصنوعی بدون تحویل‌دادن داده را توضیح می‌دهد.</p>
-<p>منبع اصلی این بخش مقاله‌ی «<bdi dir="ltr">AI Spaces: From Silos to Sovereign, Cross-Organizational Intelligence</bdi>» است (<bdi class="nw" dir="ltr">Otto, Guggenberger, Pampus</bdi> از <bdi class="nw" dir="ltr">Fraunhofer ISST</bdi>؛ <bdi class="nw" dir="ltr">Matsutsuka</bdi> و <bdi class="nw" dir="ltr">Haber</bdi> از <bdi class="nw" dir="ltr">Fujitsu</bdi>؛ <bdi class="nw" dir="ltr">Koshizuka</bdi> از دانشگاه توکیو؛ ۲۰۲۶).</p>
+<p>منبع اصلی این بخش مقاله‌ی «<bdi dir="ltr">AI Spaces: From Silos to Sovereign, Cross-Organizational Intelligence</bdi>» است (<bdi class="nw" dir="ltr">Otto, Guggenberger, Pampus</bdi> از <bdi class="nw" dir="ltr">Fraunhofer ISST</bdi>؛ <bdi class="nw" dir="ltr">Matsutsuka</bdi> و <bdi class="nw" dir="ltr">Haber</bdi> از <bdi class="nw" dir="ltr">Fujitsu</bdi>؛ <bdi class="nw" dir="ltr">Koshizuka</bdi> از دانشگاه توکیو؛ ۲۰۲۶). این متن یک مقاله‌ی مفهومی و پژوهشی مشترک <bdi class="nw" dir="ltr">(White Paper)</bdi> از این سه نهاد است، نه مشخصات فنی یا مستندات یک محصول. شماره‌ی بخش‌ها و شکل‌هایی که در ادامه می‌آید شماره‌های همین مقاله است.</p>
 <p><strong>ساختار این بخش.</strong></p>
 <pre><code>AI Spaces (layers, patterns) -&gt; pattern 1: federated learning -&gt; pattern 2: federated RAG
   -&gt; pattern 3: multi-agent collaboration -&gt; three institutional conditions
@@ -3290,7 +3425,7 @@ TOOL_RESULT: {"error": "human approval required",
 </code></pre>
 <h2 id="s66">۵.۱ فضاهای هوش مصنوعی <bdi class="nw" dir="ltr">(AI Spaces)</bdi></h2>
 <p class="lbl lbl-def"><strong>تعریف.</strong> مقاله <bdi class="nw" dir="ltr">(AI Spaces)</bdi> را چارچوبی معرفی می‌کند برای اینکه سیستم‌های هوش مصنوعی بتوانند فراتر از مرز سازمان‌ها همکاری کنند، زیر محدودیت‌های واقعی حاکمیت داده، محرمانگی، مقررات و انگیزه‌های ناهم‌سو. این چارچوب زیرساخت فضای داده را با هوش مصنوعی ترکیب می‌کند تا به جمع‌آوری متمرکز داده نیازی نباشد.</p>
-<p class="lbl lbl-exp"><strong>توضیح.</strong> مقاله ساختاری چهارلایه دارد که هر لایه‌ی درونی پیش‌نیاز لایه‌ی بیرونی است:</p>
+<p class="lbl lbl-exp"><strong>توضیح.</strong> مقاله ساختاری چهارلایه دارد (شکل ۵ مقاله) که هر لایه‌ی درونی پیش‌نیاز لایه‌ی بیرونی است:</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -3322,7 +3457,7 @@ TOOL_RESULT: {"error": "human approval required",
 </tr>
 </tbody>
 </table></div>
-<p class="lbl lbl-kinds"><strong>انواع.</strong> سه الگوی همکاری:</p>
+<p class="lbl lbl-kinds"><strong>انواع.</strong> سه الگوی همکاری (شکل ۴ مقاله). خلاصه‌ی مدیریتی مقاله <bdi class="nw" dir="ltr">(Management Summary)</bdi> همین سه را با این نام‌ها می‌آورد: <bdi class="nw" dir="ltr">(collaborative model development)</bdi>، <bdi class="nw" dir="ltr">(inter-organizational model inference)</bdi> و <bdi class="nw" dir="ltr">(autonomous agent collaboration)</bdi>.</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -3337,7 +3472,7 @@ TOOL_RESULT: {"error": "human approval required",
 <tr>
 <td>۱</td>
 <td>توسعه‌ی مشترک مدل <bdi class="nw" dir="ltr">(Collaborative AI model development)</bdi></td>
-<td>داده و پارامتر مدل</td>
+<td>پارامترهای مدل. شکل ۴ مقاله «داده و پارامتر» می‌نویسد؛ در یادگیری فدرال داده‌ی خام جابه‌جا نمی‌شود (بخش ۵.۲)</td>
 <td>یادگیری فدرال</td>
 <td>۵.۲</td>
 </tr>
@@ -3358,7 +3493,7 @@ TOOL_RESULT: {"error": "human approval required",
 </tbody>
 </table></div>
 <p>فرق الگوی ۱ و ۲: الگوی ۱ هنگام <strong>آموزش</strong> مدل همکاری می‌کند. الگوی ۲ هنگام <strong>استنتاج</strong> به داده‌ی دیگران دسترسی می‌دهد و مدل را تغییر نمی‌دهد.</p>
-<p>چهار مورد کاربرد مقاله و الگوی هر کدام:</p>
+<p>چهار مورد کاربرد مقاله (بخش‌های ۱.۱ تا ۱.۴ مقاله) و الگوی هر کدام:</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -3396,7 +3531,7 @@ TOOL_RESULT: {"error": "human approval required",
 <li>هماهنگ‌کننده میانگین وزنی می‌گیرد؛ وزن هر سازمان به تعداد نمونه‌هایش بستگی دارد.</li>
 <li>این دور تکرار می‌شود تا مدل همگرا شود.</li>
 </ol>
-<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> فایل <code>examples/federated/fedavg_demo.py</code>. سه سازمان یک مدل خطی را آموزش می‌دهند. رابطه‌ی واقعی <code>y = 2*x1 - 3*x2 + 1</code> است. سازمان <bdi class="nw" dir="ltr">A</bdi> تغییرات <code>x2</code> را تقریباً نمی‌بیند و سازمان <bdi class="nw" dir="ltr">B</bdi> تغییرات <code>x1</code> را.</p>
+<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> فایل <code class="nw">examples/federated/fedavg_demo.py</code>. سه سازمان یک مدل خطی را آموزش می‌دهند. رابطه‌ی واقعی <code class="nw">y = 2*x1 - 3*x2 + 1</code> است. در داده‌ی سازمان <bdi class="nw" dir="ltr">A</bdi> مقدار <code class="nw">x2</code> تقریباً ثابت است و در داده‌ی سازمان <bdi class="nw" dir="ltr">B</bdi> مقدار <code class="nw">x1</code>. پس <bdi class="nw" dir="ltr">A</bdi> به‌تنهایی نمی‌تواند اثر <code class="nw">x2</code> را یاد بگیرد و <bdi class="nw" dir="ltr">B</bdi> اثر <code class="nw">x1</code> را. سازمان <bdi class="nw" dir="ltr">C</bdi> هر دو را می‌بیند ولی داده‌ی کمی دارد.</p>
 <pre><code class="language-python">for rnd in range(1, 31):
     local = {name: train(w_global, x, y, epochs=5) for name, (x, y) in clients.items()}   # on site
     w_global = sum(len(clients[n][1]) / total * w for n, w in local.items())              # server averages
@@ -3473,7 +3608,7 @@ TOOL_RESULT: {"error": "human approval required",
 <tr>
 <td>نشت از به‌روزرسانی‌ها</td>
 <td>از گرادیان یا وزن می‌شود بخشی از داده‌ی آموزش را بازسازی کرد</td>
-<td>تجمیع امن <bdi class="nw" dir="ltr">(Secure Aggregation)</bdi>، حریم خصوصی تفاضلی <bdi class="nw" dir="ltr">(Differential Privacy)</bdi></td>
+<td>تجمیع امن <bdi class="nw" dir="ltr">(Secure Aggregation)</bdi>: هماهنگ‌کننده فقط مجموع به‌روزرسانی‌ها را می‌بیند، نه به‌روزرسانی تک‌تک سازمان‌ها. حریم خصوصی تفاضلی <bdi class="nw" dir="ltr">(Differential Privacy)</bdi>: به به‌روزرسانی‌ها نویز حساب‌شده اضافه می‌شود تا اثر یک نمونه‌ی منفرد قابل تشخیص نباشد</td>
 </tr>
 <tr>
 <td>داده‌ی ناهمگن <bdi class="nw" dir="ltr">(Non-IID)</bdi></td>
@@ -3497,7 +3632,7 @@ TOOL_RESULT: {"error": "human approval required",
 </tr>
 </tbody>
 </table></div>
-<p class="lbl lbl-job"><strong>ربط به شغل.</strong> <bdi class="nw" dir="ltr">(Fraunhofer ISST)</bdi> و <bdi class="nw" dir="ltr">(Fujitsu)</bdi> چارچوب <bdi class="nw" dir="ltr">(DeFedOblivio)</bdi> را برای مورد آخر ساخته‌اند: یادگیری فدرال غیرمتمرکز که در آن می‌شود سهم یک شرکت‌کننده را بدون آموزش دوباره‌ی کامل از مدل مشترک برداشت. طبق صفحه‌ی پروژه، مدل به وضعیت قبل از پیوستن آن شرکت‌کننده برمی‌گردد و از آنجا دوباره آموزش می‌بیند. این پروژه در <bdi class="nw" dir="ltr">(Hannover Messe 2026)</bdi> نمایش داده شد. مقاله آن را نمونه‌ای می‌داند از اینکه سهم هر مشارکت را می‌شود فنی سنجید، که پیش‌شرط طراحی مشوق است.</p>
+<p class="lbl lbl-job"><strong>ربط به شغل.</strong> <bdi class="nw" dir="ltr">(Fraunhofer ISST)</bdi> و <bdi class="nw" dir="ltr">(Fujitsu)</bdi> چارچوب <bdi class="nw" dir="ltr">(DeFedOblivio)</bdi> را برای مورد آخر ساخته‌اند: یادگیری فدرال غیرمتمرکز که در آن می‌شود سهم یک شرکت‌کننده را بدون آموزش دوباره‌ی کامل از مدل مشترک برداشت. طبق صفحه‌ی پروژه، مدل به وضعیت قبل از پیوستن آن شرکت‌کننده برمی‌گردد و از آنجا دوباره آموزش می‌بیند. این پروژه در <bdi class="nw" dir="ltr">(Hannover Messe 2026)</bdi> نمایش داده شد. مقاله (بخش ۳.۱) تشخیص سواری مجانی و <bdi class="nw" dir="ltr">(DeFedOblivio)</bdi> را هر دو نمونه‌هایی می‌داند از اینکه سهم هر مشارکت را می‌شود فنی سنجید. خودِ این دو سازوکارِ مشوق نیستند، ولی چنین سنجشی پیش‌شرط طراحی مشوقِ قابل‌اعتماد است.</p>
 <p>پل به پایان‌نامه‌ی شما (طرح پیشنهادی، نه کار انجام‌شده): چند بیمارستان می‌توانند مدل بخش‌بندی سلول را فدرال آموزش دهند. تصویرها در هر بیمارستان می‌ماند و فقط وزن‌های مدل جابه‌جا می‌شود. فضای داده تعیین می‌کند چه کسی عضو آموزش است و تحت چه قراردادی.</p>
 <p class="lbl lbl-tip"><strong>نکته‌ی مصاحبه.</strong> خارج‌نشدن داده‌ی خام به‌تنهایی تضمین محرمانگی نیست. از به‌روزرسانی‌های مدل هم می‌شود اطلاعات بیرون کشید.</p>
 <h2 id="s68">۵.۳ بازیابی فدرال <bdi class="nw" dir="ltr">(Federated RAG / F-RAG)</bdi></h2>
@@ -3548,7 +3683,7 @@ TOOL_RESULT: {"error": "human approval required",
 </tr>
 </tbody>
 </table></div>
-<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> فایل <code>examples/federated/frag_demo.py</code>. سه سازمان هر کدام اسناد، نمایه و سیاست خودشان را دارند:</p>
+<p class="lbl lbl-run"><strong>اجرای واقعی.</strong> فایل <code class="nw">examples/federated/frag_demo.py</code>. سه سازمان هر کدام اسناد، نمایه و سیاست خودشان را دارند:</p>
 <pre><code class="language-python">def search(self, question, requester, purpose, k=2):
     if purpose not in self.allowed_purposes:                    # sovereignty: the owner decides
         return {"provider": self.name, "refused": f"purpose '{purpose}' not permitted"}
@@ -3639,13 +3774,13 @@ TOOL_RESULT: {"error": "human approval required",
 </tr>
 </tbody>
 </table></div>
-<p>مقاله سه محدودیت بنیادی همکاری بین‌سازمانی را نام می‌برد:</p>
+<p>مقاله (بخش ۷.۱) سه محدودیت بنیادی همکاری بین‌سازمانی را نام می‌برد:</p>
 <ol>
 <li><strong>اشتراک اطلاعات را نمی‌شود فرض کرد.</strong> سازمان‌ها موجودی، ساختار هزینه و شرایط قرارداد را مزیت رقابتی می‌دانند. پس همیشه فقط بخشی از اطلاعات در دسترس است.</li>
 <li><strong>محرمانگی و حاکمیت داده الزام سخت است.</strong> اطلاعات حساس ممکن است از راه یادگیری، استنتاج یا گفت‌وگو ناخواسته استنباط شود یا نشت کند.</li>
 <li><strong>تصمیم باید قبل از اجرا اعتبارسنجی شود.</strong> آزمون‌وخطا در عملیات واقعی پذیرفتنی نیست.</li>
 </ol>
-<p>سه فناوری که مقاله در پاسخ می‌آورد:</p>
+<p>سه فناوری که مقاله (بخش ۷.۲) در پاسخ می‌آورد:</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -3673,7 +3808,7 @@ TOOL_RESULT: {"error": "human approval required",
 </tbody>
 </table></div>
 <p>دلیل مقاله برای لزوم دروازه: رمزنگاری ارتباط کافی نیست، چون اطلاعات محرمانه می‌تواند از خودِ تعامل عامل‌ها استنباط شود.</p>
-<p>در مورد کاربرد زنجیره‌ی تأمین دارویی، یک عامل سمت فرستنده‌ی بار و چند عامل سمت شرکت‌های حمل، برنامه‌ی تحویل را با ردوبدل‌کردن حداقل اطلاعات، مثل میزان رضایت از پیشنهاد و وضعیت پذیرش، بهینه کردند. مقاله آن را یک اثبات مفهوم عملیاتی می‌نامد.</p>
+<p>در مورد کاربرد زنجیره‌ی تأمین دارویی (بخش ۱.۱ مقاله)، یک عامل سمت فرستنده‌ی بار و چند عامل سمت شرکت‌های حمل، برنامه‌ی تحویل را با ردوبدل‌کردن حداقل اطلاعات، مثل میزان رضایت از پیشنهاد و وضعیت پذیرش، بهینه کردند. طبق مقاله این مورد کاربرد با دو فناوری ممکن شده است: بهینه‌سازی با اطلاعات ناقص، که با ردوبدل‌کردن پیشنهاد و پاسخ و بدون افشای اطلاعات حساس مثل هزینه‌ها و قیدها به راه‌حل می‌رسد، و دروازه‌ی امن بین عامل‌ها، که از اطلاعات محرمانه محافظت می‌کند. مقاله آن را یک اثبات مفهوم عملیاتی می‌نامد.</p>
 <p class="lbl lbl-run"><strong>اجرای واقعی.</strong> فایل <code>examples/federated/negotiation_demo.py</code> ایده‌ی پیشنهاد–پاسخ را نشان می‌دهد. این کد الگوریتم مقاله یا <bdi class="nw" dir="ltr">(Fujitsu)</bdi> نیست؛ یک نمونه‌ی آموزشی است. فرستنده باید ۱۲۰ پالت را بین سه شرکت حمل تقسیم کند. ظرفیت و هزینه‌ی هر شرکت خصوصی است.</p>
 <pre><code class="language-python">def respond(self, pallets, price_per_pallet):
     if pallets &gt; self._capacity or price_per_pallet &lt; self._cost:
@@ -3695,7 +3830,8 @@ what the shipper never saw: the carriers' capacities (30, 80, 45) and costs (18,
 <p>نکته‌ی دیگر مقاله: یک سیستم هوش مصنوعی مشترک یک دارایی واحد نیست. موضوع‌های حق متفاوتی دارد: مجموعه‌داده‌ی آموزش، معماری و کد، وزن‌های پایه، روش آموزش، تطبیق‌دهنده‌های تنظیم دقیق <bdi class="nw" dir="ltr">(PEFT Adapters)</bdi>، دستورها و خروجی‌ها، و زیرساخت سخت‌افزاری.</p>
 <h3 id="s72">۵.۵.۲ استانداردسازی فناوری <bdi class="nw" dir="ltr">(Technology Standardization)</bdi></h3>
 <p class="lbl lbl-exp"><strong>توضیح.</strong> تا امروز تعامل‌پذیری یعنی قالب‌های داده‌ی استاندارد. مقاله می‌گوید تمرکز از «لایه‌ی داده» به «لایه‌ی تعامل» می‌رود: پروتکل‌ها، رابط‌ها و قراردادهای رفتاری که تعیین می‌کنند سیستم‌های هوش مصنوعی چطور اطلاعات می‌خواهند، کار واگذار می‌کنند، بر سر حق دسترسی مذاکره می‌کنند و عمل‌هایشان را هماهنگ می‌کنند.</p>
-<p class="lbl lbl-kinds"><strong>انواع.</strong> پنج حوزه‌ی استانداردسازی در مقاله:</p>
+<p>این جابه‌جایی نیاز به استانداردهای پایه‌ی داده را از بین نمی‌برد؛ یک بُعد تازه به آن اضافه می‌کند. مقاله می‌گوید بدون تعامل‌پذیری در لایه‌ی تعامل، اثر شبکه‌ای <bdi class="nw" dir="ltr">(Network Effects)</bdi> که ارزش <bdi class="nw" dir="ltr">(AI Spaces)</bdi> به آن وابسته است به دست نمی‌آید.</p>
+<p class="lbl lbl-kinds"><strong>انواع.</strong> پنج حوزه‌ی استانداردسازی در مقاله (بخش ۴.۱). خلاصه‌ی مدیریتی مقاله چهار حوزه‌ی اول را نام می‌برد:</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -3752,7 +3888,7 @@ what the shipper never saw: the carriers' capacities (30, 80, 45) and costs (18,
 </tbody>
 </table></div>
 <p>فشارهای قانونی و استاندارد که مقاله نام می‌برد: قانون هوش مصنوعی اتحادیه‌ی اروپا <bdi class="nw" dir="ltr">(EU AI Act)</bdi> که مستندسازی فنی مبتنی بر ریسک می‌خواهد؛ استاندارد <bdi class="nw" dir="ltr">(ISO/IEC 42001)</bdi>؛ و <bdi class="nw" dir="ltr">(CycloneDX ML-BOM)</bdi> به‌عنوان قالب ماشین‌خوان. چون مدل‌ها و وابستگی‌ها مدام عوض می‌شوند، مستندسازی دستی جواب نمی‌دهد و باید با خط لوله‌ی <bdi class="nw" dir="ltr">(CI/CD)</bdi> و <bdi class="nw" dir="ltr">(MLOps)</bdi> یکی شود.</p>
-<p class="lbl lbl-job"><strong>ربط به شغل.</strong> خروجی <code>provenance</code> در بخش ۴.۷ نمونه‌ی کوچکی از همین ایده است: برای هر پاسخ عامل معلوم است داده از کدام ارائه‌دهنده و تحت کدام توافق آمده.</p>
+<p class="lbl lbl-job"><strong>ربط به شغل.</strong> خروجی <code class="nw">provenance</code> در بخش ۴.۷ نمونه‌ی کوچکی از همین ایده است: برای هر پاسخ عامل معلوم است داده از کدام ارائه‌دهنده و تحت کدام توافق آمده.</p>
 <h2 id="s74">۵.۶ اتصال‌دهنده‌ی نسل بعد <bdi class="nw" dir="ltr">(Next-Generation Connector)</bdi></h2>
 <p class="lbl lbl-def"><strong>تعریف.</strong> بخش ۶.۱ مقاله: اتصال‌دهنده‌ای که به عامل‌های هوش مصنوعی و مدل‌های زبانی اجازه می‌دهد مستقیم با فضای داده تعامل کنند و داده را در مرحله‌ی استدلال، بر اساس نیاز همان لحظه، پویا بگیرند.</p>
 <p class="lbl lbl-exp"><strong>توضیح.</strong> فرق با اتصال‌دهنده‌ی فعلی: مدل فعلی برای عرضه‌ی ایستای داده طراحی شده است، مثلاً تحویل یک مجموعه‌داده برای آموزش. در مدل تازه، سیستم هوش مصنوعی وسط استدلال تصمیم می‌گیرد چه داده‌ای از کجا لازم دارد.</p>
@@ -3858,7 +3994,7 @@ what the shipper never saw: the carriers' capacities (30, 80, 45) and costs (18,
 </tr>
 <tr>
 <td>تلاش دوباره <bdi class="nw" dir="ltr">(Retry)</bdi> با فاصله‌ی افزاینده</td>
-<td>فقط برای عملیات تکرارپذیر (بخش ۲.۸)</td>
+<td>فقط برای عملیات تکرارپذیر (بخش ۲.۸). تکرار خودکار یک درخواست تکرارناپذیر مثل <code class="nw">POST</code> می‌تواند همان عمل را دو بار انجام دهد، مثلاً یک سفارش را دو بار بسازد</td>
 </tr>
 <tr>
 <td>قطع‌کننده‌ی مدار <bdi class="nw" dir="ltr">(Circuit Breaker)</bdi></td>
@@ -3888,7 +4024,7 @@ what the shipper never saw: the carriers' capacities (30, 80, 45) and costs (18,
 <tr>
 <td>یکپارچگی <bdi class="nw" dir="ltr">(Integration)</bdi></td>
 <td>چند جزء با هم</td>
-<td>دو اتصال‌دهنده؛ مذاکره به <code>FINALIZED</code> می‌رسد</td>
+<td>دو اتصال‌دهنده؛ مذاکره به <code class="nw">FINALIZED</code> می‌رسد</td>
 </tr>
 <tr>
 <td>قرارداد <bdi class="nw" dir="ltr">(Contract)</bdi></td>
@@ -3903,7 +4039,7 @@ what the shipper never saw: the carriers' capacities (30, 80, 45) and costs (18,
 <tr>
 <td>غیرکارکردی</td>
 <td>کارایی، امنیت</td>
-<td>زمان مذاکره؛ توکن اشتباه <code>403</code> می‌گیرد</td>
+<td>زمان مذاکره؛ توکن اشتباه <code class="nw">403</code> می‌گیرد</td>
 </tr>
 </tbody>
 </table></div>
@@ -4008,7 +4144,7 @@ what the shipper never saw: the carriers' capacities (30, 80, 45) and costs (18,
 <p class="lbl lbl-job"><strong>ربط به شغل.</strong> پرسش حاکمیت در ابر هم مطرح است: داده و مدل روی زیرساخت چه کسی اجرا می‌شود. ابتکار <bdi class="nw" dir="ltr">(Gaia-X)</bdi> به همین موضوع می‌پردازد.</p>
 <h2 id="s80">۶.۵ <bdi class="nw" dir="ltr">(DevOps)</bdi>، <bdi class="nw" dir="ltr">(CI/CD)</bdi> و مشاهده‌پذیری</h2>
 <p class="lbl lbl-def"><strong>تعریف.</strong> <bdi class="nw" dir="ltr">(DevOps)</bdi> مجموعه‌ای از روش‌هاست که توسعه و عملیات را یکی می‌کند تا تغییرها سریع، پیوسته و مطمئن به محیط اجرا برسند.</p>
-<p class="lbl lbl-exp"><strong>توضیح.</strong> خط لوله‌ی معمول: هر تغییر در <bdi class="nw" dir="ltr">(Git)</bdi> خودکار ساخته و آزموده می‌شود <bdi class="nw" dir="ltr">(Continuous Integration)</bdi> و بعد خودکار منتشر می‌شود <bdi class="nw" dir="ltr">(Continuous Delivery / Deployment)</bdi>.</p>
+<p class="lbl lbl-exp"><strong>توضیح.</strong> خط لوله‌ی معمول: هر تغییر به‌محض رسیدن به مخزن مشترک <bdi class="nw" dir="ltr">(Git)</bdi> خودکار ساخته و آزموده می‌شود <bdi class="nw" dir="ltr">(Continuous Integration)</bdi>. نسخه‌ی آزموده‌شده بعد خودکار برای انتشار آماده می‌شود <bdi class="nw" dir="ltr">(Continuous Delivery)</bdi> یا خودکار منتشر هم می‌شود <bdi class="nw" dir="ltr">(Continuous Deployment)</bdi>.</p>
 <p class="lbl lbl-kinds"><strong>انواع.</strong></p>
 <div class="tablewrap"><table>
 <thead>
@@ -4023,8 +4159,12 @@ what the shipper never saw: the carriers' capacities (30, 80, 45) and costs (18,
 <td>ساخت و آزمون خودکار هر تغییر</td>
 </tr>
 <tr>
-<td>تحویل پیوسته <bdi class="nw" dir="ltr">(CD)</bdi></td>
-<td>انتشار خودکار نسخه‌ی آزموده‌شده</td>
+<td>تحویل پیوسته <bdi class="nw" dir="ltr">(Continuous Delivery)</bdi></td>
+<td>هر نسخه‌ی آزموده‌شده خودکار بسته‌بندی و آماده‌ی انتشار می‌شود؛ خودِ انتشار در محیط عملیاتی می‌تواند با تأیید یک نفر باشد</td>
+</tr>
+<tr>
+<td>استقرار پیوسته <bdi class="nw" dir="ltr">(Continuous Deployment)</bdi></td>
+<td>یک قدم جلوتر: هر تغییری که آزمون‌ها را بگذراند، بدون دخالت دست در محیط عملیاتی منتشر می‌شود</td>
 </tr>
 <tr>
 <td>زیرساخت به‌شکل کد <bdi class="nw" dir="ltr">(IaC)</bdi></td>
@@ -4037,7 +4177,7 @@ what the shipper never saw: the carriers' capacities (30, 80, 45) and costs (18,
 </tbody>
 </table></div>
 <p>مشاهده‌پذیری <bdi class="nw" dir="ltr">(Observability)</bdi> سه نوع داده دارد: لاگ <bdi class="nw" dir="ltr">(Logs)</bdi>، سنجه <bdi class="nw" dir="ltr">(Metrics)</bdi> و ردگیری توزیع‌شده <bdi class="nw" dir="ltr">(Traces)</bdi>. استاندارد رایج جمع‌آوری آن‌ها <bdi class="nw" dir="ltr">(OpenTelemetry)</bdi> است.</p>
-<p class="lbl lbl-job"><strong>ربط به شغل.</strong> مقاله‌ی <bdi class="nw" dir="ltr">(AI Spaces)</bdi> می‌گوید <bdi class="nw" dir="ltr">(AI BOM)</bdi> باید با خط لوله‌ی <bdi class="nw" dir="ltr">(CI/CD)</bdi> و <bdi class="nw" dir="ltr">(MLOps)</bdi> یکی شود (بخش ۵.۵.۳). در اجرای واقعی ما، لاگ اتصال‌دهنده تنها راه دیدن حالت‌های داخلی مذاکره بود (بخش ۳.۸.۵).</p>
+<p class="lbl lbl-job"><strong>ربط به شغل.</strong> مقاله‌ی <bdi class="nw" dir="ltr">(AI Spaces)</bdi> می‌گوید <bdi class="nw" dir="ltr">(AI BOM)</bdi> باید با خط لوله‌ی <bdi class="nw" dir="ltr">(CI/CD)</bdi> و <bdi class="nw" dir="ltr">(MLOps)</bdi> یکی شود (بخش ۵.۵.۳). در اجرای واقعی ما، لاگ اتصال‌دهنده کامل‌ترین منبع برای دیدن حالت‌های میانی مذاکره بود (بخش ۳.۸.۵). پرس‌وجو از رابط مدیریت فقط حالتِ همان لحظه را برمی‌گرداند و حالت‌های گذرا را جا می‌اندازد: در دو اجرای ما دو دنباله‌ی متفاوت دیده شد (بخش ۴.۷ و بخش ۷.۲).</p>
 <h2 id="s81">۶.۶ نرم‌افزار متن‌باز <bdi class="nw" dir="ltr">(Open Source)</bdi></h2>
 <p class="lbl lbl-def"><strong>تعریف.</strong> نرم‌افزار متن‌باز نرم‌افزاری است که کد منبع آن با مجوزی منتشر شده که استفاده، تغییر و بازتوزیع را اجازه می‌دهد.</p>
 <p class="lbl lbl-exp"><strong>توضیح.</strong> روند معمول یک مشارکت:</p>
@@ -4081,7 +4221,7 @@ what the shipper never saw: the carriers' capacities (30, 80, 45) and costs (18,
 </tbody>
 </table></div>
 <p>در بنیاد <bdi class="nw" dir="ltr">(Eclipse)</bdi> مشارکت‌کننده باید توافق‌نامه‌ی <bdi class="nw" dir="ltr">(Eclipse Contributor Agreement)</bdi> را بپذیرد، و <bdi class="nw" dir="ltr">(Committer)</bdi>ها با رأی انتخاب می‌شوند.</p>
-<p class="lbl lbl-job"><strong>ربط به شغل.</strong> وظیفه‌ی سوم آگهی: «توسعه و جاانداختن نرم‌افزار متن‌باز». هدف آگهی هم گفته شده: فناوری‌ها «باز، تعامل‌پذیر و پایدار قابل استفاده» شوند.</p>
+<p class="lbl lbl-job"><strong>ربط به شغل.</strong> وظیفه‌ی سوم آگهی: «توسعه و جاانداختن نرم‌افزار متن‌باز». هدف آگهی هم گفته شده: فناوری‌ها «باز، تعامل‌پذیر و پایدار قابل استفاده» شوند. گروه کاری <bdi class="nw" dir="ltr">(Eclipse Dataspace Working Group)</bdi> که صفحه‌ی تخصص <bdi class="nw" dir="ltr">(ISST)</bdi> نام می‌برد، میزبان نرم‌افزار <bdi class="nw" dir="ltr">(EDC)</bdi> و مشخصات <bdi class="nw" dir="ltr">(DSP)</bdi> و <bdi class="nw" dir="ltr">(DCP)</bdi> است. طبق صفحه‌ی اعضای این پروژه‌ها در سایت بنیاد <bdi class="nw" dir="ltr">(Eclipse)</bdi> (بررسی‌شده در نوامبر ۲۰۲۶)، <bdi class="nw" dir="ltr">(Julia Pampus)</bdi> از <bdi class="nw" dir="ltr">(Fraunhofer ISST)</bdi>، از نویسندگان مقاله‌ی <bdi class="nw" dir="ltr">(AI Spaces)</bdi>، در پروژه‌های <bdi class="nw" dir="ltr">(EDC)</bdi> و <bdi class="nw" dir="ltr">(DCP)</bdi> نقش <bdi class="nw" dir="ltr">(Committer)</bdi> دارد.</p>
 <h2 id="s82">۶.۷ استانداردسازی <bdi class="nw" dir="ltr">(Standardization / Standardisierung)</bdi></h2>
 <p class="lbl lbl-def"><strong>تعریف.</strong> استانداردسازی فرایند توافق چند طرف بر سر یک مشخصات مشترک است تا محصول‌های سازندگان مختلف با هم کار کنند.</p>
 <p class="lbl lbl-exp"><strong>توضیح.</strong> یک استاندارد فنی معمولاً سه جزء دارد: متن مشخصات <bdi class="nw" dir="ltr">(Specification)</bdi>، یک پیاده‌سازی مرجع <bdi class="nw" dir="ltr">(Reference Implementation)</bdi>، و مجموعه‌ی آزمون سازگاری <bdi class="nw" dir="ltr">(Technology Compatibility Kit / TCK)</bdi>.</p>
@@ -4100,7 +4240,7 @@ what the shipper never saw: the carriers' capacities (30, 80, 45) and costs (18,
 </tr>
 <tr>
 <td class="ltr" dir="ltr">(IETF)</td>
-<td><bdi class="nw" dir="ltr">(HTTP)</bdi>، <bdi class="nw" dir="ltr">(TLS)</bdi>، <bdi class="nw" dir="ltr">(JWT)</bdi>، <bdi class="nw" dir="ltr">(OAuth 2.0)</bdi></td>
+<td><bdi class="nw" dir="ltr">(HTTP)</bdi>، <bdi class="nw" dir="ltr">(TLS)</bdi>، <bdi class="nw" dir="ltr">(DNS)</bdi>، <bdi class="nw" dir="ltr">(JWT)</bdi>، <bdi class="nw" dir="ltr">(OAuth 2.0)</bdi></td>
 </tr>
 <tr>
 <td class="ltr" dir="ltr">(ISO/IEC)</td>
@@ -4138,7 +4278,7 @@ what the shipper never saw: the carriers' capacities (30, 80, 45) and costs (18,
 <p><strong>درباره‌ی این کیس.</strong> این بخش یک پروژه‌ی نمونه را از صورت مسئله تا انتشار دنبال می‌کند تا روشن شود پنج وظیفه‌ی آگهی در عمل به چه کارهایی تبدیل می‌شوند، در هر قدم چه دانشی لازم است و خروجی هر قدم چیست.</p>
 <p>این پروژه <strong>فرضی</strong> است. از سه منبع ساخته شده: پنج وظیفه‌ی آگهی، بخش ۶.۱ مقاله‌ی <bdi class="nw" dir="ltr">(AI Spaces)</bdi> درباره‌ی اتصال‌دهنده‌ی نسل بعد، و اجرای واقعی بخش ۴.۷. این پروژه برنامه‌ی واقعی <bdi class="nw" dir="ltr">(Fraunhofer ISST)</bdi> نیست و معلوم نیست در این شغل دقیقاً روی چه پروژه‌ای کار خواهید کرد.</p>
 <h2 id="s85">۷.۱ صورت مسئله</h2>
-<p><strong>وضعیت.</strong> برنامه‌ریز تولید شرکت ب هر روز باید بداند کارخانه‌ی الف چند دیسک ترمز <code>BS-100</code> در انبار دارد. امروز این کار با تلفن و ایمیل انجام می‌شود.</p>
+<p><strong>وضعیت.</strong> برنامه‌ریز تولید شرکت ب هر روز باید بداند کارخانه‌ی الف چند دیسک ترمز <code class="nw">BS-100</code> در انبار دارد. امروز این کار با تلفن و ایمیل انجام می‌شود.</p>
 <p><strong>خواسته‌ی ب.</strong> یک دستیار هوش مصنوعی که خودش موجودی را بگیرد و به پرسش برنامه‌ریز جواب دهد.</p>
 <p><strong>نگرانی الف.</strong> الف حاضر است موجودی را بدهد، ولی فقط برای برنامه‌ریزی تولید. نمی‌خواهد همین داده در چانه‌زنی قیمت علیه او به کار رود، و می‌خواهد هر وقت خواست دسترسی را قطع کند.</p>
 <p><strong>پرسش پژوهشی.</strong> یک عامل هوش مصنوعی چطور می‌تواند از طرف یک سازمان در فضای داده قرارداد ببندد و داده بگیرد، طوری که حاکمیت داده‌ی ارائه‌دهنده و حدود اختیار عامل هر دو قابل اجرا و قابل ممیزی باشند؟</p>
@@ -4345,7 +4485,7 @@ what the shipper never saw: the carriers' capacities (30, 80, 45) and costs (18,
 </tr>
 <tr>
 <td>ح۲</td>
-<td class="ltr" dir="ltr"><code>purpose eq production-planning</code></td>
+<td class="ltr" dir="ltr"><code class="nw">purpose eq production-planning</code></td>
 <td>سیاست قرارداد؛ کنترل استفاده</td>
 </tr>
 <tr>
@@ -4436,7 +4576,7 @@ what the shipper never saw: the carriers' capacities (30, 80, 45) and costs (18,
 </table></div>
 <p><strong>خروجی.</strong> سند معماری (مثلاً با قالب <bdi class="nw" dir="ltr">arc42</bdi>) و فهرست تصمیم‌ها.</p>
 <h3 id="s91">قدم ۵: پیاده‌سازی</h3>
-<p><strong>چه می‌کنید.</strong> در گام‌های کوچک می‌سازید. هر گام چیزی قابل‌اجرا تحویل می‌دهد. گام‌های ۱ تا ۵ برای این جزوه واقعاً اجرا شده‌اند (پوشه‌ی <code>examples/edc-agent</code>). گام ۶ اجرا نشده است.</p>
+<p><strong>چه می‌کنید.</strong> در گام‌های کوچک می‌سازید. هر گام چیزی قابل‌اجرا تحویل می‌دهد. گام‌های ۱ تا ۵ برای این جزوه واقعاً اجرا شده‌اند (پوشه‌ی <code class="nw">examples/edc-agent</code>). گام ۶ اجرا نشده است.</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -4473,19 +4613,19 @@ what the shipper never saw: the carriers' capacities (30, 80, 45) and costs (18,
 </tr>
 <tr>
 <td>۶</td>
-<td>افزونه‌ی <bdi class="nw" dir="ltr">(EDC)</bdi> با تابع سیاست برای <code>purpose</code>؛ هویت واقعی با <bdi class="nw" dir="ltr">(DCP)</bdi></td>
+<td>افزونه‌ی <bdi class="nw" dir="ltr">(EDC)</bdi> با تابع سیاست برای <code class="nw">purpose</code>؛ هویت واقعی با <bdi class="nw" dir="ltr">(DCP)</bdi></td>
 <td>اجرا نشد</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>گام ۲، پیکربندی ارائه‌دهنده</strong> (<code>setup_provider.py</code>):</p>
+<p><strong>گام ۲، پیکربندی ارائه‌دهنده</strong> (<code class="nw">setup_provider.py</code>):</p>
 <pre><code class="language-python">provider.create_policy("open", [])
 provider.create_asset("brake-disc-stock", {"name": "Brake disc stock levels",
                       "contenttype": "application/json", "purpose": "production-planning"},
                       "http://localhost:8765/stock")
 provider.create_contract_definition("cd-brake-disc-stock", "open", "open", "brake-disc-stock")
 </code></pre>
-<p><strong>گام ۳، مذاکره از طریق رابط مدیریت</strong> (<code>edc_client.py</code>، کوتاه‌شده):</p>
+<p><strong>گام ۳، مذاکره از طریق رابط مدیریت</strong> (<code class="nw">edc_client.py</code>، کوتاه‌شده):</p>
 <pre><code class="language-python">def negotiate(self, dataset, timeout=60):
     offer = dataset["hasPolicy"][0]
     policy = {"@context": ODRL, "@id": offer["@id"], "@type": "Offer",
@@ -4498,7 +4638,7 @@ provider.create_contract_definition("cd-brake-disc-stock", "open", "open", "brak
             return negotiation, states
         time.sleep(0.5)
 </code></pre>
-<p><strong>خروجی واقعی جریان کامل</strong> (<code>run_flow.py</code>):</p>
+<p><strong>خروجی واقعی جریان کامل</strong> (<code class="nw">run_flow.py</code>):</p>
 <pre><code>== provider: asset, policy, contract definition
 policy with a 'purpose' constraint rejected: 400
     leftOperand 'http://www.w3.org/ns/odrl/2/purpose' is not bound to any scopes ...
@@ -4512,8 +4652,8 @@ EDR endpoint: http://localhost:19291/public | token: eyJraWQiOiJwdWJsaWMt...
 with token   : 200 {'BS-100': {'name': 'Bremsscheibe vorne', 'quantity': 42}, 'BS-200': {...}}
 wrong token  : 403
 </code></pre>
-<p><strong>آنچه این خروجی یاد می‌دهد.</strong> نیازمندی ح۲ (قید <code>purpose</code>) با اتصال‌دهنده‌ی آماده قابل بیان نیست، چون تابع سیاستی برای آن وجود ندارد. در گام‌های اجراشده، هدف به‌شکل ویژگی دارایی منتشر و در سمت مصرف‌کننده اجرا شد (گزینه‌ی ۱ قدم ۳). گام ۶ همان کاری است که در پروژه‌ی واقعی باید انجام شود: نوشتن یک افزونه‌ی <bdi class="nw" dir="ltr">(EDC)</bdi> به زبان <bdi class="nw" dir="ltr">(Java)</bdi> که <code>purpose</code> را به یک دامنه و یک تابع وصل کند.</p>
-<p><strong>گام‌های ۴ و ۵</strong> در بخش ۴.۷ آمده‌اند: عامل موجودی را با توافق <code>55bb59b2-…</code> گرفت و برای قیمت، خطای «تأیید انسان لازم است» دریافت کرد.</p>
+<p><strong>آنچه این خروجی یاد می‌دهد.</strong> نیازمندی ح۲ (قید <code class="nw">purpose</code>) با اتصال‌دهنده‌ی آماده قابل بیان نیست، چون تابع سیاستی برای آن وجود ندارد. در گام‌های اجراشده، هدف به‌شکل ویژگی دارایی منتشر و در سمت مصرف‌کننده اجرا شد (گزینه‌ی ۱ قدم ۳). گام ۶ همان کاری است که در پروژه‌ی واقعی باید انجام شود: نوشتن یک افزونه‌ی <bdi class="nw" dir="ltr">(EDC)</bdi> به زبان <bdi class="nw" dir="ltr">(Java)</bdi> که <code class="nw">purpose</code> را به یک دامنه و یک تابع وصل کند.</p>
+<p><strong>گام‌های ۴ و ۵</strong> در بخش ۴.۷ آمده‌اند: عامل موجودی را با توافق <code class="nw">55bb59b2-…</code> گرفت و برای قیمت، خطای «تأیید انسان لازم است» دریافت کرد.</p>
 <p><strong>خروجی.</strong> کد در مخزن، با راهنمای اجرا.</p>
 <h3 id="s92">قدم ۶: آزمون و ارزیابی</h3>
 <p><strong>چه می‌کنید.</strong> برای هر نیازمندی دست‌کم یک آزمون تعریف می‌کنید.</p>
@@ -4533,12 +4673,12 @@ wrong token  : 403
 </tr>
 <tr>
 <td>یکپارچگی</td>
-<td>دو اتصال‌دهنده: مذاکره به <code>FINALIZED</code> و انتقال به <code>STARTED</code> می‌رسد</td>
+<td>دو اتصال‌دهنده: مذاکره به <code class="nw">FINALIZED</code> و انتقال به <code class="nw">STARTED</code> می‌رسد</td>
 <td>ک۲</td>
 </tr>
 <tr>
 <td>یکپارچگی</td>
-<td>لایه‌ی داده با توکن اشتباه <code>403</code> می‌دهد</td>
+<td>لایه‌ی داده با توکن اشتباه <code class="nw">403</code> می‌دهد</td>
 <td>ح۱</td>
 </tr>
 <tr>
@@ -4639,55 +4779,55 @@ wrong token  : 403
 <td>مدل اطلاعاتی و مدل داده</td>
 <td>یک حوزه را با <bdi class="nw" dir="ltr">(UML)</bdi> مدل کنید و به <bdi class="nw" dir="ltr">(SQL)</bdi> و <bdi class="nw" dir="ltr">(JSON Schema)</bdi> برگردانید</td>
 <td>۱</td>
-<td><code>examples/sql</code>، <code>examples/python</code></td>
+<td><code class="nw">examples/sql</code>، <code class="nw">examples/python</code></td>
 </tr>
 <tr>
 <td><bdi class="nw" dir="ltr">(HTTP)</bdi>، <bdi class="nw" dir="ltr">(API)</bdi>، <bdi class="nw" dir="ltr">(REST)</bdi></td>
 <td>یک رابط طراحی و با <bdi class="nw" dir="ltr">(FastAPI)</bdi> پیاده کنید؛ کدهای وضعیت را درست به کار ببرید</td>
 <td>۲</td>
-<td><code>examples/python</code>، <code>examples/network</code></td>
+<td><code class="nw">examples/python</code>، <code class="nw">examples/network</code></td>
 </tr>
 <tr>
 <td>امنیت پایه</td>
 <td>فرق احراز هویت و مجوز، ساختار <bdi class="nw" dir="ltr">(JWT)</bdi>، آنچه <bdi class="nw" dir="ltr">(TLS)</bdi> ثابت می‌کند</td>
 <td>۲.۶، ۲.۱۱</td>
-<td class="ltr" dir="ltr"><code>examples/network</code></td>
+<td class="ltr" dir="ltr"><code class="nw">examples/network</code></td>
 </tr>
 <tr>
 <td>فضای داده</td>
 <td>نقش‌ها، سه پروتکل <bdi class="nw" dir="ltr">(DSP)</bdi>، ماشین‌های حالت، انواع سیاست را توضیح دهید</td>
 <td>۳</td>
-<td class="ltr" dir="ltr"><code>examples/dataspace</code></td>
+<td class="ltr" dir="ltr"><code class="nw">examples/dataspace</code></td>
 </tr>
 <tr>
 <td class="ltr" dir="ltr">(EDC)</td>
 <td>رابط مدیریت را فراخوانی کنید؛ لاگ را بخوانید؛ بدانید افزونه و تابع سیاست چیست</td>
 <td>۳.۸</td>
-<td><code>examples/edc-real-run</code>، <code>examples/edc-agent</code></td>
+<td><code class="nw">examples/edc-real-run</code>، <code class="nw">examples/edc-agent</code></td>
 </tr>
 <tr>
 <td>مدل زبانی و عامل</td>
 <td>حلقه‌ی فراخوانی ابزار را بنویسید؛ خطرها و کنترل‌ها را بدانید</td>
 <td>۴</td>
-<td class="ltr" dir="ltr"><code>examples/agent</code></td>
+<td class="ltr" dir="ltr"><code class="nw">examples/agent</code></td>
 </tr>
 <tr>
 <td class="ltr" dir="ltr">(MCP)</td>
 <td>یک سرور با چند ابزار بنویسید</td>
 <td>۴.۵</td>
-<td><code>examples/agent</code>، <code>examples/edc-agent</code></td>
+<td><code class="nw">examples/agent</code>، <code class="nw">examples/edc-agent</code></td>
 </tr>
 <tr>
 <td class="ltr" dir="ltr">(RAG)</td>
 <td>خط لوله را توضیح دهید؛ جای فیلتر مجوز؛ معیارهای ارزیابی</td>
 <td>۴.۶</td>
-<td class="ltr" dir="ltr"><code>examples/agent/rag_demo.py</code></td>
+<td class="ltr" dir="ltr"><code class="nw">examples/agent/rag_demo.py</code></td>
 </tr>
 <tr>
 <td>الگوهای بین‌سازمانی</td>
 <td>یادگیری فدرال، <bdi class="nw" dir="ltr">(F-RAG)</bdi> و چندعاملی را در حد مفهوم و مثال توضیح دهید</td>
 <td>۵</td>
-<td class="ltr" dir="ltr"><code>examples/federated</code></td>
+<td class="ltr" dir="ltr"><code class="nw">examples/federated</code></td>
 </tr>
 <tr>
 <td>مهندسی</td>
@@ -4728,7 +4868,7 @@ wrong token  : 403
 </tbody>
 </table></div>
 <h2 id="s98">۷.۵ خلاصه‌ی کیس برای گفت‌وگو</h2>
-<p>جمله‌های زیر فقط وقتی درست‌اند که خودتان کدهای <code>examples/edc-agent</code> را اجرا کرده و خط‌به‌خط فهمیده باشید. در مصاحبه تجربه‌ی دست‌اول را از مطالعه جدا بیان کنید.</p>
+<p>جمله‌های زیر فقط وقتی درست‌اند که خودتان کدهای <code class="nw">examples/edc-agent</code> را اجرا کرده و خط‌به‌خط فهمیده باشید. در مصاحبه تجربه‌ی دست‌اول را از مطالعه جدا بیان کنید.</p>
 <p>به آلمانی:</p>
 <blockquote>
 <p class="ltr" dir="ltr">In meiner Vorbereitung habe ich einen kleinen Prototyp durchgearbeitet und lokal ausgeführt: Ein KI-Agent fragt über einen MCP-Server den Lagerbestand eines Zulieferers ab. Der MCP-Server steuert einen EDC-Connector über die Management-API. Katalogabfrage, Vertragsverhandlung und Datentransfer laufen über das Dataspace Protocol. Der Agent darf nur Verträge für einen freigegebenen Verwendungszweck abschließen. Alles andere erfordert eine menschliche Freigabe und wird protokolliert. Dabei habe ich gelernt, dass die Durchsetzung eines Verwendungszwecks eine eigene Policy-Funktion im Connector braucht.</p>
@@ -5051,6 +5191,10 @@ wrong token  : 403
 </blockquote>
 <p>متن‌باز: از توسعه و جاانداختن نرم‌افزار متن‌باز پشتیبانی می‌کنی و در استانداردهای بین‌المللی تبادل حاکمیت‌پذیر داده و کاربردهای مبتنی بر هوش مصنوعی مشارکت می‌کنی.</p>
 <blockquote>
+<p class="ltr" dir="ltr">Gute Kenntnisse in der Softwareentwicklung und Erfahrung mit einer oder mehreren Programmiersprachen, insbesondere Python und/oder Java</p>
+</blockquote>
+<p>دانش خوب توسعه‌ی نرم‌افزار و تجربه با یک یا چند زبان برنامه‌نویسی، به‌ویژه <bdi class="nw" dir="ltr">(Python)</bdi> و/یا <bdi class="nw" dir="ltr">(Java)</bdi>.</p>
+<blockquote>
 <p class="ltr" dir="ltr">Erste Kenntnisse oder praktische Erfahrungen mit Large Language Models (LLMs), KI-Agenten oder agentischen Systemen</p>
 </blockquote>
 <p>آشنایی اولیه یا تجربه‌ی عملی با مدل‌های زبانی بزرگ، عامل‌های هوش مصنوعی یا سیستم‌های عامل‌محور.</p>
@@ -5058,6 +5202,10 @@ wrong token  : 403
 <p class="ltr" dir="ltr">Idealerweise Kenntnisse in Container-, Cloud- oder DevOps-Technologien</p>
 </blockquote>
 <p>در حالت ایده‌آل، دانش فناوری‌های کانتینر، ابر یا <bdi class="nw" dir="ltr">(DevOps)</bdi>.</p>
+<blockquote>
+<p class="ltr" dir="ltr">Die wöchentliche Arbeitszeit beträgt 39 Stunden. Die Stelle ist zunächst auf 2 Jahre befristet und kann auch in Teilzeit besetzt werden. Anstellung, Vergütung und Sozialleistungen richten sich nach dem Tarifvertrag für den öffentlichen Dienst (TVöD).</p>
+</blockquote>
+<p>ساعت کار هفتگی ۳۹ ساعت است. این موقعیت در ابتدا دوساله است و پاره‌وقت هم ممکن است. استخدام، حقوق و مزایا طبق تعرفه‌ی خدمات عمومی <bdi class="nw" dir="ltr">(TVöD)</bdi> است.</p>
 <h2 id="s102">پیوست «پ»: چه چیزی واقعاً اجرا شد</h2>
 <div class="tablewrap"><table>
 <thead>
@@ -5073,85 +5221,85 @@ wrong token  : 403
 <td>مدل داده و قیدها</td>
 <td><bdi class="nw" dir="ltr">(PostgreSQL 16)</bdi>؛ نقض عمدی هر قید</td>
 <td>واقعی</td>
-<td class="ltr" dir="ltr"><code>examples/sql</code></td>
+<td class="ltr" dir="ltr"><code class="nw">examples/sql</code></td>
 </tr>
 <tr>
 <td>اعتبارسنجی</td>
 <td class="ltr" dir="ltr">(Pydantic)</td>
 <td>واقعی</td>
-<td class="ltr" dir="ltr"><code>examples/python</code></td>
+<td class="ltr" dir="ltr"><code class="nw">examples/python</code></td>
 </tr>
 <tr>
 <td>رابط <bdi class="nw" dir="ltr">(REST)</bdi></td>
 <td><bdi class="nw" dir="ltr">(FastAPI)</bdi> با کدهای وضعیت</td>
 <td>واقعی</td>
-<td class="ltr" dir="ltr"><code>examples/python</code></td>
+<td class="ltr" dir="ltr"><code class="nw">examples/python</code></td>
 </tr>
 <tr>
 <td><bdi class="nw" dir="ltr">(TCP)</bdi> و <bdi class="nw" dir="ltr">(TLS)</bdi></td>
 <td>ضبط بسته‌ها با <bdi class="nw" dir="ltr">(tcpdump)</bdi></td>
 <td>واقعی</td>
-<td class="ltr" dir="ltr"><code>examples/network</code></td>
+<td class="ltr" dir="ltr"><code class="nw">examples/network</code></td>
 </tr>
 <tr>
 <td>جریان <bdi class="nw" dir="ltr">(DSP)</bdi> با هویت و سیاست</td>
 <td>شبیه‌سازی <bdi class="nw" dir="ltr">(Python)</bdi></td>
 <td>شبیه‌سازی؛ هویت ساده‌شده</td>
-<td class="ltr" dir="ltr"><code>examples/dataspace</code></td>
+<td class="ltr" dir="ltr"><code class="nw">examples/dataspace</code></td>
 </tr>
 <tr>
 <td>اتصال‌دهنده‌ی <bdi class="nw" dir="ltr">(EDC)</bdi></td>
 <td>نمونه‌های رسمی، <bdi class="nw" dir="ltr">(EDC 0.18.1)</bdi> و <bdi class="nw" dir="ltr">(1.0.0-RC8)</bdi></td>
 <td>واقعی؛ هویت آزمایشی نمونه</td>
-<td class="ltr" dir="ltr"><code>examples/edc-real-run</code></td>
+<td class="ltr" dir="ltr"><code class="nw">examples/edc-real-run</code></td>
 </tr>
 <tr>
 <td>کلاینت <bdi class="nw" dir="ltr">(Python)</bdi> روی <bdi class="nw" dir="ltr">(EDC)</bdi></td>
 <td>جریان کامل از راه رابط مدیریت</td>
 <td>واقعی</td>
-<td class="ltr" dir="ltr"><code>examples/edc-agent</code></td>
+<td class="ltr" dir="ltr"><code class="nw">examples/edc-agent</code></td>
 </tr>
 <tr>
 <td>پیام‌های <bdi class="nw" dir="ltr">(MCP)</bdi></td>
 <td>کلاینت دست‌نویس روی <bdi class="nw" dir="ltr">(stdio)</bdi></td>
 <td>واقعی</td>
-<td class="ltr" dir="ltr"><code>examples/agent</code></td>
+<td class="ltr" dir="ltr"><code class="nw">examples/agent</code></td>
 </tr>
 <tr>
 <td>عامل روی <bdi class="nw" dir="ltr">(EDC)</bdi></td>
 <td>یک مدل زبانی واقعی از راه <bdi class="nw" dir="ltr">(Claude Code CLI)</bdi> و سرور <bdi class="nw" dir="ltr">(MCP)</bdi></td>
 <td>واقعی؛ یک اجرا</td>
-<td class="ltr" dir="ltr"><code>examples/edc-agent</code></td>
+<td class="ltr" dir="ltr"><code class="nw">examples/edc-agent</code></td>
 </tr>
 <tr>
 <td class="ltr" dir="ltr">(RAG)</td>
 <td>بازیابی با <bdi class="nw" dir="ltr">(TF-IDF)</bdi>؛ پاسخ با مدل واقعی</td>
 <td>واقعی؛ بردار ساده</td>
-<td class="ltr" dir="ltr"><code>examples/agent</code></td>
+<td class="ltr" dir="ltr"><code class="nw">examples/agent</code></td>
 </tr>
 <tr>
 <td>یادگیری فدرال</td>
 <td><bdi class="nw" dir="ltr">(FedAvg)</bdi> روی مدل خطی</td>
 <td>واقعی؛ مسئله‌ی اسباب‌بازی</td>
-<td class="ltr" dir="ltr"><code>examples/federated</code></td>
+<td class="ltr" dir="ltr"><code class="nw">examples/federated</code></td>
 </tr>
 <tr>
 <td class="ltr" dir="ltr">(F-RAG)</td>
 <td>سه سازمان با نمایه و سیاست جدا</td>
 <td>نمونه‌ی آموزشی</td>
-<td class="ltr" dir="ltr"><code>examples/federated</code></td>
+<td class="ltr" dir="ltr"><code class="nw">examples/federated</code></td>
 </tr>
 <tr>
 <td>مذاکره‌ی چندعاملی</td>
 <td>پیشنهاد–پاسخ</td>
 <td>نمونه‌ی آموزشی؛ الگوریتم مقاله نیست</td>
-<td class="ltr" dir="ltr"><code>examples/federated</code></td>
+<td class="ltr" dir="ltr"><code class="nw">examples/federated</code></td>
 </tr>
 </tbody>
 </table></div>
 <p>چیزهایی که اجرا نشده‌اند: هویت واقعی با <bdi class="nw" dir="ltr">(DCP)</bdi> و <bdi class="nw" dir="ltr">(Identity Hub)</bdi>؛ افزونه‌ی <bdi class="nw" dir="ltr">(Java)</bdi> برای تابع سیاست؛ حلقه‌ی عامل با <bdi class="nw" dir="ltr">(SDK)</bdi> مستقیم روی <bdi class="nw" dir="ltr">(API)</bdi>؛ ارزیابی آماری.</p>
 <h2 id="s103">پیوست «ت»: نقشه‌ی آزمون و جزوه</h2>
-<p>آزمون در پوشه‌ی <code>quiz</code> است. هر بخش آزمون به این بخش‌های جزوه برمی‌گردد:</p>
+<p>آزمون در پوشه‌ی <code class="nw">quiz</code> است و ۲۱۵ سؤال در ده بخش دارد. هر سؤال، بعد از پاسخ‌دادن، شماره‌ی بخشی از همین جزوه را نشان می‌دهد که جوابش آنجا توضیح داده شده است (مثلاً «<bdi class="nw" dir="ltr">Booklet section: 3.5.2</bdi>» یعنی بخش ۳.۵.۲). همه‌ی سؤال‌ها با متن جزوه تطبیق داده شده‌اند: هر جا جزئیاتی در آزمون بود که جزوه نگفته بود، یا به جزوه اضافه شد یا سؤال اصلاح شد. نگاشت کلی بخش‌ها:</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -5162,7 +5310,7 @@ wrong token  : 403
 <tbody>
 <tr>
 <td class="ltr" dir="ltr">The Role &amp; Research</td>
-<td>۰.۱، ۵.۱، ۵.۵، ۵.۶</td>
+<td>۰.۱، ۳.۳، ۵.۱، ۵.۴، ۵.۵، ۵.۶، ۶.۶</td>
 </tr>
 <tr>
 <td class="ltr" dir="ltr">Data, Information &amp; Models</td>

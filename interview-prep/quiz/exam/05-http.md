@@ -20,7 +20,7 @@ Requests, methods, idempotency, status codes, API, OpenAPI, REST.
 
 Status codes belong to responses. IP/MAC/ports belong to lower layers.
 
-<sub>Section: HTTP, APIs &amp; REST · id h1</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h1 · Booklet section: 2.8</sub>
 
 </details>
 
@@ -38,7 +38,7 @@ Status codes belong to responses. IP/MAC/ports belong to lower layers.
 
 Repeating PUT 'set quantity to 42' ten times gives the same result. POST creates something new every time.
 
-<sub>Section: HTTP, APIs &amp; REST · id h2</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h2 · Booklet section: 2.8</sub>
 
 </details>
 
@@ -56,7 +56,7 @@ Repeating PUT 'set quantity to 42' ten times gives the same result. POST creates
 
 Retrying a POST may create a duplicate order; retrying a PUT/DELETE does not change the end state.
 
-<sub>Section: HTTP, APIs &amp; REST · id h3</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h3 · Booklet section: 2.8</sub>
 
 </details>
 
@@ -72,9 +72,9 @@ Retrying a POST may create a duplicate order; retrying a PUT/DELETE does not cha
 
 **A.** 401: the server doesn't know who you are (authentication failed); 403: it knows you but you lack permission (authorization)
 
-Our API: no key → 401, wrong key → 403.
+Our API: no key → 401, wrong key → 403. RFC 9110 also allows 401 for a key that was sent but not accepted; an API should document which one it uses.
 
-<sub>Section: HTTP, APIs &amp; REST · id h4</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h4 · Booklet section: 2.8, 2.11</sub>
 
 </details>
 
@@ -92,7 +92,7 @@ Our API: no key → 401, wrong key → 403.
 
 Our API returned 409 for the duplicate P-200.
 
-<sub>Section: HTTP, APIs &amp; REST · id h5</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h5 · Booklet section: 2.8</sub>
 
 </details>
 
@@ -110,7 +110,7 @@ Our API returned 409 for the duplicate P-200.
 
 422 Unprocessable Content: the Pydantic model rejected the value.
 
-<sub>Section: HTTP, APIs &amp; REST · id h6</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h6 · Booklet section: 2.8, 1.6</sub>
 
 </details>
 
@@ -128,7 +128,7 @@ Our API returned 409 for the duplicate P-200.
 
 2xx success, 3xx redirection, 4xx client error, 5xx server error.
 
-<sub>Section: HTTP, APIs &amp; REST · id h7</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h7 · Booklet section: 2.8</sub>
 
 </details>
 
@@ -146,25 +146,25 @@ Our API returned 409 for the duplicate P-200.
 
 A Web API is an API over HTTP. The implementation behind it stays hidden.
 
-<sub>Section: HTTP, APIs &amp; REST · id h8</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h8 · Booklet section: 2.9</sub>
 
 </details>
 
 ### 9. What is OpenAPI?
 
 - **A.** A security standard that defines how API keys and tokens are issued and validated
-- **B.** A standard, machine-readable format to describe HTTP APIs (paths, methods, schemas); FastAPI generates it at /docs
+- **B.** A standard, machine-readable format to describe HTTP APIs (paths, methods, schemas); FastAPI generates it at /openapi.json
 - **C.** A public catalogue of free web APIs that anyone can call without registration or API key in advance, sorted by topic
 - **D.** An open-source web framework for Python that is used as a faster alternative to FastAPI
 
 <details>
 <summary>Show answer</summary>
 
-**B.** A standard, machine-readable format to describe HTTP APIs (paths, methods, schemas); FastAPI generates it at /docs
+**B.** A standard, machine-readable format to describe HTTP APIs (paths, methods, schemas); FastAPI generates it at /openapi.json
 
-EDC's Management API is also documented with OpenAPI.
+The page /docs shows the same description as interactive documentation. EDC's Management API is also documented with OpenAPI.
 
-<sub>Section: HTTP, APIs &amp; REST · id h9</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h9 · Booklet section: 2.9</sub>
 
 </details>
 
@@ -182,7 +182,7 @@ EDC's Management API is also documented with OpenAPI.
 
 Principles: client–server, stateless, cacheable, uniform interface, layered system, optional code on demand.
 
-<sub>Section: HTTP, APIs &amp; REST · id h10</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h10 · Booklet section: 2.10</sub>
 
 </details>
 
@@ -200,7 +200,7 @@ Principles: client–server, stateless, cacheable, uniform interface, layered sy
 
 Saying this honestly in an interview shows you understand the origin of the term.
 
-<sub>Section: HTTP, APIs &amp; REST · id h11</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h11 · Booklet section: 2.10</sub>
 
 </details>
 
@@ -218,7 +218,7 @@ Saying this honestly in an interview shows you understand the origin of the term
 
 The URL names the resource (noun); the HTTP method is the verb.
 
-<sub>Section: HTTP, APIs &amp; REST · id h12</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h12 · Booklet section: 2.10</sub>
 
 </details>
 
@@ -236,7 +236,7 @@ The URL names the resource (noun); the HTTP method is the verb.
 
 That is why the API key is sent with every request.
 
-<sub>Section: HTTP, APIs &amp; REST · id h13</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h13 · Booklet section: 2.10</sub>
 
 </details>
 
@@ -254,7 +254,7 @@ That is why the API key is sent with every request.
 
 Data spaces build heavily on both: organizational identity (DCP) and usage rights (policies).
 
-<sub>Section: HTTP, APIs &amp; REST · id h14</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h14 · Booklet section: 2.11</sub>
 
 </details>
 
@@ -272,7 +272,7 @@ Data spaces build heavily on both: organizational identity (DCP) and usage right
 
 Content-Type describes the body you send; Accept describes what you want back.
 
-<sub>Section: HTTP, APIs &amp; REST · id h15</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h15 · Booklet section: 2.8</sub>
 
 </details>
 
@@ -290,7 +290,7 @@ Content-Type describes the body you send; Accept describes what you want back.
 
 RFC 8259 = JSON, ISO 3166 = country codes, RFC 3444 = information vs. data models.
 
-<sub>Section: HTTP, APIs &amp; REST · id h16</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h16 · Booklet section: 2.8, Appendix E</sub>
 
 </details>
 
@@ -308,7 +308,7 @@ RFC 8259 = JSON, ISO 3166 = country codes, RFC 3444 = information vs. data model
 
 PUT is idempotent by definition; PATCH is not guaranteed to be.
 
-<sub>Section: HTTP, APIs &amp; REST · id h17</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h17 · Booklet section: 2.8</sub>
 
 </details>
 
@@ -326,7 +326,7 @@ PUT is idempotent by definition; PATCH is not guaranteed to be.
 
 Safe methods are read-only. PUT and DELETE are idempotent but not safe.
 
-<sub>Section: HTTP, APIs &amp; REST · id h18</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h18 · Booklet section: 2.8</sub>
 
 </details>
 
@@ -344,6 +344,6 @@ Safe methods are read-only. PUT and DELETE are idempotent but not safe.
 
 Our API and the DSP endpoints (/negotiations/request, /transfers/request) answered 201.
 
-<sub>Section: HTTP, APIs &amp; REST · id h19</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h19 · Booklet section: 2.8, 3.5.4</sub>
 
 </details>

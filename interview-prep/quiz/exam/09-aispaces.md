@@ -20,7 +20,7 @@ Federated learning, F-RAG, multi-agent collaboration, AI BOM, next-generation co
 
 McMahan et al. (2017). It is pattern 1 of AI Spaces: collaborative model development.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f1</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f1 · Booklet section: 5.2, 5.1</sub>
 
 </details>
 
@@ -38,7 +38,7 @@ McMahan et al. (2017). It is pattern 1 of AI Spaces: collaborative model develop
 
 In code: w_global = sum(n_k / n \* w_k). Then the next round starts from w_global.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f2</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f2 · Booklet section: 5.2</sub>
 
 </details>
 
@@ -54,9 +54,9 @@ In code: w_global = sum(n_k / n \* w_k). Then the next round starts from w_globa
 
 **D.** After 30 rounds the federated model reached the same test error as the pooled model (0.089); A and B alone had 7.5 and 3.5
 
-A never saw x2 vary and B never saw x1 vary, so neither could learn the full relation alone. No rows were moved.
+In A's data x2 is almost constant and in B's data x1, so neither could learn the full relation alone. No rows were moved.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f3</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f3 · Booklet section: 5.2</sub>
 
 </details>
 
@@ -74,7 +74,7 @@ A never saw x2 vary and B never saw x1 vary, so neither could learn the full rel
 
 Other axes: cross-silo (few stable organizations) vs. cross-device (many devices), and central coordinator vs. decentralized.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f4</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f4 · Booklet section: 5.2</sub>
 
 </details>
 
@@ -92,7 +92,7 @@ Other axes: cross-silo (few stable organizations) vs. cross-device (many devices
 
 Hence additional protection such as secure aggregation and differential privacy.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f5</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f5 · Booklet section: 5.2</sub>
 
 </details>
 
@@ -110,7 +110,7 @@ Hence additional protection such as secure aggregation and differential privacy.
 
 Both reduce what can be inferred about a single participant's data.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f6</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f6 · Booklet section: 5.2</sub>
 
 </details>
 
@@ -128,7 +128,7 @@ Both reduce what can be inferred about a single participant's data.
 
 Per the project page the model reverts to the state before that participant joined and is retrained from there. Shown at Hannover Messe 2026.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f7</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f7 · Booklet section: 5.2</sub>
 
 </details>
 
@@ -146,7 +146,7 @@ Per the project page the model reverts to the state before that participant join
 
 The paper uses it to show that contributions can be assessed technically, a prerequisite for credible incentive design.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f8</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f8 · Booklet section: 5.2, 5.5.1</sub>
 
 </details>
 
@@ -164,7 +164,7 @@ The paper uses it to show that contributions can be assessed technically, a prer
 
 The query goes to each distributed database; from the aggregated results the response is generated with the most relevant data.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f9</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f9 · Booklet section: 5.3</sub>
 
 </details>
 
@@ -182,7 +182,7 @@ The query goes to each distributed database; from the aggregated results the res
 
 Pattern 1 versus pattern 2 of AI Spaces.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f10</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f10 · Booklet section: 5.1</sub>
 
 </details>
 
@@ -200,7 +200,7 @@ Pattern 1 versus pattern 2 of AI Spaces.
 
 This is one of the two research challenges of section 6.1 of the paper: re-ranking results from heterogeneous sources.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f11</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f11 · Booklet section: 5.3, 5.6</sub>
 
 </details>
 
@@ -218,7 +218,7 @@ This is one of the two research challenges of section 6.1 of the paper: re-ranki
 
 Data owners decide per request. A federated system has to work with partial answers.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f12</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f12 · Booklet section: 5.3</sub>
 
 </details>
 
@@ -236,7 +236,7 @@ Data owners decide per request. A federated system has to work with partial answ
 
 Section 7.1. Each constraint is answered by one technology of section 7.2.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f13</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f13 · Booklet section: 5.4</sub>
 
 </details>
 
@@ -254,7 +254,7 @@ Section 7.1. Each constraint is answered by one technology of section 7.2.
 
 The guardrails are meant to prevent unintended disclosure and manipulation by malicious agents.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f14</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f14 · Booklet section: 5.4</sub>
 
 </details>
 
@@ -272,7 +272,7 @@ The guardrails are meant to prevent unintended disclosure and manipulation by ma
 
 Encryption protects the channel, not what the counterpart learns from the messages it legitimately receives.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f15</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f15 · Booklet section: 5.4</sub>
 
 </details>
 
@@ -290,7 +290,7 @@ Encryption protects the channel, not what the counterpart learns from the messag
 
 It answers the third constraint: trial and error in live operations is not acceptable.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f16</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f16 · Booklet section: 5.4</sub>
 
 </details>
 
@@ -306,9 +306,9 @@ It answers the third constraint: trial and error in live operations is not accep
 
 **A.** Each agent keeps its constraints and objectives internal; a system-level decision emerges from exchanging only minimal information
 
-In the pharmaceutical use case shipper and carrier agents exchanged only proposal satisfaction and acceptance status.
+In the pharmaceutical use case shipper and carrier agents exchanged only minimal information, such as proposal satisfaction and acceptance status.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f17</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f17 · Booklet section: 5.4</sub>
 
 </details>
 
@@ -326,7 +326,7 @@ In the pharmaceutical use case shipper and carrier agents exchanged only proposa
 
 Each inner layer is a prerequisite for the layer around it.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f18</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f18 · Booklet section: 5.1</sub>
 
 </details>
 
@@ -344,7 +344,7 @@ Each inner layer is a prerequisite for the layer around it.
 
 Data standards remain necessary; a new dimension is added on top of them.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f19</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f19 · Booklet section: 5.5.2, 1.8</sub>
 
 </details>
 
@@ -362,7 +362,7 @@ Data standards remain necessary; a new dimension is added on top of them.
 
 Drivers named in the paper: the EU AI Act, ISO/IEC 42001 and CycloneDX's ML BOM; integration with CI/CD and MLOps.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f20</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f20 · Booklet section: 5.5.3</sub>
 
 </details>
 
@@ -380,7 +380,7 @@ Drivers named in the paper: the EU AI Act, ISO/IEC 42001 and CycloneDX's ML BOM;
 
 Design needs named in the paper: AI-interpretable data descriptions, connection control mechanisms and access policy management.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f21</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f21 · Booklet section: 5.6</sub>
 
 </details>
 
@@ -398,7 +398,7 @@ Design needs named in the paper: AI-interpretable data descriptions, connection 
 
 The first reduces remote queries; the second is needed because every provider indexes its data differently.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f22</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f22 · Booklet section: 5.6, 5.3</sub>
 
 </details>
 
@@ -416,7 +416,7 @@ The first reduces remote queries; the second is needed because every provider in
 
 Supply chain is pattern 3, new product development patterns 1 and 3, smart buildings patterns 2 and 3.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f23</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f23 · Booklet section: 5.1, 5.3</sub>
 
 </details>
 
@@ -434,6 +434,6 @@ Supply chain is pattern 3, new product development patterns 1 and 3, smart build
 
 A teaching example of minimal disclosure. It is not the algorithm of the paper or of Fujitsu.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f24</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f24 · Booklet section: 5.4</sub>
 
 </details>

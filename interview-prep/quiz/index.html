@@ -364,7 +364,7 @@ footer { color: var(--muted); font-size: 0.8rem; }
       html += '<div class="feedback ' + (current.ok ? "ok" : "no") + '"><strong>' +
         (current.ok ? "Correct" : "Not quite. It goes to the Wrong bucket and will come back.") + '</strong>' +
         (current.ok ? "" : '<p>Correct answer: ' + esc(q.options[0]) + '</p>') +
-        '<p>' + esc(q.e) + '</p>' + (q.ref ? '<p class="ref">Booklet: section ' + esc(q.ref) + '</p>' : '') + '</div>' +
+        '<p>' + esc(q.e) + '</p>' + (q.ref ? '<p class="ref">Booklet section: ' + esc(q.ref) + '</p>' : '') + '</div>' +
         '<div class="actions"><span class="hint">Seen ' + (r.c + r.w) + '×, correct ' + r.c + '×</span>' +
         '<button class="btn" id="next">' + (exam && exam.idx + 1 >= exam.ids.length ? "See result" : "Next question") + '</button></div>';
     }

@@ -11,7 +11,7 @@ h4{font-size:1rem;margin:1.1rem 0 .3rem}
 h1,h2,h3,h4{break-after:avoid;line-height:1.55}
 p{margin:.5rem 0}
 bdi{unicode-bidi:isolate}
-bdi.nw{white-space:nowrap}
+bdi.nw,code.nw{white-space:nowrap}
 code,pre{font-family:'JetBrains Mono','DejaVu Sans Mono',ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate;font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
 code{font-size:.85em;background:var(--codebg);padding:.05em .3em;border-radius:3px}
 pre{background:var(--codebg);border:1px solid var(--line);border-radius:6px;padding:.65rem .8rem;overflow-x:auto;text-align:left;line-height:1.5;font-size:.8rem}

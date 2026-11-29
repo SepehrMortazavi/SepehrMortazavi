@@ -18,9 +18,9 @@ Job ad 86134, AI Spaces paper, ISST open-source context.
 
 **B.** Python and/or Java
 
-The ad says: "Erfahrung mit einer oder mehreren Programmiersprachen, insbesondere Python und/oder Java". Python alone can be enough.
+The ad says: "Gute Kenntnisse in der Softwareentwicklung und Erfahrung mit einer oder mehreren Programmiersprachen, insbesondere Python und/oder Java". Python alone can be enough.
 
-<sub>Section: The Role &amp; Research · id c1</sub>
+<sub>Section: The Role &amp; Research · id c1 · Booklet section: 0.1</sub>
 
 </details>
 
@@ -38,7 +38,7 @@ The ad says: "Erfahrung mit einer oder mehreren Programmiersprachen, insbesonder
 
 "KI-Technologien &amp; Softwarearchitektur: Du beschäftigst Dich mit aktuellen Technologien rund um KI-Agenten und entwickelst technische Konzepte, Informationsmodelle, Architekturen ..."
 
-<sub>Section: The Role &amp; Research · id c2</sub>
+<sub>Section: The Role &amp; Research · id c2 · Booklet section: 0.1, Appendix B</sub>
 
 </details>
 
@@ -56,7 +56,7 @@ The ad says: "Erfahrung mit einer oder mehreren Programmiersprachen, insbesonder
 
 "... wirkst an internationalen Standards für den souveränen Datenaustausch und KI-basierte Anwendungen mit." In practice this points to Eclipse projects such as EDC and the Dataspace Protocol (our inference).
 
-<sub>Section: The Role &amp; Research · id c3</sub>
+<sub>Section: The Role &amp; Research · id c3 · Booklet section: 0.1, Appendix B</sub>
 
 </details>
 
@@ -74,7 +74,7 @@ The ad says: "Erfahrung mit einer oder mehreren Programmiersprachen, insbesonder
 
 "Idealerweise Kenntnisse in Container-, Cloud- oder DevOps-Technologien". The others are core requirements.
 
-<sub>Section: The Role &amp; Research · id c4</sub>
+<sub>Section: The Role &amp; Research · id c4 · Booklet section: 0.1, Appendix B</sub>
 
 </details>
 
@@ -92,7 +92,7 @@ The ad says: "Erfahrung mit einer oder mehreren Programmiersprachen, insbesonder
 
 "Die wöchentliche Arbeitszeit beträgt 39 Stunden. Die Stelle ist zunächst auf 2 Jahre befristet und kann auch in Teilzeit besetzt werden ... TVöD." No pay group is stated.
 
-<sub>Section: The Role &amp; Research · id c5</sub>
+<sub>Section: The Role &amp; Research · id c5 · Booklet section: 0.1</sub>
 
 </details>
 
@@ -110,7 +110,7 @@ The ad says: "Erfahrung mit einer oder mehreren Programmiersprachen, insbesonder
 
 Management Summary of the paper: collaborative model development, inter-organizational model inference, autonomous agent collaboration.
 
-<sub>Section: The Role &amp; Research · id c6</sub>
+<sub>Section: The Role &amp; Research · id c6 · Booklet section: 5.1</sub>
 
 </details>
 
@@ -128,7 +128,7 @@ Management Summary of the paper: collaborative model development, inter-organiza
 
 The paper: incentive design, technology standardization (agent protocols, semantics, policy languages, identity), quality management centred on the AI BOM.
 
-<sub>Section: The Role &amp; Research · id c7</sub>
+<sub>Section: The Role &amp; Research · id c7 · Booklet section: 5.5</sub>
 
 </details>
 
@@ -146,7 +146,7 @@ The paper: incentive design, technology standardization (agent protocols, semant
 
 "Leveraging MCP is effective in designing such connectors ... enabling flexible connectivity between AI systems and Data Spaces."
 
-<sub>Section: The Role &amp; Research · id c8</sub>
+<sub>Section: The Role &amp; Research · id c8 · Booklet section: 5.6, 4.5</sub>
 
 </details>
 
@@ -164,7 +164,7 @@ The paper: incentive design, technology standardization (agent protocols, semant
 
 Authors: three from Fraunhofer ISST, two from Fujitsu, one from the University of Tokyo. It is a concept/research whitepaper.
 
-<sub>Section: The Role &amp; Research · id c9</sub>
+<sub>Section: The Role &amp; Research · id c9 · Booklet section: 5 (introduction)</sub>
 
 </details>
 
@@ -182,11 +182,11 @@ Authors: three from Fraunhofer ISST, two from Fujitsu, one from the University o
 
 The paper: supply-chain-wide solutions "through proposal–response exchanges without disclosing sensitive information such as detailed costs or constraints", protected by a Secure Inter-Agent Gateway.
 
-<sub>Section: The Role &amp; Research · id c10</sub>
+<sub>Section: The Role &amp; Research · id c10 · Booklet section: 5.4</sub>
 
 </details>
 
-### 11. Which open-source projects are central to Fraunhofer ISST's data-space engineering work?
+### 11. Which software and specifications belong to the Eclipse Dataspace Working Group, which Fraunhofer ISST's expertise page names?
 
 - **A.** Eclipse Dataspace Components (EDC), the Dataspace Protocol and the Decentralized Claims Protocol
 - **B.** Apache Kafka, Apache Flink and the Confluent Schema Registry for streaming between companies and suppliers
@@ -198,9 +198,9 @@ The paper: supply-chain-wide solutions "through proposal–response exchanges wi
 
 **A.** Eclipse Dataspace Components (EDC), the Dataspace Protocol and the Decentralized Claims Protocol
 
-ISST researchers are committers in Eclipse EDC and DCP and active in the Eclipse Dataspace Working Group that maintains the Dataspace Protocol.
+The working group hosts EDC (software) and the specifications DSP and DCP. According to the Eclipse project pages, a Fraunhofer ISST researcher is a committer in EDC and DCP.
 
-<sub>Section: The Role &amp; Research · id c11</sub>
+<sub>Section: The Role &amp; Research · id c11 · Booklet section: 3.3, 6.6</sub>
 
 </details>
 
@@ -216,9 +216,9 @@ ISST researchers are committers in Eclipse EDC and DCP and active in the Eclipse
 
 **C.** Automated delivery adjustment in (pharmaceutical) supply chains, new product development, healthcare, and next-generation smart buildings
 
-Section 1 of the paper, 1.1 to 1.4.
+Sections 1.1 to 1.4 of the paper.
 
-<sub>Section: The Role &amp; Research · id c12</sub>
+<sub>Section: The Role &amp; Research · id c12 · Booklet section: 5.1</sub>
 
 </details>
 
@@ -236,7 +236,7 @@ Section 1 of the paper, 1.1 to 1.4.
 
 It is the centre of the third condition, quality management.
 
-<sub>Section: The Role &amp; Research · id c13</sub>
+<sub>Section: The Role &amp; Research · id c13 · Booklet section: 5.5.3</sub>
 
 </details>
 
@@ -254,7 +254,7 @@ It is the centre of the third condition, quality management.
 
 Without interoperability at this layer, the network effects of AI Spaces cannot be realized.
 
-<sub>Section: The Role &amp; Research · id c14</sub>
+<sub>Section: The Role &amp; Research · id c14 · Booklet section: 5.5.2</sub>
 
 </details>
 
@@ -272,7 +272,7 @@ Without interoperability at this layer, the network effects of AI Spaces cannot 
 
 Incentive design is the first of the three institutional conditions.
 
-<sub>Section: The Role &amp; Research · id c15</sub>
+<sub>Section: The Role &amp; Research · id c15 · Booklet section: 5.5.1</sub>
 
 </details>
 
@@ -290,7 +290,7 @@ Incentive design is the first of the three institutional conditions.
 
 "… Abteilung »Industrial Data Systems«, in der wir an wegweisenden Technologien für souveräne Datensysteme und die intelligente Vernetzung von Unternehmen forschen."
 
-<sub>Section: The Role &amp; Research · id c16</sub>
+<sub>Section: The Role &amp; Research · id c16 · Booklet section: 0.1</sub>
 
 </details>
 
@@ -308,6 +308,6 @@ Incentive design is the first of the three institutional conditions.
 
 Training time versus inference time. Federated RAG belongs to the second pattern.
 
-<sub>Section: The Role &amp; Research · id c17</sub>
+<sub>Section: The Role &amp; Research · id c17 · Booklet section: 5.1</sub>
 
 </details>

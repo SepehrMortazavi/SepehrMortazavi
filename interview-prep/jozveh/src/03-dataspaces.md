@@ -166,6 +166,7 @@ data ecosystem -> data sovereignty -> data space (roles, building blocks, initia
 
 - کاتالوگ می‌تواند صفر مجموعه‌داده داشته باشد، چون برای هر درخواست‌کننده بر اساس اعتبارنامه‌هایش ساخته می‌شود.
 - هر `Dataset` باید حداقل یک `hasPolicy` (یک پیشنهاد یا `Offer`) و حداقل یک `distribution` (روش دریافت) داشته باشد.
+- هر `distribution` دو چیز می‌گوید: `format` نوع انتقال است (مثل `HttpData-PULL`)، و `accessService` به یک سرویس از نوع `DataService` اشاره می‌کند که `endpointURL` آن نشانی پروتکلِ اتصال‌دهنده‌ی ارائه‌دهنده است، یعنی جایی که مذاکره و انتقال برای این مجموعه‌داده شروع می‌شود.
 
 نمونه‌ی رسمی مشخصات (کوتاه‌شده):
 
@@ -214,7 +215,8 @@ data ecosystem -> data sovereignty -> data space (roles, building blocks, initia
 - **پیشنهاد متقابل:** ارائه‌دهنده می‌تواند با `ContractOfferMessage` پیشنهاد دیگری بدهد (حالت `OFFERED`) و مصرف‌کننده آن را بپذیرد (حالت `ACCEPTED`).
 - **خاتمه:** هر طرف می‌تواند با `ContractNegotiationTerminationMessage` مذاکره را تمام کند.
 - **حالت یکسان:** اگر حالت دو طرف با هم فرق کند، مذاکره باید خاتمه یابد.
-- **شناسه‌ها:** هر طرف شناسه‌ی خودش را دارد: `consumerPid` و `providerPid`.
+- **حالت‌های پایانی:** `FINALIZED` و `TERMINATED`. مذاکره‌ای که خاتمه یافته ادامه پیدا نمی‌کند؛ برای تلاش دوباره باید مذاکره‌ی تازه‌ای شروع شود.
+- **شناسه‌ها:** هر طرف برای همان مذاکره شناسه‌ی خودش را دارد: `consumerPid` و `providerPid`. پیام اول فقط `consumerPid` دارد. همه‌ی پیام‌های بعدی هر دو شناسه را دارند تا هر طرف فرایند خودش را پیدا کند.
 - **توافق (Agreement):** باید `target` (شناسه‌ی مجموعه‌داده)، `assigner`، `assignee` و `timestamp` داشته باشد.
 
 ### ۳.۵.۳ پروتکل فرایند انتقال (Transfer Process Protocol)
@@ -228,6 +230,12 @@ data ecosystem -> data sovereignty -> data space (roles, building blocks, initia
 | ۳ | هر دو | `TransferSuspensionMessage` | `POST .../suspension` | `SUSPENDED` |
 | ۴ | هر دو | `TransferCompletionMessage` | `POST .../completion` | `COMPLETED` |
 | ۵ | هر دو | `TransferTerminationMessage` | `POST .../termination` | `TERMINATED` |
+
+قاعده‌ها:
+
+- **بدون توافق، انتقال نیست:** `TransferRequestMessage` باید `agreementId` یک توافق موجود بین همین مصرف‌کننده و همین ارائه‌دهنده را داشته باشد.
+- **ازسرگیری:** انتقال `SUSPENDED` با یک `TransferStartMessage` دوباره به `STARTED` برمی‌گردد.
+- **حالت‌های پایانی:** `COMPLETED` و `TERMINATED`.
 
 انواع انتقال:
 
@@ -254,7 +262,15 @@ B -> A  POST /negotiations/:providerPid/agreement/verification ContractAgreement
 A -> B  POST /:callback/negotiations/:consumerPid/events       ContractNegotiationEventMessage      200 FINALIZED
 B -> A  POST /transfers/request                                TransferRequestMessage               201 REQUESTED
 A -> B  POST /:callback/transfers/:consumerPid/start           TransferStartMessage                 200 STARTED
+
+agreement: {"@type": "Agreement", "target": "inventory-api",
+            "assigner": "did:web:supplier-a.example", "assignee": "did:web:carmaker-b.example"}
+data plane GET                     -> 200 {'BS-100': {'name': 'Bremsscheibe vorne', 'quantity': 42}}
+D reuses B's agreement id          -> 400 no valid agreement
+B pulls after provider terminated  -> 403 transfer is TERMINATED
 ```
+
+دو خط آخر از شبیه‌سازی: توافق فقط برای همان دو طرف معتبر است (شرکت «د» با شناسه‌ی توافق ب رد شد)، و لایه‌ی داده‌ی شبیه‌سازی در هر دسترسی وضعیت انتقال را دوباره بررسی می‌کند (بعد از خاتمه‌ی انتقال، ب دیگر داده نگرفت).
 
 **ربط به شغل.** (DSP) همان «استاندارد بین‌المللی تبادل حاکمیت‌پذیر داده» است که وظیفه‌ی سوم آگهی به آن اشاره دارد (برداشت من؛ آگهی نام نمی‌برد). برای کار روی آن باید ماشین‌های حالت و پیام‌ها را دقیق بشناسید.
 
@@ -304,7 +320,7 @@ A -> B  POST /:callback/transfers/:consumerPid/start           TransferStartMess
 2. درخواست (DSP) را با این توکن می‌فرستد.
 3. ارائه‌دهنده (DID) را از `sub` برمی‌دارد و سند آن را می‌خواند.
 4. امضا، برابری `iss` و `sub`، مقدار `aud`، انقضا و تکراری‌نبودن `jti` را بررسی می‌کند.
-5. نشانی سرویس اعتبارنامه‌ی مصرف‌کننده را از سند (DID) پیدا می‌کند: یک مدخل `service` از نوع `CredentialService`.
+5. نشانی سرویس اعتبارنامه‌ی مصرف‌کننده را از سند (DID) پیدا می‌کند: یک مدخل `service` از نوع `CredentialService` که `serviceEndpoint` آن نشانی پایه‌ی این سرویس است.
 6. با توکن دسترسی از آن سرویس یک (VP) می‌خواهد.
 7. امضای صادرکننده را بررسی می‌کند و ادعاها را به موتور سیاست می‌دهد.
 
@@ -375,13 +391,24 @@ company without credential        -> catalog with 0 datasets
 | هدف استفاده (`purpose`) | بعد از تحویل، در سیستم‌های مصرف‌کننده | نه به‌تنهایی |
 | «بعد از ۳۰ روز حذف شود» | بعد از تحویل | نه به‌تنهایی |
 
-**اجرای واقعی.** در شبیه‌سازی، شرکت «د» با منطقه‌ی `US` پیشنهاد را خواست:
+**اجرای واقعی.** در شبیه‌سازی (فایل `examples/dataspace/scenario.py`) ارائه‌دهنده دو سیاست داشت: سیاست دسترسی «فقط اعضا» (`members-only`) و سیاست قرارداد با دو قید: `Region eq EU` و `purpose eq production-planning`. کاتالوگ برای هر درخواست‌کننده جدا ساخته شد:
+
+```
+B (member, EU)     sees 1 dataset(s)
+C (no credential)  sees 0 dataset(s)
+D (member, US)     sees 0 dataset(s)
+```
+
+بعد شرکت «د» (عضو، منطقه‌ی `US`) و شرکت «ج» (بدون اعتبارنامه) شناسه‌ی پیشنهاد را مستقیم درخواست کردند:
 
 ```
 company-d  -> supplier-a  ContractRequestMessage                  201 REQUESTED
 supplier-a -> company-d   ContractNegotiationTerminationMessage   200 TERMINATED
 reason: ['Region eq EU (got US)']
+company-c  -> supplier-a  ContractRequestMessage                  400 unknown offer
 ```
+
+شرکت «ج» سیاست دسترسی را رد شد، پس پیشنهاد برایش اصلاً وجود ندارد. شرکت «د» سیاست دسترسی را گذراند ولی سیاست قرارداد را نه، پس مذاکره‌اش خاتمه یافت.
 
 در نمونه‌ی واقعی سیاست (EDC) هم مصرف‌کننده با منطقه‌ی `us` رد شد و با `eu` به `FINALIZED` رسید (بخش ۳.۸.۴).
 
@@ -409,7 +436,7 @@ a feature               a process    control plane, data plane, identity hub, ..
 | جزء | کار |
 |---|---|
 | لایه‌ی کنترل (Control Plane) | کاتالوگ، مذاکره‌ی قرارداد، ارزیابی سیاست، مدیریت وضعیت انتقال |
-| لایه‌ی داده (Data Plane) | اجرای انتقال با یک پروتکل انتقال. برنامه‌ی جدایی است که با پروتکل (Data Plane Signaling / DPS) هدایت می‌شود. خود (EDC) لایه‌ی داده ندارد؛ هر برنامه‌ای که (DPS) را پیاده کند می‌تواند لایه‌ی داده باشد |
+| لایه‌ی داده (Data Plane) | اجرای انتقال با یک پروتکل انتقال. برنامه‌ی جدایی است که با پروتکل (Data Plane Signaling / DPS) هدایت می‌شود. طبق مستندات فعلی، خود (EDC) لایه‌ی داده ندارد و هر برنامه‌ای که (DPS) را پیاده کند می‌تواند لایه‌ی داده باشد. نمونه‌های (EDC 0.18.1) که اجرا کردیم هنوز لایه‌ی داده‌ی قدیمی (EDC) را دارند؛ هر جا در این جزوه «لایه‌ی داده‌ی (EDC)» آمده منظور همین است |
 | کاتالوگ فدرال (Federated Catalog) | با خزنده‌ها (Crawler) کاتالوگ شرکت‌کننده‌های دیگر را دوره‌ای می‌گیرد و در یک حافظه‌ی محلی جمع می‌کند |
 | مرکز هویت (Identity Hub) | اعتبارنامه‌ها، جفت‌کلیدها و سند (DID) را مدیریت می‌کند، (DCP) را پیاده می‌کند و یک (STS) درون خود دارد |
 | سرویس صدور (Issuer Service) | اعتبارنامه صادر، تحویل و باطل می‌کند |
@@ -431,7 +458,7 @@ a feature               a process    control plane, data plane, identity hub, ..
 
 | شیء | محتوا |
 |---|---|
-| دارایی (Asset) | توصیف داده (`properties`، که در کاتالوگ دیده می‌شود) و محل واقعی آن (`dataAddress`، که منتشر نمی‌شود) |
+| دارایی (Asset) | توصیف داده (`properties`، مثل `name` و `contenttype`، که در کاتالوگ دیده می‌شود) و محل واقعی آن در سیستم ارائه‌دهنده (`dataAddress`، مثلاً نوع `HttpData` با یک `baseUrl`). `dataAddress` را فقط لایه‌ی داده‌ی ارائه‌دهنده به کار می‌برد و در کاتالوگ منتشر نمی‌شود |
 | تعریف سیاست (PolicyDefinition) | یک سیاست (ODRL) با شناسه، تا بشود آن را برای چند دارایی به کار برد |
 | تعریف قرارداد (ContractDefinition) | یک `assetsSelector` که دارایی‌ها را انتخاب می‌کند، به‌همراه دو سیاست: `accessPolicyId` و `contractPolicyId` |
 
@@ -457,7 +484,7 @@ a feature               a process    control plane, data plane, identity hub, ..
      leftOperand 'http://www.w3.org/ns/odrl/2/purpose' is not bound to any functions
 ```
 
-یعنی برای هر قید تازه باید یک افزونه با تابع سیاست نوشت. در نمونه‌ی رسمی `policy-01-policy-enforcement` که تابعی برای `location` دارد:
+یعنی برای هر قید تازه باید یک افزونه با تابع سیاست نوشت. بدون تابع، موتور سیاست نمی‌تواند آن قید را ارزیابی کند. شبیه‌سازی (Python) همین ایده را با جدولی به نام `POLICY_FUNCTIONS` دارد که برای هر `leftOperand` یک تابع نگه می‌دارد. در نمونه‌ی رسمی `policy-01-policy-enforcement` که تابعی برای `location` دارد:
 
 ```
 offer:   "permission":[{"action":"use","constraint":[
@@ -469,14 +496,33 @@ region eu -> FINALIZED
 
 ### ۳.۸.۵ حالت‌ها و پایش
 
-- **حالت‌های داخلی:** لاگ واقعی علاوه بر حالت‌های (DSP) حالت‌هایی مثل `REQUESTING`، `AGREEING`، `VERIFYING` و `FINALIZING` را نشان داد. این‌ها مخصوص (EDC) هستند: پیام در حال ارسال است و هنوز تأیید نشده.
-- **شناسه‌ها:** دو اتصال‌دهنده برای یک مذاکره شناسه‌های متفاوت دارند. `correlationId` پیوند به شناسه‌ی طرف مقابل است.
+- **حالت‌های داخلی:** لاگ واقعی علاوه بر حالت‌های (DSP) حالت‌هایی مثل `REQUESTING`، `AGREEING`، `VERIFYING` و `FINALIZING` را نشان داد. این‌ها مخصوص (EDC) هستند: پیام در حال ارسال است و هنوز تأیید نشده. نمونه از لاگ ارائه‌دهنده:
+
+```
+DSP: Incoming ContractRequestMessage ...
+ContractNegotiation a9f34335-... is now in state REQUESTED
+ContractNegotiation a9f34335-... is now in state AGREEING
+ContractNegotiation a9f34335-... is now in state AGREED
+DSP: Incoming ContractAgreementVerificationMessage ...
+ContractNegotiation a9f34335-... is now in state VERIFIED
+ContractNegotiation a9f34335-... is now in state FINALIZING
+ContractNegotiation a9f34335-... is now in state FINALIZED
+```
+
+- **نتیجه ناهم‌گام است:** فراخوانی رابط مدیریت فقط یک شناسه برمی‌گرداند. برای دانستن نتیجه باید `GET .../contractnegotiations/{id}` را تکرار کرد (Polling) تا حالت `FINALIZED` یا `TERMINATED` شود، یا در درخواست یک نشانی برای دریافت رویدادها داد (`callbackAddresses`). پرس‌وجوی تکراری فقط حالتِ همان لحظه را می‌بیند: در یک اجرای ما `INITIAL -> REQUESTED -> AGREED -> VERIFIED -> FINALIZED` دیده شد و در اجرای دیگر `INITIAL -> REQUESTING -> REQUESTED -> VERIFIED -> FINALIZED`.
+- **شناسه‌ها:** دو اتصال‌دهنده برای یک مذاکره شناسه‌های متفاوت دارند (`consumerPid` و `providerPid` در (DSP)). (EDC) شناسه‌ی طرف مقابل را در فیلد `correlationId` نگه می‌دارد.
 - **پایشگر سیاست (Policy Monitor):** برای انتقال‌های بی‌پایان، سیاست را دوره‌ای دوباره بررسی می‌کند و اگر دیگر برقرار نباشد انتقال را متوقف می‌کند.
 - **بازنشسته‌کردن توافق (Retiring):** ارائه‌دهنده می‌تواند یک توافق را از اعتبار بیندازد؛ انتقال‌های در جریان آن متوقف می‌شوند.
 
 ### ۳.۸.۶ اجرای واقعی نمونه‌های رسمی
 
-دو اتصال‌دهنده (ارائه‌دهنده و مصرف‌کننده) روی یک ماشین اجرا شدند: نمونه‌های انتقال با (EDC 0.18.1) و نمونه‌ی سیاست با (EDC 1.0.0-RC8). خروجی‌ها در `examples/edc-real-run` است.
+دو اتصال‌دهنده (ارائه‌دهنده و مصرف‌کننده) روی یک ماشین اجرا شدند: نمونه‌های انتقال با (EDC 0.18.1) و رابط مدیریت `v3`، و نمونه‌ی سیاست از نسخه‌ی فعلی مخزن نمونه‌ها با (EDC 1.0.0-RC8) و رابط مدیریت `v4`. خروجی‌ها در `examples/edc-real-run` است. دو هشدار واقعی در لاگ (EDC 0.18.1) وضعیت نسخه‌ها را نشان می‌دهد:
+
+```
+WARNING Management API V3 has been deprecated, please switch to V4 as V3 will be removed in the upcoming versions
+WARNING The EDC Data Plane has been deprecated, the related modules will be removed in future releases,
+        please look into Data Plane Signaling specification and implement your own Data Planes. ...
+```
 
 | | ارائه‌دهنده | مصرف‌کننده |
 |---|---|---|
@@ -499,10 +545,33 @@ region eu -> FINALIZED
 
 نکته‌های این اجرا:
 
-- **شناسه‌ی پیشنهاد:** `MQ==:YXNzZXRJZA==:...` سه بخش (Base64) دارد: شناسه‌ی تعریف قرارداد (`1`)، شناسه‌ی دارایی (`assetId`) و یک شناسه‌ی تصادفی.
-- **(EDR):** مرجع داده‌ی نقطه‌ی پایانی (Endpoint Data Reference) همان نشانی لایه‌ی داده به‌همراه توکن است. توکن یک (JWT) با امضای (RS256) از ارائه‌دهنده برای مصرف‌کننده بود.
+- **نشانی و نسخه‌ی پروتکل:** اتصال‌دهنده‌ها از راه نشانی `http://localhost:19194/protocol/2025-1` با هم حرف زدند. در درخواست‌های رابط مدیریت، نشانی طرف مقابل در `counterPartyAddress` و شناسه‌ی پروتکل در `protocol` می‌آید: `dataspace-protocol-http:2025-1`.
+- **کاتالوگ:** فقط ویژگی‌های عمومی دارایی (`name`، `contenttype`)، پیشنهاد و دو `distribution` دیده شد. `dataAddress` در آن نبود:
+
+```json
+"distribution": [
+  { "@type": "Distribution", "format": "HttpData-PULL",
+    "accessService": { "@type": "DataService", "endpointURL": "http://localhost:19194/protocol/2025-1" } },
+  { "@type": "Distribution", "format": "HttpData-PUSH",
+    "accessService": { "@type": "DataService", "endpointURL": "http://localhost:19194/protocol/2025-1" } } ]
+```
+
+- **شناسه‌ی پیشنهاد:** `MQ==:YXNzZXRJZA==:...` سه بخش (Base64) دارد: شناسه‌ی تعریف قرارداد (`1`)، شناسه‌ی دارایی (`assetId`) و یک شناسه‌ی تصادفی. بخش سوم در دو درخواست کاتالوگِ پشت سر هم فرق داشت (`NjQw...` و `YTg3...`)، پس برای مذاکره باید شناسه‌ی پیشنهاد را از کاتالوگ تازه برداشت.
+- **(EDR):** مرجع داده‌ی نقطه‌ی پایانی (Endpoint Data Reference) همان نشانی لایه‌ی داده به‌همراه توکن است. مصرف‌کننده در انتقال (Pull) آن را هنگام شروع انتقال می‌گیرد. توکن یک (JWT) با امضای (RS256) از ارائه‌دهنده برای مصرف‌کننده بود و لایه‌ی داده آن را در هر درخواست بررسی می‌کند. خروجی واقعی:
+
+```json
+{ "@type": "edc:DataAddress", "endpoint": "http://localhost:19291/public",
+  "authType": "bearer", "authorization": "eyJraWQiOiJwd..." }
+```
 - **لایه‌ی داده:** با توکن `200`، بدون توکن `401`، با توکن اشتباه `403`. با منبع داده‌ی پیش‌فرض نمونه `502` برگشت، چون آن سایت بیرونی از محیط آزمایش در دسترس نبود. با یک سرویس محلی همان جریان `200` داد.
-- **انتقال (Push):** حالت‌ها `INITIAL -> STARTUP_REQUESTED -> STARTED -> COMPLETED`.
+- **انتقال (Push):** مصرف‌کننده در درخواست انتقال نوع انتقال (`transferType`) و مقصد (`dataDestination`) را می‌دهد. لایه‌ی داده‌ی ارائه‌دهنده داده را به آن مقصد فرستاد و انتقال به `COMPLETED` رسید، چون مجموعه‌داده محدود بود. انتقال (Pull) به یک (API) در `STARTED` می‌ماند تا کسی آن را تمام کند. درخواست واقعی:
+
+```json
+{ "@type": "TransferRequestDto", "counterPartyAddress": "http://localhost:19194/protocol/2025-1",
+  "contractId": "f3993f19-...", "protocol": "dataspace-protocol-http:2025-1",
+  "transferType": "HttpData-PUSH",
+  "dataDestination": { "type": "HttpData", "baseUrl": "http://localhost:8765/api/consumer/store" } }
+```
 
 ### ۳.۸.۷ انواع استقرار
 
@@ -513,14 +582,14 @@ region eu -> FINALIZED
 | دامنه‌های مدیریتی (Management Domains) | بخش‌های مختلف سازمان اجزای خود را جدا اداره می‌کنند؛ از بیرون یک کل دیده می‌شود |
 | چندشرکت‌کننده‌ای | یک زمان اجرا میزبان چند زمینه‌ی شرکت‌کننده (Participant Context) با هویت‌های جدا |
 
-**ربط به شغل.** (EDC) محتمل‌ترین پروژه‌ی متن‌بازی است که وظیفه‌ی سوم آگهی به آن اشاره دارد (برداشت من). کار عملی در آن یعنی نوشتن افزونه: تابع سیاست، اتصال به سیستم‌های پشتی، یا یک لایه‌ی داده‌ی تازه. توصیف صادقانه‌ی تجربه‌ی شما: «نمونه‌های رسمی را محلی اجرا کرده‌ام، رابط مدیریت را با (Python) فراخوانده‌ام و پیام‌های (DSP) را در لاگ دنبال کرده‌ام».
+**ربط به شغل.** (EDC) محتمل‌ترین پروژه‌ی متن‌بازی است که وظیفه‌ی سوم آگهی به آن اشاره دارد (برداشت من). کار عملی در آن یعنی نوشتن افزونه: تابع سیاست، اتصال به سیستم‌های پشتی، یا یک لایه‌ی داده‌ی تازه. توصیف صادقانه، به شرطی که خودتان این مراحل را روی سیستم خودتان اجرا کرده باشید: «نمونه‌های رسمی را محلی اجرا کرده‌ام، رابط مدیریت را با (Python) فراخوانده‌ام و پیام‌های (DSP) را در لاگ دنبال کرده‌ام». اگر فقط خروجی‌ها و کدها را خوانده‌اید، همین را بگویید: «خروجی اجرای نمونه‌ها و کد کلاینت را بررسی کرده‌ام».
 
 ## ۳.۹ جریان کامل در یک نگاه
 
 | # | چه کسی | رابط | چه اتفاقی |
 |---|---|---|---|
 | ۱ | الف | مدیریت | ساخت دارایی «موجودی انبار» با نشانی سیستم داخلی |
-| ۲ | الف | مدیریت | ساخت سیاست دسترسی (فقط اعضا) و سیاست قرارداد (فقط اتحادیه‌ی اروپا) |
+| ۲ | الف | مدیریت | ساخت سیاست دسترسی (فقط اعضا) و سیاست قرارداد (منطقه‌ی اتحادیه‌ی اروپا و هدف برنامه‌ریزی تولید) |
 | ۳ | الف | مدیریت | ساخت تعریف قرارداد که این دو سیاست را به دارایی وصل می‌کند |
 | ۴ | ب | (DSP) | درخواست کاتالوگ با توکن هویت؛ الف اعتبارنامه‌های ب را بررسی می‌کند |
 | ۵ | ب | (DSP) | `ContractRequestMessage` برای پیشنهاد انتخاب‌شده |

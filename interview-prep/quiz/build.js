@@ -42,7 +42,7 @@ function questionMd(q, number) {
     "",
     `${md(q.e)}`,
     "",
-    `<sub>Section: ${md(section)} · id ${q.id}${q.ref ? " · Booklet: section " + md(q.ref) : ""}</sub>`,
+    `<sub>Section: ${md(section)} · id ${q.id}${q.ref ? " · Booklet section: " + md(q.ref) : ""}</sub>`,
     "",
     "</details>",
     "",

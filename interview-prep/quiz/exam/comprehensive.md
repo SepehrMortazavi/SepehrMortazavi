@@ -20,7 +20,7 @@ All sections mixed.
 
 Research roles expect you to say how you would measure that something is better.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a22</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a22 · Booklet section: 4.6</sub>
 
 </details>
 
@@ -38,25 +38,25 @@ Research roles expect you to say how you would measure that something is better.
 
 Each participant runs (logically) a participant agent, an STS and a Credential Service.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds28</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds28 · Booklet section: 3.6.3</sub>
 
 </details>
 
 ### 3. What is OpenAPI?
 
 - **A.** A security standard that defines how API keys and tokens are issued and validated
-- **B.** A standard, machine-readable format to describe HTTP APIs (paths, methods, schemas); FastAPI generates it at /docs
+- **B.** A standard, machine-readable format to describe HTTP APIs (paths, methods, schemas); FastAPI generates it at /openapi.json
 - **C.** A public catalogue of free web APIs that anyone can call without registration or API key in advance, sorted by topic
 - **D.** An open-source web framework for Python that is used as a faster alternative to FastAPI
 
 <details>
 <summary>Show answer</summary>
 
-**B.** A standard, machine-readable format to describe HTTP APIs (paths, methods, schemas); FastAPI generates it at /docs
+**B.** A standard, machine-readable format to describe HTTP APIs (paths, methods, schemas); FastAPI generates it at /openapi.json
 
-EDC's Management API is also documented with OpenAPI.
+The page /docs shows the same description as interactive documentation. EDC's Management API is also documented with OpenAPI.
 
-<sub>Section: HTTP, APIs &amp; REST · id h9</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h9 · Booklet section: 2.9</sub>
 
 </details>
 
@@ -74,7 +74,7 @@ EDC's Management API is also documented with OpenAPI.
 
 Example: permission / action 'use' / constraint Region eq EU. Policy types in DSP: Offer and Agreement.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds21</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds21 · Booklet section: 3.7</sub>
 
 </details>
 
@@ -90,9 +90,9 @@ Example: permission / action 'use' / constraint Region eq EU. Policy types in DS
 
 **B.** The consumer connector sends a DSP ContractRequestMessage to the provider's protocol endpoint and both connectors run the negotiation state machine
 
-Management API objects are EDC-internal commands; DSP messages are the interoperable protocol. Logs showed 'DSP: Incoming ContractRequestMessage'.
+Management API objects are EDC-internal commands; DSP messages are the interoperable protocol. The provider's log showed 'DSP: Incoming ContractRequestMessage'.
 
-<sub>Section: EDC in Practice · id e4</sub>
+<sub>Section: EDC in Practice · id e4 · Booklet section: 3.8.2, 3.8.5</sub>
 
 </details>
 
@@ -110,7 +110,7 @@ Management API objects are EDC-internal commands; DSP messages are the interoper
 
 Hence containers are smaller and start faster.
 
-<sub>Section: Engineering, Research &amp; the Case · id g7</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g7 · Booklet section: 6.3</sub>
 
 </details>
 
@@ -128,7 +128,7 @@ Hence containers are smaller and start faster.
 
 Pattern 1 versus pattern 2 of AI Spaces.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f10</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f10 · Booklet section: 5.1</sub>
 
 </details>
 
@@ -146,7 +146,7 @@ Pattern 1 versus pattern 2 of AI Spaces.
 
 The initial POST returns 201 with state REQUESTED; agreement, events and termination arrive later at /:callback/negotiations/:consumerPid/…
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds9</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds9 · Booklet section: 3.5.4</sub>
 
 </details>
 
@@ -162,9 +162,9 @@ The initial POST returns 201 with state REQUESTED; agreement, events and termina
 
 **C.** An identifier such as did:web:company.example that resolves to a DID document containing public keys and service endpoints
 
-DCP requires the participant ID to be a DID. The DID document also lists the participant's Credential Service endpoint.
+In DCP the iss and sub claims of the self-issued ID token are the participant's DID. The DID document also lists the participant's Credential Service endpoint.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds20</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds20 · Booklet section: 3.6.1</sub>
 
 </details>
 
@@ -180,9 +180,9 @@ DCP requires the participant ID to be a DID. The DID document also lists the par
 
 **C.** Automated delivery adjustment in (pharmaceutical) supply chains, new product development, healthcare, and next-generation smart buildings
 
-Section 1 of the paper, 1.1 to 1.4.
+Sections 1.1 to 1.4 of the paper.
 
-<sub>Section: The Role &amp; Research · id c12</sub>
+<sub>Section: The Role &amp; Research · id c12 · Booklet section: 5.1</sub>
 
 </details>
 
@@ -200,7 +200,7 @@ Section 1 of the paper, 1.1 to 1.4.
 
 Other axes: cross-silo (few stable organizations) vs. cross-device (many devices), and central coordinator vs. decentralized.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f4</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f4 · Booklet section: 5.2</sub>
 
 </details>
 
@@ -218,7 +218,7 @@ Other axes: cross-silo (few stable organizations) vs. cross-device (many devices
 
 Saying this honestly in an interview shows you understand the origin of the term.
 
-<sub>Section: HTTP, APIs &amp; REST · id h11</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h11 · Booklet section: 2.10</sub>
 
 </details>
 
@@ -234,9 +234,9 @@ Saying this honestly in an interview shows you understand the origin of the term
 
 **D.** v3 logs a deprecation notice; v4 is the current version
 
-The transfer samples we ran used /management/v3 with EDC 0.18.1; the current samples use /management/v4.
+The transfer samples we ran used /management/v3 with EDC 0.18.1 and logged a deprecation warning; the policy sample from the current repository used v4 with EDC 1.0.0-RC8.
 
-<sub>Section: EDC in Practice · id e15</sub>
+<sub>Section: EDC in Practice · id e15 · Booklet section: 3.8.2, 3.8.6</sub>
 
 </details>
 
@@ -254,7 +254,7 @@ The transfer samples we ran used /management/v3 with EDC 0.18.1; the current sam
 
 Format, meaning, order — including what happens on delay, loss or duplication.
 
-<sub>Section: Networks &amp; Protocols · id n1</sub>
+<sub>Section: Networks &amp; Protocols · id n1 · Booklet section: 2.2</sub>
 
 </details>
 
@@ -272,7 +272,7 @@ Format, meaning, order — including what happens on delay, loss or duplication.
 
 Per the project page the model reverts to the state before that participant joined and is retrained from there. Shown at Hannover Messe 2026.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f7</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f7 · Booklet section: 5.2</sub>
 
 </details>
 
@@ -290,7 +290,7 @@ Per the project page the model reverts to the state before that participant join
 
 The serviceEndpoint is the base URL of the Credential Service.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds27</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds27 · Booklet section: 3.6.3</sub>
 
 </details>
 
@@ -308,7 +308,7 @@ The serviceEndpoint is the base URL of the Credential Service.
 
 Without interoperability at this layer, the network effects of AI Spaces cannot be realized.
 
-<sub>Section: The Role &amp; Research · id c14</sub>
+<sub>Section: The Role &amp; Research · id c14 · Booklet section: 5.5.2</sub>
 
 </details>
 
@@ -326,7 +326,7 @@ Without interoperability at this layer, the network effects of AI Spaces cannot 
 
 Use it selectively; core attributes still belong in typed columns with constraints.
 
-<sub>Section: Data Models in Practice · id s5</sub>
+<sub>Section: Data Models in Practice · id s5 · Booklet section: 1.5.1</sub>
 
 </details>
 
@@ -344,7 +344,7 @@ Use it selectively; core attributes still belong in typed columns with constrain
 
 Without TLS both strings were readable in plain text. With TLS 1.3 (AES-256-GCM) nothing was readable.
 
-<sub>Section: Networks &amp; Protocols · id n13</sub>
+<sub>Section: Networks &amp; Protocols · id n13 · Booklet section: 2.6.2</sub>
 
 </details>
 
@@ -360,9 +360,9 @@ Without TLS both strings were readable in plain text. With TLS 1.3 (AES-256-GCM)
 
 **D.** CHECK (age &gt;= 18)
 
-BIGINT, TIMESTAMPTZ and JSONB are data types. Constraints: NOT NULL, UNIQUE, CHECK, PRIMARY KEY, FOREIGN KEY (and DEFAULT in PostgreSQL's grammar).
+NUMERIC(12,2), TIMESTAMPTZ and VARCHAR(200) are data types. Constraints: NOT NULL, UNIQUE, CHECK, PRIMARY KEY, FOREIGN KEY (and DEFAULT in PostgreSQL's grammar).
 
-<sub>Section: Data Models in Practice · id s9</sub>
+<sub>Section: Data Models in Practice · id s9 · Booklet section: 1.5.3, 1.5.1</sub>
 
 </details>
 
@@ -380,7 +380,7 @@ BIGINT, TIMESTAMPTZ and JSONB are data types. Constraints: NOT NULL, UNIQUE, CHE
 
 Metadata = data about data. In data spaces, the DCAT catalog is essentially metadata.
 
-<sub>Section: Data Models in Practice · id s16</sub>
+<sub>Section: Data Models in Practice · id s16 · Booklet section: 1.3, 1.5</sub>
 
 </details>
 
@@ -398,7 +398,7 @@ Metadata = data about data. In data spaces, the DCAT catalog is essentially meta
 
 The error said the left operand was not bound to any scopes and not bound to any functions.
 
-<sub>Section: Engineering, Research &amp; the Case · id g16</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g16 · Booklet section: 7.2 step 5, 3.8.4</sub>
 
 </details>
 
@@ -416,7 +416,7 @@ The error said the left operand was not bound to any scopes and not bound to any
 
 Management Summary of the paper: collaborative model development, inter-organizational model inference, autonomous agent collaboration.
 
-<sub>Section: The Role &amp; Research · id c6</sub>
+<sub>Section: The Role &amp; Research · id c6 · Booklet section: 5.1</sub>
 
 </details>
 
@@ -434,7 +434,7 @@ Management Summary of the paper: collaborative model development, inter-organiza
 
 Common design: surrogate primary key + UNIQUE constraint on the business key.
 
-<sub>Section: Data Models in Practice · id s10</sub>
+<sub>Section: Data Models in Practice · id s10 · Booklet section: 1.5.2</sub>
 
 </details>
 
@@ -452,7 +452,7 @@ Common design: surrogate primary key + UNIQUE constraint on the business key.
 
 [S] SYN, [S.] SYN-ACK, [.] ACK, [P.] data push, [F.] FIN.
 
-<sub>Section: Networks &amp; Protocols · id n16</sub>
+<sub>Section: Networks &amp; Protocols · id n16 · Booklet section: 2.4</sub>
 
 </details>
 
@@ -468,9 +468,9 @@ Common design: surrogate primary key + UNIQUE constraint on the business key.
 
 **A.** Failed or rolled-back inserts still consume sequence values, so never assume IDs are consecutive
 
-In our test the failed inserts consumed values: the next customer got id 4, not 2.
+In our test two failed inserts consumed the values 2 and 3: the next customer got id 4, not 2.
 
-<sub>Section: Data Models in Practice · id s15</sub>
+<sub>Section: Data Models in Practice · id s15 · Booklet section: 1.5.3</sub>
 
 </details>
 
@@ -488,7 +488,7 @@ In our test the failed inserts consumed values: the next customer got id 4, not 
 
 The host enforces security policies and user consent.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a13</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a13 · Booklet section: 4.5</sub>
 
 </details>
 
@@ -506,7 +506,7 @@ The host enforces security policies and user consent.
 
 PUT is idempotent by definition; PATCH is not guaranteed to be.
 
-<sub>Section: HTTP, APIs &amp; REST · id h17</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h17 · Booklet section: 2.8</sub>
 
 </details>
 
@@ -524,7 +524,7 @@ PUT is idempotent by definition; PATCH is not guaranteed to be.
 
 Data spaces build heavily on both: organizational identity (DCP) and usage rights (policies).
 
-<sub>Section: HTTP, APIs &amp; REST · id h14</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h14 · Booklet section: 2.11</sub>
 
 </details>
 
@@ -542,7 +542,7 @@ Data spaces build heavily on both: organizational identity (DCP) and usage right
 
 A data model describes structure: types, relations, constraints, metadata. Endpoints describe how it is accessed and are usually documented together with it in OpenAPI.
 
-<sub>Section: Data Models in Practice · id s1</sub>
+<sub>Section: Data Models in Practice · id s1 · Booklet section: 1.5, 2.9</sub>
 
 </details>
 
@@ -560,7 +560,7 @@ A data model describes structure: types, relations, constraints, metadata. Endpo
 
 Mitigations: grounding in retrieved sources, citations, instructions to say 'I don't know', verification by tools.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a4</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a4 · Booklet section: 4.2, 4.6</sub>
 
 </details>
 
@@ -578,7 +578,7 @@ Mitigations: grounding in retrieved sources, citations, instructions to say 'I d
 
 A typical paper follows the same order: problem, related work, requirements, design, implementation, evaluation, limitations.
 
-<sub>Section: Engineering, Research &amp; the Case · id g13</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g13 · Booklet section: 6.8, 7.2 step 9</sub>
 
 </details>
 
@@ -596,7 +596,7 @@ A typical paper follows the same order: problem, related work, requirements, des
 
 Real output: endpoint http://localhost:19291/public, authType bearer, authorization eyJ… (a JWT).
 
-<sub>Section: EDC in Practice · id e8</sub>
+<sub>Section: EDC in Practice · id e8 · Booklet section: 3.8.6</sub>
 
 </details>
 
@@ -614,7 +614,7 @@ Real output: endpoint http://localhost:19291/public, authType bearer, authorizat
 
 The second group is IETF, the third industrial and messaging technology, the fourth Eclipse specifications and software.
 
-<sub>Section: Engineering, Research &amp; the Case · id g14</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g14 · Booklet section: 6.7</sub>
 
 </details>
 
@@ -632,7 +632,7 @@ The second group is IETF, the third industrial and messaging technology, the fou
 
 C: ContractRequestMessage, P: ContractAgreementMessage, C: ContractAgreementVerificationMessage, P: ContractNegotiationEventMessage(FINALIZED). Our trace showed exactly this.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds6</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds6 · Booklet section: 3.5.2</sub>
 
 </details>
 
@@ -650,7 +650,7 @@ C: ContractRequestMessage, P: ContractAgreementMessage, C: ContractAgreementVeri
 
 In our capture: 127.0.0.1 (IP), port 8000 (server) and 60514 (client ephemeral port).
 
-<sub>Section: Networks &amp; Protocols · id n4</sub>
+<sub>Section: Networks &amp; Protocols · id n4 · Booklet section: 2.3, 2.4</sub>
 
 </details>
 
@@ -668,7 +668,7 @@ In our capture: 127.0.0.1 (IP), port 8000 (server) and 60514 (client ephemeral p
 
 JSON-LD = JSON + Linked Data. The Dataspace Protocol uses it for its messages.
 
-<sub>Section: Data, Information &amp; Models · id d11</sub>
+<sub>Section: Data, Information &amp; Models · id d11 · Booklet section: 1.7</sub>
 
 </details>
 
@@ -686,7 +686,7 @@ JSON-LD = JSON + Linked Data. The Dataspace Protocol uses it for its messages.
 
 Encryption protects the channel, not what the counterpart learns from the messages it legitimately receives.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f15</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f15 · Booklet section: 5.4</sub>
 
 </details>
 
@@ -704,7 +704,7 @@ Encryption protects the channel, not what the counterpart learns from the messag
 
 Data becomes information when context (what, where, when) gives it meaning.
 
-<sub>Section: Data, Information &amp; Models · id d2</sub>
+<sub>Section: Data, Information &amp; Models · id d2 · Booklet section: 1.2</sub>
 
 </details>
 
@@ -722,7 +722,7 @@ Data becomes information when context (what, where, when) gives it meaning.
 
 The docs: not a true type; add PRIMARY KEY or UNIQUE to prevent duplicates. We inserted id=1 twice into a SERIAL column without error.
 
-<sub>Section: Data Models in Practice · id s8</sub>
+<sub>Section: Data Models in Practice · id s8 · Booklet section: 1.5.3</sub>
 
 </details>
 
@@ -738,9 +738,9 @@ The docs: not a true type; add PRIMARY KEY or UNIQUE to prevent duplicates. We i
 
 **A.** Logs, metrics and traces
 
-OpenTelemetry is the common standard for collecting them. In our EDC run the connector log was the only way to see internal states.
+OpenTelemetry is the common standard for collecting them. In our EDC run the connector log was the most complete source for the intermediate states of a negotiation.
 
-<sub>Section: Engineering, Research &amp; the Case · id g10</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g10 · Booklet section: 6.5</sub>
 
 </details>
 
@@ -758,7 +758,7 @@ OpenTelemetry is the common standard for collecting them. In our EDC run the con
 
 DNS resolves the host name to an IP address before the TCP connection starts (TCP 53 is used for large responses).
 
-<sub>Section: Networks &amp; Protocols · id n8</sub>
+<sub>Section: Networks &amp; Protocols · id n8 · Booklet section: 2.5</sub>
 
 </details>
 
@@ -776,7 +776,7 @@ DNS resolves the host name to an IP address before the TCP connection starts (TC
 
 DSP versions up to 2024-1 were published by IDSA and then contributed to Eclipse. DCAT, ODRL, DIDs and Verifiable Credentials are W3C standards that these build on.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds26</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds26 · Booklet section: 3.5, 6.7</sub>
 
 </details>
 
@@ -794,7 +794,7 @@ DSP versions up to 2024-1 were published by IDSA and then contributed to Eclipse
 
 Repeating PUT 'set quantity to 42' ten times gives the same result. POST creates something new every time.
 
-<sub>Section: HTTP, APIs &amp; REST · id h2</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h2 · Booklet section: 2.8</sub>
 
 </details>
 
@@ -812,7 +812,7 @@ Repeating PUT 'set quantity to 42' ten times gives the same result. POST creates
 
 The first three steps happen offline (indexing); the rest per question.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a18</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a18 · Booklet section: 4.6</sub>
 
 </details>
 
@@ -830,7 +830,7 @@ The first three steps happen offline (indexing); the rest per question.
 
 Training time versus inference time. Federated RAG belongs to the second pattern.
 
-<sub>Section: The Role &amp; Research · id c17</sub>
+<sub>Section: The Role &amp; Research · id c17 · Booklet section: 5.1</sub>
 
 </details>
 
@@ -848,7 +848,7 @@ Training time versus inference time. Federated RAG belongs to the second pattern
 
 2xx success, 3xx redirection, 4xx client error, 5xx server error.
 
-<sub>Section: HTTP, APIs &amp; REST · id h7</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h7 · Booklet section: 2.8</sub>
 
 </details>
 
@@ -866,7 +866,7 @@ Training time versus inference time. Federated RAG belongs to the second pattern
 
 A TCP connection is identified by source IP, source port, destination IP and destination port.
 
-<sub>Section: Networks &amp; Protocols · id n19</sub>
+<sub>Section: Networks &amp; Protocols · id n19 · Booklet section: 2.4</sub>
 
 </details>
 
@@ -884,7 +884,7 @@ A TCP connection is identified by source IP, source port, destination IP and des
 
 DSP messages such as ContractRequestMessage travel as HTTPS request bodies.
 
-<sub>Section: Networks &amp; Protocols · id n17</sub>
+<sub>Section: Networks &amp; Protocols · id n17 · Booklet section: 2.2, 3.5</sub>
 
 </details>
 
@@ -902,7 +902,7 @@ DSP messages such as ContractRequestMessage travel as HTTPS request bodies.
 
 Together with exp and jti this prevents replay. In our test a token reused a second time was rejected.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds29</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds29 · Booklet section: 3.6.3</sub>
 
 </details>
 
@@ -920,7 +920,7 @@ Together with exp and jti this prevents replay. In our test a token reused a sec
 
 Data owners decide per request. A federated system has to work with partial answers.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f12</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f12 · Booklet section: 5.3</sub>
 
 </details>
 
@@ -938,7 +938,7 @@ Data owners decide per request. A federated system has to work with partial answ
 
 Access control (before release) is technically enforceable by the provider. Usage control (after release) is the hard, open problem — the topic of policy-enforcement research in dataspaces.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds22</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds22 · Booklet section: 3.7</sub>
 
 </details>
 
@@ -956,7 +956,7 @@ Access control (before release) is technically enforceable by the provider. Usag
 
 It answers the third constraint: trial and error in live operations is not acceptable.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f16</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f16 · Booklet section: 5.4</sub>
 
 </details>
 
@@ -974,7 +974,7 @@ It answers the third constraint: trial and error in live operations is not accep
 
 ClientHello / ServerHello + Certificate + CertificateVerify + Finished. TCP still runs underneath.
 
-<sub>Section: Networks &amp; Protocols · id n9</sub>
+<sub>Section: Networks &amp; Protocols · id n9 · Booklet section: 2.6.2</sub>
 
 </details>
 
@@ -990,9 +990,9 @@ ClientHello / ServerHello + Certificate + CertificateVerify + Finished. TCP stil
 
 **B.** target (the dataset), assigner, assignee and timestamp, plus the agreed rules
 
-Our agreement: target inventory-api, assigner supplier-a, assignee carmaker-b.
+Our agreement: target inventory-api, assigner did:web:supplier-a.example, assignee did:web:carmaker-b.example.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds31</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds31 · Booklet section: 3.5.2</sub>
 
 </details>
 
@@ -1008,9 +1008,9 @@ Our agreement: target inventory-api, assigner supplier-a, assignee carmaker-b.
 
 **C.** It is a JWT signed by the provider with an asymmetric key and issued for this consumer; the provider's data plane verifies it on every request
 
-The token is bound to the transfer; when the transfer ends it stops working.
+A wrong token got 403 in our run. In the simulation a pull after the provider had terminated the transfer got 403 as well.
 
-<sub>Section: EDC in Practice · id e9</sub>
+<sub>Section: EDC in Practice · id e9 · Booklet section: 3.8.6, 2.11</sub>
 
 </details>
 
@@ -1028,7 +1028,7 @@ The token is bound to the transfer; when the transfer ends it stops working.
 
 Resilience patterns: timeout, retry with increasing delay, circuit breaker.
 
-<sub>Section: Engineering, Research &amp; the Case · id g4</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g4 · Booklet section: 6.1, 2.8</sub>
 
 </details>
 
@@ -1046,7 +1046,7 @@ Resilience patterns: timeout, retry with increasing delay, circuit breaker.
 
 A teaching example of minimal disclosure. It is not the algorithm of the paper or of Fujitsu.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f24</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f24 · Booklet section: 5.4</sub>
 
 </details>
 
@@ -1064,7 +1064,7 @@ A teaching example of minimal disclosure. It is not the algorithm of the paper o
 
 A composite key uses several columns together as the unique identifier.
 
-<sub>Section: Data Models in Practice · id s13</sub>
+<sub>Section: Data Models in Practice · id s13 · Booklet section: 1.5.2</sub>
 
 </details>
 
@@ -1082,7 +1082,7 @@ A composite key uses several columns together as the unique identifier.
 
 DSP defines REQUESTED, OFFERED, ACCEPTED, AGREED, VERIFIED, FINALIZED, TERMINATED.
 
-<sub>Section: EDC in Practice · id e6</sub>
+<sub>Section: EDC in Practice · id e6 · Booklet section: 3.8.5</sub>
 
 </details>
 
@@ -1100,7 +1100,7 @@ DSP defines REQUESTED, OFFERED, ACCEPTED, AGREED, VERIFIED, FINALIZED, TERMINATE
 
 A suspended transfer can be started again. COMPLETED and TERMINATED are terminal.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds10</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds10 · Booklet section: 3.5.3</sub>
 
 </details>
 
@@ -1118,7 +1118,7 @@ A suspended transfer can be started again. COMPLETED and TERMINATED are terminal
 
 With region 'eu' the same request reached FINALIZED.
 
-<sub>Section: EDC in Practice · id e12</sub>
+<sub>Section: EDC in Practice · id e12 · Booklet section: 3.8.4</sub>
 
 </details>
 
@@ -1136,7 +1136,7 @@ With region 'eu' the same request reached FINALIZED.
 
 The spec: 'This specification does not cover the data transfer as such.' Wire protocols can be HTTP, S3, Kafka, etc.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds5</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds5 · Booklet section: 3.5.4</sub>
 
 </details>
 
@@ -1154,7 +1154,7 @@ The spec: 'This specification does not cover the data transfer as such.' Wire pr
 
 In code: while True → messages.create → if stop_reason == 'end_turn': break → run tools → append tool_result.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a7</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a7 · Booklet section: 4.4</sub>
 
 </details>
 
@@ -1172,7 +1172,7 @@ In code: while True → messages.create → if stop_reason == 'end_turn': break 
 
 For this booklet only single functional runs were made, not a statistical evaluation.
 
-<sub>Section: Engineering, Research &amp; the Case · id g6</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g6 · Booklet section: 6.2, 7.2 step 6</sub>
 
 </details>
 
@@ -1188,9 +1188,9 @@ For this booklet only single functional runs were made, not a statistical evalua
 
 **A.** Each agent keeps its constraints and objectives internal; a system-level decision emerges from exchanging only minimal information
 
-In the pharmaceutical use case shipper and carrier agents exchanged only proposal satisfaction and acceptance status.
+In the pharmaceutical use case shipper and carrier agents exchanged only minimal information, such as proposal satisfaction and acceptance status.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f17</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f17 · Booklet section: 5.4</sub>
 
 </details>
 
@@ -1208,7 +1208,7 @@ In the pharmaceutical use case shipper and carrier agents exchanged only proposa
 
 In the Messages API: the response has stop_reason 'tool_use' with tool_use blocks; the app sends back tool_result blocks with matching tool_use_id.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a5</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a5 · Booklet section: 4.3</sub>
 
 </details>
 
@@ -1226,7 +1226,7 @@ In the Messages API: the response has stop_reason 'tool_use' with tool_use block
 
 Anything outside the context window does not exist for the model in that request.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a2</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a2 · Booklet section: 4.2</sub>
 
 </details>
 
@@ -1244,7 +1244,7 @@ Anything outside the context window does not exist for the model in that request
 
 HTTP/1.1 and HTTP/2 use TCP; HTTP/3 uses QUIC, which runs over UDP.
 
-<sub>Section: Networks &amp; Protocols · id n14</sub>
+<sub>Section: Networks &amp; Protocols · id n14 · Booklet section: 2.4, 2.8</sub>
 
 </details>
 
@@ -1262,7 +1262,7 @@ HTTP/1.1 and HTTP/2 use TCP; HTTP/3 uses QUIC, which runs over UDP.
 
 Data is the base; adding context gives information; understanding and applying it gives knowledge, then wisdom.
 
-<sub>Section: Data, Information &amp; Models · id d3</sub>
+<sub>Section: Data, Information &amp; Models · id d3 · Booklet section: 1.2</sub>
 
 </details>
 
@@ -1280,7 +1280,7 @@ Data is the base; adding context gives information; understanding and applying i
 
 Without a function for an operand the engine cannot enforce that constraint. Our Python POLICY_FUNCTIONS table mirrors this idea.
 
-<sub>Section: EDC in Practice · id e14</sub>
+<sub>Section: EDC in Practice · id e14 · Booklet section: 3.8.4</sub>
 
 </details>
 
@@ -1298,7 +1298,7 @@ Without a function for an operand the engine cannot enforce that constraint. Our
 
 "KI-Technologien &amp; Softwarearchitektur: Du beschäftigst Dich mit aktuellen Technologien rund um KI-Agenten und entwickelst technische Konzepte, Informationsmodelle, Architekturen ..."
 
-<sub>Section: The Role &amp; Research · id c2</sub>
+<sub>Section: The Role &amp; Research · id c2 · Booklet section: 0.1, Appendix B</sub>
 
 </details>
 
@@ -1316,7 +1316,7 @@ Without a function for an operand the engine cannot enforce that constraint. Our
 
 The same reasoning applies to both systems, which makes the thesis a good bridge in an interview.
 
-<sub>Section: Engineering, Research &amp; the Case · id g2</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g2 · Booklet section: 6.1, 3.8.1</sub>
 
 </details>
 
@@ -1334,7 +1334,7 @@ The same reasoning applies to both systems, which makes the thesis a good bridge
 
 The first reduces remote queries; the second is needed because every provider indexes its data differently.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f22</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f22 · Booklet section: 5.6, 5.3</sub>
 
 </details>
 
@@ -1350,9 +1350,9 @@ The first reduces remote queries; the second is needed because every provider in
 
 **B.** Python and/or Java
 
-The ad says: "Erfahrung mit einer oder mehreren Programmiersprachen, insbesondere Python und/oder Java". Python alone can be enough.
+The ad says: "Gute Kenntnisse in der Softwareentwicklung und Erfahrung mit einer oder mehreren Programmiersprachen, insbesondere Python und/oder Java". Python alone can be enough.
 
-<sub>Section: The Role &amp; Research · id c1</sub>
+<sub>Section: The Role &amp; Research · id c1 · Booklet section: 0.1</sub>
 
 </details>
 
@@ -1370,7 +1370,7 @@ The ad says: "Erfahrung mit einer oder mehreren Programmiersprachen, insbesonder
 
 Our API and the DSP endpoints (/negotiations/request, /transfers/request) answered 201.
 
-<sub>Section: HTTP, APIs &amp; REST · id h19</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h19 · Booklet section: 2.8, 3.5.4</sub>
 
 </details>
 
@@ -1388,7 +1388,7 @@ Our API and the DSP endpoints (/negotiations/request, /transfers/request) answer
 
 Section 7.1. Each constraint is answered by one technology of section 7.2.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f13</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f13 · Booklet section: 5.4</sub>
 
 </details>
 
@@ -1404,9 +1404,9 @@ Section 7.1. Each constraint is answered by one technology of section 7.2.
 
 **B.** An environment enabling trusted data sharing between parties, based on an agreed governance framework, policies, semantic models, standardized protocols and services
 
-EDC's documentation adds: there is no 'dataspace software'; at its most basic a dataspace is a context between two participants. Data stays with its owner.
+EDC's documentation adds: there is no 'dataspace software'; a dataspace is a context between one or more participants that share data. Data stays with its owner.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds2</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds2 · Booklet section: 3.3</sub>
 
 </details>
 
@@ -1424,7 +1424,7 @@ EDC's documentation adds: there is no 'dataspace software'; at its most basic a 
 
 One meaning, many implementations. That is why organizations can keep different databases yet agree on one shared information model.
 
-<sub>Section: Data, Information &amp; Models · id d6</sub>
+<sub>Section: Data, Information &amp; Models · id d6 · Booklet section: 1.4, 1.5</sub>
 
 </details>
 
@@ -1442,7 +1442,7 @@ One meaning, many implementations. That is why organizations can keep different 
 
 Rule of thumb: use the simplest thing that works; agents trade predictability for flexibility.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a8</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a8 · Booklet section: 4.4</sub>
 
 </details>
 
@@ -1460,7 +1460,7 @@ Rule of thumb: use the simplest thing that works; agents trade predictability fo
 
 The paper: incentive design, technology standardization (agent protocols, semantics, policy languages, identity), quality management centred on the AI BOM.
 
-<sub>Section: The Role &amp; Research · id c7</sub>
+<sub>Section: The Role &amp; Research · id c7 · Booklet section: 5.5</sub>
 
 </details>
 
@@ -1478,7 +1478,7 @@ The paper: incentive design, technology standardization (agent protocols, semant
 
 MCP has no notion of contract negotiation, usage policies or organizational credentials. DSP has no notion of models or tools.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a28</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a28 · Booklet section: 4.5, 4.7</sub>
 
 </details>
 
@@ -1496,7 +1496,7 @@ MCP has no notion of contract negotiation, usage policies or organizational cred
 
 The URL names the resource (noun); the HTTP method is the verb.
 
-<sub>Section: HTTP, APIs &amp; REST · id h12</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h12 · Booklet section: 2.10</sub>
 
 </details>
 
@@ -1514,7 +1514,7 @@ The URL names the resource (noun); the HTTP method is the verb.
 
 "… Abteilung »Industrial Data Systems«, in der wir an wegweisenden Technologien für souveräne Datensysteme und die intelligente Vernetzung von Unternehmen forschen."
 
-<sub>Section: The Role &amp; Research · id c16</sub>
+<sub>Section: The Role &amp; Research · id c16 · Booklet section: 0.1</sub>
 
 </details>
 
@@ -1532,7 +1532,7 @@ The URL names the resource (noun); the HTTP method is the verb.
 
 No central identity provider is needed, which removes a single point of failure.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds33</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds33 · Booklet section: 3.6.3</sub>
 
 </details>
 
@@ -1550,7 +1550,7 @@ No central identity provider is needed, which removes a single point of failure.
 
 The AI Spaces paper stresses investment in reference implementations and early engagement in standardization.
 
-<sub>Section: Engineering, Research &amp; the Case · id g12</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g12 · Booklet section: 6.7</sub>
 
 </details>
 
@@ -1568,7 +1568,7 @@ The AI Spaces paper stresses investment in reference implementations and early e
 
 Supply chain is pattern 3, new product development patterns 1 and 3, smart buildings patterns 2 and 3.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f23</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f23 · Booklet section: 5.1, 5.3</sub>
 
 </details>
 
@@ -1586,7 +1586,7 @@ Supply chain is pattern 3, new product development patterns 1 and 3, smart build
 
 The id is generated by the model side ("toolu_...") and must be echoed back unchanged.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a26</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a26 · Booklet section: 4.3</sub>
 
 </details>
 
@@ -1604,7 +1604,7 @@ The id is generated by the model side ("toolu_...") and must be echoed back unch
 
 Finite vs. non-finite is a separate property: a file ends, a stream or API access continues until one side terminates.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds12</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds12 · Booklet section: 3.5.3</sub>
 
 </details>
 
@@ -1622,7 +1622,7 @@ Finite vs. non-finite is a separate property: a file ends, a stream or API acces
 
 The paper: supply-chain-wide solutions "through proposal–response exchanges without disclosing sensitive information such as detailed costs or constraints", protected by a Secure Inter-Agent Gateway.
 
-<sub>Section: The Role &amp; Research · id c10</sub>
+<sub>Section: The Role &amp; Research · id c10 · Booklet section: 5.4</sub>
 
 </details>
 
@@ -1640,7 +1640,7 @@ The paper: supply-chain-wide solutions "through proposal–response exchanges wi
 
 The data plane acts as a proxy to the backend named in the asset's dataAddress. With a reachable local backend the same flow returned 200.
 
-<sub>Section: EDC in Practice · id e11</sub>
+<sub>Section: EDC in Practice · id e11 · Booklet section: 3.8.6</sub>
 
 </details>
 
@@ -1656,9 +1656,9 @@ The data plane acts as a proxy to the backend named in the asset's dataAddress. 
 
 **B.** So that a fact which falls on a chunk boundary is still complete in at least one chunk
 
-Our chunks had 28 words with 8 words overlap; even so one sentence was cut, which the model noticed.
+Our chunks had 28 words with 8 words overlap. The complete sentence was in the second chunk, but with k = 2 that chunk was not retrieved.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a31</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a31 · Booklet section: 4.6</sub>
 
 </details>
 
@@ -1676,7 +1676,7 @@ Our chunks had 28 words with 8 words overlap; even so one sentence was cut, whic
 
 Other documentation tools: arc42 (document template), the C4 model (four diagram levels) and UML.
 
-<sub>Section: Engineering, Research &amp; the Case · id g3</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g3 · Booklet section: 6.1</sub>
 
 </details>
 
@@ -1694,7 +1694,7 @@ Other documentation tools: arc42 (document template), the C4 model (four diagram
 
 HTTP (application) over TCP (transport) over IP (internet) over Ethernet/Wi-Fi (link).
 
-<sub>Section: Networks &amp; Protocols · id n2</sub>
+<sub>Section: Networks &amp; Protocols · id n2 · Booklet section: 2.3</sub>
 
 </details>
 
@@ -1710,9 +1710,9 @@ HTTP (application) over TCP (transport) over IP (internet) over Ethernet/Wi-Fi (
 
 **B.** Re-checking policies during long-running (non-finite) transfers and stopping them when the policy is no longer satisfied
 
-Example: a stream runs for months; when the agreement expires or the partner status is lost, the transfer is terminated. Our data plane re-checked the agreement on every access.
+Example: a stream runs for months; when the agreement expires or the partner status is lost, the transfer is terminated. In our simulation the data plane re-checked the transfer state on every access.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds25</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds25 · Booklet section: 3.8.5</sub>
 
 </details>
 
@@ -1730,7 +1730,7 @@ Example: a stream runs for months; when the agreement expires or the partner sta
 
 Authors: three from Fraunhofer ISST, two from Fujitsu, one from the University of Tokyo. It is a concept/research whitepaper.
 
-<sub>Section: The Role &amp; Research · id c9</sub>
+<sub>Section: The Role &amp; Research · id c9 · Booklet section: 5 (introduction)</sub>
 
 </details>
 
@@ -1748,7 +1748,7 @@ Authors: three from Fraunhofer ISST, two from Fujitsu, one from the University o
 
 Plus a version metadata endpoint at /.well-known/dspace-version.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds4</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds4 · Booklet section: 3.5</sub>
 
 </details>
 
@@ -1766,7 +1766,7 @@ Plus a version metadata endpoint at /.well-known/dspace-version.
 
 In our run the buyer role never received the quality report, and the model answered 'I don't know'. Whatever is in the context can leak.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a21</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a21 · Booklet section: 4.6</sub>
 
 </details>
 
@@ -1784,7 +1784,7 @@ In our run the buyer role never received the quality report, and the model answe
 
 HTTP → TLS record → TCP segment → IP packet → Ethernet frame. The receiver removes them in reverse (decapsulation).
 
-<sub>Section: Networks &amp; Protocols · id n11</sub>
+<sub>Section: Networks &amp; Protocols · id n11 · Booklet section: 2.3</sub>
 
 </details>
 
@@ -1802,7 +1802,7 @@ HTTP → TLS record → TCP segment → IP packet → Ethernet frame. The receiv
 
 The guardrails are meant to prevent unintended disclosure and manipulation by malicious agents.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f14</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f14 · Booklet section: 5.4</sub>
 
 </details>
 
@@ -1818,9 +1818,9 @@ The guardrails are meant to prevent unintended disclosure and manipulation by ma
 
 **C.** Chunking: the fact was split at a chunk boundary and only the first chunk was retrieved
 
-Chunk size and overlap are real design parameters; bad boundaries lose information.
+Chunk size, overlap and k interact: the chunk with the complete sentence ranked third (0.237) and k was 2.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a20</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a20 · Booklet section: 4.6</sub>
 
 </details>
 
@@ -1828,17 +1828,17 @@ Chunk size and overlap are real design parameters; bad boundaries lose informati
 
 - **A.** That the server controls the private key belonging to the certificate it presented
 - **B.** That third parties on the network cannot read the content of the exchange
-- **C.** Which organization the peer is, what role it has and what it may do with the data
+- **C.** What role the peer has in a data space and what it is allowed to do with the data
 - **D.** That the data has not been modified on its way between client and server
 
 <details>
 <summary>Show answer</summary>
 
-**C.** Which organization the peer is, what role it has and what it may do with the data
+**C.** What role the peer has in a data space and what it is allowed to do with the data
 
-TLS proves control of a domain's certificate. Organizational identity and usage rights need e.g. DCP/Verifiable Credentials and ODRL policies.
+TLS proves control of the private key for a domain's certificate (OV and EV certificates also carry a validated organization name). Role and usage rights need e.g. DCP/Verifiable Credentials and ODRL policies.
 
-<sub>Section: Networks &amp; Protocols · id n10</sub>
+<sub>Section: Networks &amp; Protocols · id n10 · Booklet section: 2.6.2</sub>
 
 </details>
 
@@ -1856,7 +1856,7 @@ TLS proves control of a domain's certificate. Organizational identity and usage 
 
 No agreement, no transfer. In our test, company D reusing B's agreement id got 400.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds11</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds11 · Booklet section: 3.5.3</sub>
 
 </details>
 
@@ -1874,7 +1874,7 @@ No agreement, no transfer. In our test, company D reusing B's agreement id got 4
 
 Our capture: [S], [S.], [.] — then data with [P.].
 
-<sub>Section: Networks &amp; Protocols · id n6</sub>
+<sub>Section: Networks &amp; Protocols · id n6 · Booklet section: 2.4</sub>
 
 </details>
 
@@ -1892,7 +1892,7 @@ Our capture: [S], [S.], [.] — then data with [P.].
 
 json.dumps() serializes; json.loads() deserializes. In FastAPI, Pydantic does it automatically.
 
-<sub>Section: Data, Information &amp; Models · id d10</sub>
+<sub>Section: Data, Information &amp; Models · id d10 · Booklet section: 1.7</sub>
 
 </details>
 
@@ -1910,7 +1910,7 @@ json.dumps() serializes; json.loads() deserializes. In FastAPI, Pydantic does it
 
 That is the standard vocabulary definition. 'Processed facts with context' describes information, not data.
 
-<sub>Section: Data, Information &amp; Models · id d1</sub>
+<sub>Section: Data, Information &amp; Models · id d1 · Booklet section: 1.1</sub>
 
 </details>
 
@@ -1928,7 +1928,7 @@ That is the standard vocabulary definition. 'Processed facts with context' descr
 
 Similarity is usually measured with cosine similarity. Our demo used TF-IDF vectors as a simple stand-in for neural embeddings.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a19</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a19 · Booklet section: 4.6</sub>
 
 </details>
 
@@ -1946,7 +1946,7 @@ Similarity is usually measured with cosine similarity. Our demo used TF-IDF vect
 
 tools/list returned name, description and inputSchema; tools/call returned content blocks with the result.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a15</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a15 · Booklet section: 4.5</sub>
 
 </details>
 
@@ -1964,7 +1964,7 @@ tools/list returned name, description and inputSchema; tools/call returned conte
 
 Unit: one function in isolation. Contract: conformance to an interface or specification. End-to-end: the whole path as a user sees it.
 
-<sub>Section: Engineering, Research &amp; the Case · id g5</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g5 · Booklet section: 6.2, 7.2 step 6</sub>
 
 </details>
 
@@ -1982,7 +1982,7 @@ Unit: one function in isolation. Contract: conformance to an interface or specif
 
 Safe methods are read-only. PUT and DELETE are idempotent but not safe.
 
-<sub>Section: HTTP, APIs &amp; REST · id h18</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h18 · Booklet section: 2.8</sub>
 
 </details>
 
@@ -2000,7 +2000,7 @@ Safe methods are read-only. PUT and DELETE are idempotent but not safe.
 
 Relations are expressed with keys; the database enforces them as constraints.
 
-<sub>Section: Data Models in Practice · id s20</sub>
+<sub>Section: Data Models in Practice · id s20 · Booklet section: 1.5.3, 1.5.2</sub>
 
 </details>
 
@@ -2018,7 +2018,7 @@ Relations are expressed with keys; the database enforces them as constraints.
 
 It is the centre of the third condition, quality management.
 
-<sub>Section: The Role &amp; Research · id c13</sub>
+<sub>Section: The Role &amp; Research · id c13 · Booklet section: 5.5.3</sub>
 
 </details>
 
@@ -2036,7 +2036,7 @@ It is the centre of the third condition, quality management.
 
 At the Eclipse Foundation contributors accept the Eclipse Contributor Agreement and committers are elected.
 
-<sub>Section: Engineering, Research &amp; the Case · id g11</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g11 · Booklet section: 6.6</sub>
 
 </details>
 
@@ -2054,7 +2054,7 @@ At the Eclipse Foundation contributors accept the Eclipse Contributor Agreement 
 
 Decapsulation is encapsulation in reverse.
 
-<sub>Section: Networks &amp; Protocols · id n20</sub>
+<sub>Section: Networks &amp; Protocols · id n20 · Booklet section: 2.3, 2.7</sub>
 
 </details>
 
@@ -2072,7 +2072,7 @@ Decapsulation is encapsulation in reverse.
 
 Both reduce what can be inferred about a single participant's data.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f6</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f6 · Booklet section: 5.2</sub>
 
 </details>
 
@@ -2090,7 +2090,7 @@ Both reduce what can be inferred about a single participant's data.
 
 TCP: HTTP/1.1, HTTP/2, databases. UDP: DNS, live media, QUIC (HTTP/3).
 
-<sub>Section: Networks &amp; Protocols · id n5</sub>
+<sub>Section: Networks &amp; Protocols · id n5 · Booklet section: 2.4</sub>
 
 </details>
 
@@ -2108,7 +2108,7 @@ TCP: HTTP/1.1, HTTP/2, databases. UDP: DNS, live media, QUIC (HTTP/3).
 
 The same policy can be evaluated at several points with different available information.
 
-<sub>Section: EDC in Practice · id e13</sub>
+<sub>Section: EDC in Practice · id e13 · Booklet section: 3.8.4</sub>
 
 </details>
 
@@ -2126,7 +2126,7 @@ The same policy can be evaluated at several points with different available info
 
 Authentication missing → 401; token present but not valid for this transfer → 403.
 
-<sub>Section: EDC in Practice · id e10</sub>
+<sub>Section: EDC in Practice · id e10 · Booklet section: 3.8.6, 2.8</sub>
 
 </details>
 
@@ -2144,7 +2144,7 @@ Authentication missing → 401; token present but not valid for this transfer �
 
 That is why the API key is sent with every request.
 
-<sub>Section: HTTP, APIs &amp; REST · id h13</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h13 · Booklet section: 2.10</sub>
 
 </details>
 
@@ -2162,7 +2162,7 @@ That is why the API key is sent with every request.
 
 Principles: client–server, stateless, cacheable, uniform interface, layered system, optional code on demand.
 
-<sub>Section: HTTP, APIs &amp; REST · id h10</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h10 · Booklet section: 2.10</sub>
 
 </details>
 
@@ -2180,7 +2180,7 @@ Principles: client–server, stateless, cacheable, uniform interface, layered sy
 
 This is the motivation for RAG and tool calling.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a3</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a3 · Booklet section: 4.2</sub>
 
 </details>
 
@@ -2198,7 +2198,7 @@ This is the motivation for RAG and tool calling.
 
 In code: w_global = sum(n_k / n \* w_k). Then the next round starts from w_global.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f2</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f2 · Booklet section: 5.2</sub>
 
 </details>
 
@@ -2216,7 +2216,7 @@ In code: w_global = sum(n_k / n \* w_k). Then the next round starts from w_globa
 
 Architecture answers: which elements, which interfaces between them, and why it was decided this way.
 
-<sub>Section: Engineering, Research &amp; the Case · id g1</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g1 · Booklet section: 6.1</sub>
 
 </details>
 
@@ -2234,7 +2234,7 @@ Architecture answers: which elements, which interfaces between them, and why it 
 
 Same concepts, concrete technology: tables, columns, types, keys, constraints.
 
-<sub>Section: Data, Information &amp; Models · id d5</sub>
+<sub>Section: Data, Information &amp; Models · id d5 · Booklet section: 1.5, 1.4</sub>
 
 </details>
 
@@ -2252,7 +2252,7 @@ Same concepts, concrete technology: tables, columns, types, keys, constraints.
 
 Assets, policy definitions and contract definitions are the three things a provider configures; offers in the catalog are generated from them.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds15</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds15 · Booklet section: 3.8.3</sub>
 
 </details>
 
@@ -2270,7 +2270,7 @@ Assets, policy definitions and contract definitions are the three things a provi
 
 Data standards remain necessary; a new dimension is added on top of them.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f19</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f19 · Booklet section: 5.5.2, 1.8</sub>
 
 </details>
 
@@ -2288,7 +2288,7 @@ Data standards remain necessary; a new dimension is added on top of them.
 
 Pydantic rejected country 'de', status 'LOST', quantity 0 and 3 decimals before anything reached the database.
 
-<sub>Section: Data Models in Practice · id s17</sub>
+<sub>Section: Data Models in Practice · id s17 · Booklet section: 1.6</sub>
 
 </details>
 
@@ -2306,7 +2306,7 @@ Pydantic rejected country 'de', status 'LOST', quantity 0 and 3 decimals before 
 
 0.1 cannot be represented exactly in binary floating point. Money must be exact.
 
-<sub>Section: Data Models in Practice · id s2</sub>
+<sub>Section: Data Models in Practice · id s2 · Booklet section: 1.5.1</sub>
 
 </details>
 
@@ -2324,7 +2324,7 @@ Pydantic rejected country 'de', status 'LOST', quantity 0 and 3 decimals before 
 
 DCP is based on this model. The verifier decides which issuers (trust anchors) it trusts.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds18</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds18 · Booklet section: 3.6.2</sub>
 
 </details>
 
@@ -2342,7 +2342,7 @@ DCP is based on this model. The verifier decides which issuers (trust anchors) i
 
 GENERATED ALWAYS protects the identity column; BY DEFAULT would allow manual values.
 
-<sub>Section: Data Models in Practice · id s18</sub>
+<sub>Section: Data Models in Practice · id s18 · Booklet section: 1.5.3</sub>
 
 </details>
 
@@ -2360,7 +2360,7 @@ GENERATED ALWAYS protects the identity column; BY DEFAULT would allow manual val
 
 RFC 8259 = JSON, ISO 3166 = country codes, RFC 3444 = information vs. data models.
 
-<sub>Section: HTTP, APIs &amp; REST · id h16</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h16 · Booklet section: 2.8, Appendix E</sub>
 
 </details>
 
@@ -2378,7 +2378,7 @@ RFC 8259 = JSON, ISO 3166 = country codes, RFC 3444 = information vs. data model
 
 Different partners run in different time zones; ambiguous local times cause wrong interpretations.
 
-<sub>Section: Data Models in Practice · id s3</sub>
+<sub>Section: Data Models in Practice · id s3 · Booklet section: 1.5.1</sub>
 
 </details>
 
@@ -2394,9 +2394,9 @@ Different partners run in different time zones; ambiguous local times cause wron
 
 **C.** Every change is built and tested automatically as soon as it is pushed to the shared repository
 
-Continuous delivery then releases the tested version automatically.
+Continuous delivery then keeps every tested version ready to release; continuous deployment also releases it automatically.
 
-<sub>Section: Engineering, Research &amp; the Case · id g9</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g9 · Booklet section: 6.5</sub>
 
 </details>
 
@@ -2414,7 +2414,7 @@ Continuous delivery then releases the tested version automatically.
 
 A Web API is an API over HTTP. The implementation behind it stays hidden.
 
-<sub>Section: HTTP, APIs &amp; REST · id h8</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h8 · Booklet section: 2.9</sub>
 
 </details>
 
@@ -2432,7 +2432,7 @@ A Web API is an API over HTTP. The implementation behind it stays hidden.
 
 Content-Type describes the body you send; Accept describes what you want back.
 
-<sub>Section: HTTP, APIs &amp; REST · id h15</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h15 · Booklet section: 2.8</sub>
 
 </details>
 
@@ -2450,7 +2450,7 @@ Content-Type describes the body you send; Accept describes what you want back.
 
 The pipeline is identical; only the vectorizer changes. Neural embeddings place texts with similar meaning close together.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a32</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a32 · Booklet section: 4.6</sub>
 
 </details>
 
@@ -2468,7 +2468,7 @@ The pipeline is identical; only the vectorizer changes. Neural embeddings place 
 
 Larger messages are split by TCP into multiple segments.
 
-<sub>Section: Networks &amp; Protocols · id n15</sub>
+<sub>Section: Networks &amp; Protocols · id n15 · Booklet section: 2.3</sub>
 
 </details>
 
@@ -2484,13 +2484,13 @@ Larger messages are split by TCP into multiple segments.
 
 **D.** After 30 rounds the federated model reached the same test error as the pooled model (0.089); A and B alone had 7.5 and 3.5
 
-A never saw x2 vary and B never saw x1 vary, so neither could learn the full relation alone. No rows were moved.
+In A's data x2 is almost constant and in B's data x1, so neither could learn the full relation alone. No rows were moved.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f3</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f3 · Booklet section: 5.2</sub>
 
 </details>
 
-### 139. Which open-source projects are central to Fraunhofer ISST's data-space engineering work?
+### 139. Which software and specifications belong to the Eclipse Dataspace Working Group, which Fraunhofer ISST's expertise page names?
 
 - **A.** Eclipse Dataspace Components (EDC), the Dataspace Protocol and the Decentralized Claims Protocol
 - **B.** Apache Kafka, Apache Flink and the Confluent Schema Registry for streaming between companies and suppliers
@@ -2502,9 +2502,9 @@ A never saw x2 vary and B never saw x1 vary, so neither could learn the full rel
 
 **A.** Eclipse Dataspace Components (EDC), the Dataspace Protocol and the Decentralized Claims Protocol
 
-ISST researchers are committers in Eclipse EDC and DCP and active in the Eclipse Dataspace Working Group that maintains the Dataspace Protocol.
+The working group hosts EDC (software) and the specifications DSP and DCP. According to the Eclipse project pages, a Fraunhofer ISST researcher is a committer in EDC and DCP.
 
-<sub>Section: The Role &amp; Research · id c11</sub>
+<sub>Section: The Role &amp; Research · id c11 · Booklet section: 3.3, 6.6</sub>
 
 </details>
 
@@ -2522,7 +2522,7 @@ ISST researchers are committers in Eclipse EDC and DCP and active in the Eclipse
 
 The catalog showed only public properties (name, contenttype), the offer and the distributions.
 
-<sub>Section: EDC in Practice · id e2</sub>
+<sub>Section: EDC in Practice · id e2 · Booklet section: 3.8.3, 3.8.6</sub>
 
 </details>
 
@@ -2540,7 +2540,7 @@ The catalog showed only public properties (name, contenttype), the offer and the
 
 The stock request (purpose production-planning) succeeded with an agreement id as provenance. This shows a guardrail in code plus human-in-the-loop.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a11</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a11 · Booklet section: 4.7</sub>
 
 </details>
 
@@ -2558,7 +2558,7 @@ The stock request (purpose production-planning) succeeded with an agreement id a
 
 A narrow, purpose-built tool surface is easier to secure and to audit than a general administration interface.
 
-<sub>Section: Engineering, Research &amp; the Case · id g15</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g15 · Booklet section: 7.2 step 4, 4.7</sub>
 
 </details>
 
@@ -2576,7 +2576,7 @@ A narrow, purpose-built tool surface is easier to secure and to audit than a gen
 
 Everything else (tools, retrieval, memory) is built around the model by the application.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a1</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a1 · Booklet section: 4.2</sub>
 
 </details>
 
@@ -2594,7 +2594,7 @@ Everything else (tools, retrieval, memory) is built around the model by the appl
 
 Auto-increment is a separate feature (IDENTITY/SERIAL); referencing is a foreign key.
 
-<sub>Section: Data Models in Practice · id s6</sub>
+<sub>Section: Data Models in Practice · id s6 · Booklet section: 1.5.2, 1.5.3</sub>
 
 </details>
 
@@ -2612,7 +2612,7 @@ Auto-increment is a separate feature (IDENTITY/SERIAL); referencing is a foreign
 
 A third option: a declared purpose in the request that the provider checks with a policy function; the purpose itself cannot be proven.
 
-<sub>Section: Engineering, Research &amp; the Case · id g17</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g17 · Booklet section: 7.2 step 3</sub>
 
 </details>
 
@@ -2630,7 +2630,7 @@ A third option: a declared purpose in the request that the provider checks with 
 
 The consumer picks one of the offered formats in its transfer request (transferType).
 
-<sub>Section: EDC in Practice · id e17</sub>
+<sub>Section: EDC in Practice · id e17 · Booklet section: 3.5.1, 3.8.6</sub>
 
 </details>
 
@@ -2646,9 +2646,9 @@ The consumer picks one of the offered formats in its transfer request (transferT
 
 **D.** The negotiation must be terminated; a new one may be started
 
-Both parties must have the same state. TERMINATED is a terminal state; identifiers of a finished negotiation are not reused.
+Both parties must have the same state. FINALIZED and TERMINATED are terminal states; a new attempt needs a new negotiation.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds8</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds8 · Booklet section: 3.5.2</sub>
 
 </details>
 
@@ -2666,7 +2666,7 @@ Both parties must have the same state. TERMINATED is a terminal state; identifie
 
 McMahan et al. (2017). It is pattern 1 of AI Spaces: collaborative model development.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f1</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f1 · Booklet section: 5.2, 5.1</sub>
 
 </details>
 
@@ -2682,9 +2682,9 @@ McMahan et al. (2017). It is pattern 1 of AI Spaces: collaborative model develop
 
 **B.** Next-generation connectors that let agents access data spaces at reasoning time, e.g. via MCP: our MCP server wrapped a connector's catalog, negotiation and transfer
 
-The agent called two tools; identity, policy checks, contract and token handling stayed inside the connector.
+The agent saw only two tools; the connector address, the negotiation, the data-plane token, the mandate check and the audit log stayed in the code behind the MCP server.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a16</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a16 · Booklet section: 5.6, 4.7</sub>
 
 </details>
 
@@ -2702,25 +2702,25 @@ The agent called two tools; identity, policy checks, contract and token handling
 
 The paper uses it to show that contributions can be assessed technically, a prerequisite for credible incentive design.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f8</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f8 · Booklet section: 5.2, 5.5.1</sub>
 
 </details>
 
 ### 151. Our request_data tool returned 'provenance' next to the data. What was in it, and why does it matter?
 
 - **A.** The names of the employees who approved the contract, so that responsibility is documented for audits
-- **B.** The provider's DID, the agreement id and the allowed use, so every answer of the agent can be traced to a source and its usage conditions
+- **B.** The provider's id, the agreement id and the allowed purpose, so every answer of the agent can be traced to a source and its usage conditions
 - **C.** The full ID token and the EDR token, so the agent can call the provider's data plane again without the connector in all of its later tool calls
 - **D.** The model's reasoning steps and token usage, so the cost of every answer can be charged to the right department
 
 <details>
 <summary>Show answer</summary>
 
-**B.** The provider's DID, the agreement id and the allowed use, so every answer of the agent can be traced to a source and its usage conditions
+**B.** The provider's id, the agreement id and the allowed purpose, so every answer of the agent can be traced to a source and its usage conditions
 
 Traceability is one of the quality goals in 'AI Spaces' (transparency, traceability, auditability).
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a29</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a29 · Booklet section: 4.7, 5.5.3</sub>
 
 </details>
 
@@ -2738,7 +2738,7 @@ Traceability is one of the quality goals in 'AI Spaces' (transparency, traceabil
 
 In our run k was 2 and the best chunk scored 0.494.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a33</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a33 · Booklet section: 4.6</sub>
 
 </details>
 
@@ -2756,7 +2756,7 @@ In our run k was 2 and the best chunk scored 0.494.
 
 A pushed finite dataset completes; a pull transfer to an API stays STARTED until someone ends it.
 
-<sub>Section: EDC in Practice · id e16</sub>
+<sub>Section: EDC in Practice · id e16 · Booklet section: 3.8.6, 3.5.3</sub>
 
 </details>
 
@@ -2774,7 +2774,7 @@ A pushed finite dataset completes; a pull transfer to an API stays STARTED until
 
 Shared definitions (what is a 'customer', 'order', 'patient', 'country code') are the basis of interoperability.
 
-<sub>Section: Data, Information &amp; Models · id d8</sub>
+<sub>Section: Data, Information &amp; Models · id d8 · Booklet section: 1.4, 1.8</sub>
 
 </details>
 
@@ -2792,7 +2792,7 @@ Shared definitions (what is a 'customer', 'order', 'patient', 'country code') ar
 
 It connects a model application to tools. It does not define contracts, policies or organizational identity.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a12</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a12 · Booklet section: 4.5</sub>
 
 </details>
 
@@ -2810,7 +2810,7 @@ It connects a model application to tools. It does not define contracts, policies
 
 The loop: call the model, if stop_reason is end_turn break, otherwise run the tool_use blocks and append tool_result blocks.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a25</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a25 · Booklet section: 4.3, 4.4</sub>
 
 </details>
 
@@ -2828,7 +2828,7 @@ The loop: call the model, if stop_reason is end_turn break, otherwise run the to
 
 Each inner layer is a prerequisite for the layer around it.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f18</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f18 · Booklet section: 5.1</sub>
 
 </details>
 
@@ -2846,7 +2846,7 @@ Each inner layer is a prerequisite for the layer around it.
 
 In practice both are combined: JSON keys are small labels, and the exact definitions live in an agreed information model.
 
-<sub>Section: Data, Information &amp; Models · id d12</sub>
+<sub>Section: Data, Information &amp; Models · id d12 · Booklet section: 1.2</sub>
 
 </details>
 
@@ -2864,7 +2864,7 @@ In practice both are combined: JSON keys are small labels, and the exact definit
 
 Only the provider issues the agreement (state AGREED). The consumer then verifies it (VERIFIED) and the provider finalizes (FINALIZED).
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds7</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds7 · Booklet section: 3.5.2</sub>
 
 </details>
 
@@ -2880,9 +2880,9 @@ Only the provider issues the agreement (state AGREED). The consumer then verifie
 
 **D.** A notification has no id and gets no response; a request has an id that the response repeats
 
-In our raw run, notifications/initialized had no id and no reply; initialize, tools/list and tools/call had ids 1 to 4.
+In our raw run, notifications/initialized had no id and no reply; initialize, tools/list and two tools/call requests had ids 1 to 4.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a27</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a27 · Booklet section: 4.5</sub>
 
 </details>
 
@@ -2900,7 +2900,7 @@ In our raw run, notifications/initialized had no id and no reply; initialize, to
 
 Drivers named in the paper: the EU AI Act, ISO/IEC 42001 and CycloneDX's ML BOM; integration with CI/CD and MLOps.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f20</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f20 · Booklet section: 5.5.3</sub>
 
 </details>
 
@@ -2918,7 +2918,7 @@ Drivers named in the paper: the EU AI Act, ISO/IEC 42001 and CycloneDX's ML BOM;
 
 Our run: B (member, EU) saw 1 dataset; C (no credential) and D (member, US) saw 0.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds17</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds17 · Booklet section: 3.5.1, 3.7</sub>
 
 </details>
 
@@ -2936,7 +2936,7 @@ Our run: B (member, EU) saw 1 dataset; C (no credential) and D (member, US) saw 
 
 Therefore: treat tool results and retrieved text as data, and enforce permissions outside the model.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a9</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a9 · Booklet section: 4.4</sub>
 
 </details>
 
@@ -2954,7 +2954,7 @@ Therefore: treat tool results and retrieved text as data, and enforce permission
 
 Granularity is a design decision: model assets so that few negotiations and transfers are needed.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds24</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds24 · Booklet section: 3.8.3</sub>
 
 </details>
 
@@ -2972,7 +2972,7 @@ Granularity is a design decision: model assets so that few negotiations and tran
 
 The word 'agent' predates AI agents here. The interesting research question for this job: what changes when the system acting for a participant is an AI agent?
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds3</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds3 · Booklet section: 3.4</sub>
 
 </details>
 
@@ -2988,9 +2988,9 @@ The word 'agent' predates AI agents here. The interesting research question for 
 
 **B.** Access policy: who may see/request the offer at all (not shown to the other party). Contract policy: the terms that appear in the offer and become the agreement
 
-In our scenario 'members-only' was the access policy and 'EU + production-planning' the contract policy.
+In our scenario 'members-only' was the access policy and 'Region EU + purpose production-planning' the contract policy.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds16</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds16 · Booklet section: 3.8.3, 3.7</sub>
 
 </details>
 
@@ -3006,9 +3006,9 @@ In our scenario 'members-only' was the access policy and 'EU + production-planni
 
 **A.** 401: the server doesn't know who you are (authentication failed); 403: it knows you but you lack permission (authorization)
 
-Our API: no key → 401, wrong key → 403.
+Our API: no key → 401, wrong key → 403. RFC 9110 also allows 401 for a key that was sent but not accepted; an API should document which one it uses.
 
-<sub>Section: HTTP, APIs &amp; REST · id h4</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h4 · Booklet section: 2.8, 2.11</sub>
 
 </details>
 
@@ -3026,25 +3026,25 @@ Our API: no key → 401, wrong key → 403.
 
 Together with the control plane and data plane they are the key EDC components.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds23</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds23 · Booklet section: 3.8.1</sub>
 
 </details>
 
-### 169. How should you honestly describe hands-on EDC experience gained from this preparation?
+### 169. How should you honestly describe EDC experience gained from this preparation?
 
-- **A.** 'I ran the official samples locally and traced the Management API calls and DSP messages in the logs', not project experience
+- **A.** Say exactly what you did yourself: 'I ran the official samples locally' only if you did; otherwise 'I studied the outputs and the client code of a sample run'
 - **B.** 'I am familiar with all EDC extensions and contributed to them', because I read the sample configuration files
-- **C.** 'I have operated EDC connectors in production for several partners', because the samples behave like production systems in every respect
-- **D.** 'I have no knowledge of EDC at all', because running samples does not count as any kind of experience
+- **C.** 'I have operated EDC connectors in production for several industrial partners', because the samples behave like production systems in every respect
+- **D.** 'I have no knowledge of EDC at all', because studying or running samples does not count as any kind of experience
 
 <details>
 <summary>Show answer</summary>
 
-**A.** 'I ran the official samples locally and traced the Management API calls and DSP messages in the logs', not project experience
+**A.** Say exactly what you did yourself: 'I ran the official samples locally' only if you did; otherwise 'I studied the outputs and the client code of a sample run'
 
 Interviewers who build these components notice overstated claims immediately; precise, modest statements are credible.
 
-<sub>Section: EDC in Practice · id e18</sub>
+<sub>Section: EDC in Practice · id e18 · Booklet section: 3.8.7</sub>
 
 </details>
 
@@ -3062,7 +3062,7 @@ Interviewers who build these components notice overstated claims immediately; pr
 
 Incentive design is the first of the three institutional conditions.
 
-<sub>Section: The Role &amp; Research · id c15</sub>
+<sub>Section: The Role &amp; Research · id c15 · Booklet section: 5.5.1</sub>
 
 </details>
 
@@ -3080,7 +3080,7 @@ Incentive design is the first of the three institutional conditions.
 
 Our API returned 409 for the duplicate P-200.
 
-<sub>Section: HTTP, APIs &amp; REST · id h5</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h5 · Booklet section: 2.8</sub>
 
 </details>
 
@@ -3098,7 +3098,7 @@ Our API returned 409 for the duplicate P-200.
 
 Retrying a POST may create a duplicate order; retrying a PUT/DELETE does not change the end state.
 
-<sub>Section: HTTP, APIs &amp; REST · id h3</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h3 · Booklet section: 2.8</sub>
 
 </details>
 
@@ -3116,7 +3116,7 @@ Retrying a POST may create a duplicate order; retrying a PUT/DELETE does not cha
 
 Example: purchase_order.customer_id REFERENCES customer(customer_id).
 
-<sub>Section: Data Models in Practice · id s7</sub>
+<sub>Section: Data Models in Practice · id s7 · Booklet section: 1.5.2, 1.5.3</sub>
 
 </details>
 
@@ -3134,7 +3134,7 @@ Example: purchase_order.customer_id REFERENCES customer(customer_id).
 
 422 Unprocessable Content: the Pydantic model rejected the value.
 
-<sub>Section: HTTP, APIs &amp; REST · id h6</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h6 · Booklet section: 2.8, 1.6</sub>
 
 </details>
 
@@ -3152,7 +3152,7 @@ Example: purchase_order.customer_id REFERENCES customer(customer_id).
 
 Our MCP server refused the price contract in code (agent mandate), regardless of what the model wanted. A prompt is guidance, not a security boundary.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a10</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a10 · Booklet section: 4.4, 4.7</sub>
 
 </details>
 
@@ -3170,7 +3170,7 @@ Our MCP server refused the price contract in code (agent mandate), regardless of
 
 The model proposes; the surrounding system executes, remembers and constrains.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a24</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a24 · Booklet section: 4.4</sub>
 
 </details>
 
@@ -3188,7 +3188,7 @@ The model proposes; the surrounding system executes, remembers and constrains.
 
 order_line(order_id → purchase_order, product_id → product).
 
-<sub>Section: Data Models in Practice · id s11</sub>
+<sub>Section: Data Models in Practice · id s11 · Booklet section: 1.5.2</sub>
 
 </details>
 
@@ -3206,7 +3206,7 @@ order_line(order_id → purchase_order, product_id → product).
 
 Relevant to industrial data systems (e.g. Factory-X uses OPC UA and the Asset Administration Shell).
 
-<sub>Section: Networks &amp; Protocols · id n18</sub>
+<sub>Section: Networks &amp; Protocols · id n18 · Booklet section: 2.2, 3.3</sub>
 
 </details>
 
@@ -3224,25 +3224,25 @@ Relevant to industrial data systems (e.g. Factory-X uses OPC UA and the Asset Ad
 
 Introduced by Lewis et al. (2020). The model's weights stay unchanged.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a17</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a17 · Booklet section: 4.6</sub>
 
 </details>
 
 ### 180. After starting the negotiation the Management API returned only an id. How do you learn the outcome?
 
 - **A.** The outcome is contained in the same HTTP response, because the Management API blocks until the provider has answered with the final agreement
-- **B.** The negotiation is asynchronous: poll GET …/contractnegotiations/{id} (or subscribe to events) until the state is FINALIZED or TERMINATED
+- **B.** The negotiation is asynchronous: poll GET …/contractnegotiations/{id} (or register a callback address for events) until the state is FINALIZED or TERMINATED
 - **C.** The provider's Management API must be queried, because only the provider stores the state of a negotiation
 - **D.** The data plane reports it: a successful negotiation is recognizable by the first data request returning HTTP 200
 
 <details>
 <summary>Show answer</summary>
 
-**B.** The negotiation is asynchronous: poll GET …/contractnegotiations/{id} (or subscribe to events) until the state is FINALIZED or TERMINATED
+**B.** The negotiation is asynchronous: poll GET …/contractnegotiations/{id} (or register a callback address for events) until the state is FINALIZED or TERMINATED
 
-Polling showed INITIAL, REQUESTED, FINALIZED, and then a contractAgreementId.
+One of our runs showed INITIAL, REQUESTED, AGREED, VERIFIED, FINALIZED and then a contractAgreementId. Polling only sees the state of that moment.
 
-<sub>Section: EDC in Practice · id e5</sub>
+<sub>Section: EDC in Practice · id e5 · Booklet section: 3.8.5</sub>
 
 </details>
 
@@ -3260,7 +3260,7 @@ Polling showed INITIAL, REQUESTED, FINALIZED, and then a contractAgreementId.
 
 UML class diagrams show classes, attributes, relationships and cardinalities without technology details.
 
-<sub>Section: Data, Information &amp; Models · id d7</sub>
+<sub>Section: Data, Information &amp; Models · id d7 · Booklet section: 1.4</sub>
 
 </details>
 
@@ -3278,7 +3278,7 @@ UML class diagrams show classes, attributes, relationships and cardinalities wit
 
 This is one of the two research challenges of section 6.1 of the paper: re-ranking results from heterogeneous sources.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f11</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f11 · Booklet section: 5.3, 5.6</sub>
 
 </details>
 
@@ -3296,7 +3296,7 @@ This is one of the two research challenges of section 6.1 of the paper: re-ranki
 
 It is about self-determination over one's data: who may use it, for what, under which conditions. Location or encryption alone is not sovereignty.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds1</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds1 · Booklet section: 3.2</sub>
 
 </details>
 
@@ -3314,25 +3314,25 @@ It is about self-determination over one's data: who may use it, for what, under 
 
 "Leveraging MCP is effective in designing such connectors ... enabling flexible connectivity between AI systems and Data Spaces."
 
-<sub>Section: The Role &amp; Research · id c8</sub>
+<sub>Section: The Role &amp; Research · id c8 · Booklet section: 5.6, 4.5</sub>
 
 </details>
 
-### 185. The MCP tool compared the purpose stated by the agent with the purpose in the offer before negotiating. Which kind of control is this?
+### 185. Before it started a negotiation, our MCP tool request_data made two checks in code. Which ones?
 
-- **A.** Transport security between the MCP client and the MCP server, comparable to TLS
-- **B.** Usage control enforced on the consumer side, in code, before its own agent may use the data
-- **C.** Prompt engineering: the tool description asks the model to state a correct purpose
-- **D.** Access control enforced by the provider, based on the consumer's verifiable credentials
+- **A.** The model's answer must cite a source, and the cited source must be among the chunks that were retrieved for the question
+- **B.** The purpose stated by the agent must equal the purpose published with the offer, and that purpose must be within the agent's mandate
+- **C.** The dataset must be smaller than the context window, and its price must be below a limit set in the system prompt
+- **D.** The agent's API key must be valid, and the provider's TLS certificate must have been issued by a trusted certificate authority
 
 <details>
 <summary>Show answer</summary>
 
-**B.** Usage control enforced on the consumer side, in code, before its own agent may use the data
+**B.** The purpose stated by the agent must equal the purpose published with the offer, and that purpose must be within the agent's mandate
 
-The provider could not verify 'purpose' from credentials. The consuming organization can still bind its own agent to the agreed purpose.
+If either check fails, the tool returns 'human approval required' and writes the refusal to the audit log. The provider could not verify the purpose; the consuming organization still binds its own agent to it.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a30</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a30 · Booklet section: 4.7, 3.7</sub>
 
 </details>
 
@@ -3350,7 +3350,7 @@ The provider could not verify 'purpose' from credentials. The consuming organiza
 
 Real output: violates foreign key constraint "purchase_order_customer_id_fkey" ... Key (customer_id)=(999) is not present.
 
-<sub>Section: Data Models in Practice · id s14</sub>
+<sub>Section: Data Models in Practice · id s14 · Booklet section: 1.5.3, 1.5.2</sub>
 
 </details>
 
@@ -3368,7 +3368,7 @@ Real output: violates foreign key constraint "purchase_order_customer_id_fkey" .
 
 The query goes to each distributed database; from the aggregated results the response is generated with the most relevant data.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f9</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f9 · Booklet section: 5.3</sub>
 
 </details>
 
@@ -3386,7 +3386,7 @@ The query goes to each distributed database; from the aggregated results the res
 
 "... wirkst an internationalen Standards für den souveränen Datenaustausch und KI-basierte Anwendungen mit." In practice this points to Eclipse projects such as EDC and the Dataspace Protocol (our inference).
 
-<sub>Section: The Role &amp; Research · id c3</sub>
+<sub>Section: The Role &amp; Research · id c3 · Booklet section: 0.1, Appendix B</sub>
 
 </details>
 
@@ -3404,7 +3404,7 @@ The query goes to each distributed database; from the aggregated results the res
 
 DCAT describes datasets/catalogs; ODRL expresses permissions, prohibitions and duties.
 
-<sub>Section: Data, Information &amp; Models · id d13</sub>
+<sub>Section: Data, Information &amp; Models · id d13 · Booklet section: 1.4, 3.5</sub>
 
 </details>
 
@@ -3422,7 +3422,7 @@ DCAT describes datasets/catalogs; ODRL expresses permissions, prohibitions and d
 
 Every DSP message after the first carries both pids so each side can find its own process.
 
-<sub>Section: EDC in Practice · id e7</sub>
+<sub>Section: EDC in Practice · id e7 · Booklet section: 3.8.5, 3.5.2</sub>
 
 </details>
 
@@ -3440,7 +3440,7 @@ Every DSP message after the first carries both pids so each side can find its ow
 
 Deleting a customer with orders failed with RESTRICT; deleting an order cascades to its order lines.
 
-<sub>Section: Data Models in Practice · id s12</sub>
+<sub>Section: Data Models in Practice · id s12 · Booklet section: 1.5.2, 1.5.3</sub>
 
 </details>
 
@@ -3458,7 +3458,7 @@ Deleting a customer with orders failed with RESTRICT; deleting an order cascades
 
 Design needs named in the paper: AI-interpretable data descriptions, connection control mechanisms and access policy management.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f21</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f21 · Booklet section: 5.6</sub>
 
 </details>
 
@@ -3476,7 +3476,7 @@ Design needs named in the paper: AI-interpretable data descriptions, connection 
 
 Tools: functions the model may call. Resources: data to read. Prompts: reusable prompt templates.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a14</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a14 · Booklet section: 4.5</sub>
 
 </details>
 
@@ -3494,7 +3494,7 @@ Tools: functions the model may call. Resources: data to read. Prompts: reusable 
 
 The third part changes between catalog requests, so always use the offer id from a fresh catalog.
 
-<sub>Section: EDC in Practice · id e3</sub>
+<sub>Section: EDC in Practice · id e3 · Booklet section: 3.8.6</sub>
 
 </details>
 
@@ -3512,7 +3512,7 @@ The third part changes between catalog requests, so always use the offer id from
 
 TCP segment (UDP datagram), IP packet, Ethernet frame.
 
-<sub>Section: Networks &amp; Protocols · id n3</sub>
+<sub>Section: Networks &amp; Protocols · id n3 · Booklet section: 2.3</sub>
 
 </details>
 
@@ -3530,7 +3530,7 @@ TCP segment (UDP datagram), IP packet, Ethernet frame.
 
 RAG suits changing or access-controlled knowledge, because documents and permissions can be updated without retraining.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a23</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a23 · Booklet section: 4.6, 4.2</sub>
 
 </details>
 
@@ -3548,7 +3548,7 @@ RAG suits changing or access-controlled knowledge, because documents and permiss
 
 BLOB is the name in MySQL/Oracle; PostgreSQL uses BYTEA (or large objects).
 
-<sub>Section: Data Models in Practice · id s4</sub>
+<sub>Section: Data Models in Practice · id s4 · Booklet section: 1.5.1</sub>
 
 </details>
 
@@ -3566,7 +3566,7 @@ BLOB is the name in MySQL/Oracle; PostgreSQL uses BYTEA (or large objects).
 
 Information models live at the conceptual level; data models are lower-level and implementation/technology-specific.
 
-<sub>Section: Data, Information &amp; Models · id d4</sub>
+<sub>Section: Data, Information &amp; Models · id d4 · Booklet section: 1.4</sub>
 
 </details>
 
@@ -3584,7 +3584,7 @@ Information models live at the conceptual level; data models are lower-level and
 
 Routers do not see HTTP content, especially not when it is encrypted by TLS.
 
-<sub>Section: Networks &amp; Protocols · id n12</sub>
+<sub>Section: Networks &amp; Protocols · id n12 · Booklet section: 2.7, 2.3</sub>
 
 </details>
 
@@ -3600,9 +3600,9 @@ Routers do not see HTTP content, especially not when it is encrypted by TLS.
 
 **D.** Systems can not only exchange data but also interpret it with the same meaning
 
-Receiving bytes is not enough; both sides must understand them identically (technical, syntactic, semantic, organizational levels).
+Receiving bytes is not enough; both sides must understand them identically. The European Interoperability Framework names four layers: legal, organisational, semantic and technical.
 
-<sub>Section: Data, Information &amp; Models · id d9</sub>
+<sub>Section: Data, Information &amp; Models · id d9 · Booklet section: 1.8</sub>
 
 </details>
 
@@ -3620,7 +3620,7 @@ Receiving bytes is not enough; both sides must understand them identically (tech
 
 "Die wöchentliche Arbeitszeit beträgt 39 Stunden. Die Stelle ist zunächst auf 2 Jahre befristet und kann auch in Teilzeit besetzt werden ... TVöD." No pay group is stated.
 
-<sub>Section: The Role &amp; Research · id c5</sub>
+<sub>Section: The Role &amp; Research · id c5 · Booklet section: 0.1</sub>
 
 </details>
 
@@ -3638,7 +3638,7 @@ Receiving bytes is not enough; both sides must understand them identically (tech
 
 They scale separately. In current EDC the data plane is a separate application directed through the Data Plane Signaling protocol.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds13</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds13 · Booklet section: 3.8.1</sub>
 
 </details>
 
@@ -3656,7 +3656,7 @@ They scale separately. In current EDC the data plane is a separate application d
 
 Zero datasets is normal when the requester's credentials satisfy no offer.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds30</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds30 · Booklet section: 3.5.1</sub>
 
 </details>
 
@@ -3674,7 +3674,7 @@ Zero datasets is normal when the requester's credentials satisfy no offer.
 
 The real EDC run used the versioned path /protocol/2025-1 and protocol id dataspace-protocol-http:2025-1.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds32</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds32 · Booklet section: 3.5, 3.8.6</sub>
 
 </details>
 
@@ -3692,7 +3692,7 @@ The real EDC run used the versioned path /protocol/2025-1 and protocol id datasp
 
 Good descriptions matter: they are the model's only documentation of the tool.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a6</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a6 · Booklet section: 4.3</sub>
 
 </details>
 
@@ -3710,7 +3710,7 @@ Good descriptions matter: they are the model's only documentation of the tool.
 
 "Idealerweise Kenntnisse in Container-, Cloud- oder DevOps-Technologien". The others are core requirements.
 
-<sub>Section: The Role &amp; Research · id c4</sub>
+<sub>Section: The Role &amp; Research · id c4 · Booklet section: 0.1, Appendix B</sub>
 
 </details>
 
@@ -3728,7 +3728,7 @@ Good descriptions matter: they are the model's only documentation of the tool.
 
 Serialization and deserialization must use the same format on both sides.
 
-<sub>Section: Data, Information &amp; Models · id d14</sub>
+<sub>Section: Data, Information &amp; Models · id d14 · Booklet section: 1.7</sub>
 
 </details>
 
@@ -3746,7 +3746,7 @@ Serialization and deserialization must use the same format on both sides.
 
 The verifier resolves the DID document to get the public key and checks signature, aud, exp and jti. Our test: wrong key → 401, same token twice → 401.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds19</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds19 · Booklet section: 3.6.3</sub>
 
 </details>
 
@@ -3764,7 +3764,7 @@ The verifier resolves the DID document to get the public key and checks signatur
 
 Through the Management API you create assets, policy definitions and contract definitions and start negotiations/transfers.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds14</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds14 · Booklet section: 3.8.2</sub>
 
 </details>
 
@@ -3782,7 +3782,7 @@ Through the Management API you create assets, policy definitions and contract de
 
 Sample calls: POST /management/v3/assets, /policydefinitions, /contractdefinitions.
 
-<sub>Section: EDC in Practice · id e1</sub>
+<sub>Section: EDC in Practice · id e1 · Booklet section: 3.8.3, 3.8.6</sub>
 
 </details>
 
@@ -3800,7 +3800,7 @@ Sample calls: POST /management/v3/assets, /policydefinitions, /contractdefinitio
 
 Hence additional protection such as secure aggregation and differential privacy.
 
-<sub>Section: Federated AI &amp; AI Spaces · id f5</sub>
+<sub>Section: Federated AI &amp; AI Spaces · id f5 · Booklet section: 5.2</sub>
 
 </details>
 
@@ -3818,7 +3818,7 @@ Hence additional protection such as secure aggregation and differential privacy.
 
 3156696805 + 93 = 3156696898. ACK numbers acknowledge bytes, not packets.
 
-<sub>Section: Networks &amp; Protocols · id n7</sub>
+<sub>Section: Networks &amp; Protocols · id n7 · Booklet section: 2.4</sub>
 
 </details>
 
@@ -3836,7 +3836,7 @@ Hence additional protection such as secure aggregation and differential privacy.
 
 A Dockerfile describes how to build the image; Docker Compose starts several containers together.
 
-<sub>Section: Engineering, Research &amp; the Case · id g8</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g8 · Booklet section: 6.3</sub>
 
 </details>
 
@@ -3854,7 +3854,7 @@ A Dockerfile describes how to build the image; Docker Compose starts several con
 
 PostgreSQL lists it in the column-constraint grammar, but conceptually it sets a value instead of limiting values.
 
-<sub>Section: Data Models in Practice · id s19</sub>
+<sub>Section: Data Models in Practice · id s19 · Booklet section: 1.5.3</sub>
 
 </details>
 
@@ -3872,6 +3872,6 @@ PostgreSQL lists it in the column-constraint grammar, but conceptually it sets a
 
 Status codes belong to responses. IP/MAC/ports belong to lower layers.
 
-<sub>Section: HTTP, APIs &amp; REST · id h1</sub>
+<sub>Section: HTTP, APIs &amp; REST · id h1 · Booklet section: 2.8</sub>
 
 </details>

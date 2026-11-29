@@ -20,7 +20,7 @@ Sovereignty, roles, Dataspace Protocol, identity (DCP), policies (ODRL), EDC arc
 
 It is about self-determination over one's data: who may use it, for what, under which conditions. Location or encryption alone is not sovereignty.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds1</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds1 · Booklet section: 3.2</sub>
 
 </details>
 
@@ -36,9 +36,9 @@ It is about self-determination over one's data: who may use it, for what, under 
 
 **B.** An environment enabling trusted data sharing between parties, based on an agreed governance framework, policies, semantic models, standardized protocols and services
 
-EDC's documentation adds: there is no 'dataspace software'; at its most basic a dataspace is a context between two participants. Data stays with its owner.
+EDC's documentation adds: there is no 'dataspace software'; a dataspace is a context between one or more participants that share data. Data stays with its owner.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds2</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds2 · Booklet section: 3.3</sub>
 
 </details>
 
@@ -56,7 +56,7 @@ EDC's documentation adds: there is no 'dataspace software'; at its most basic a 
 
 The word 'agent' predates AI agents here. The interesting research question for this job: what changes when the system acting for a participant is an AI agent?
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds3</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds3 · Booklet section: 3.4</sub>
 
 </details>
 
@@ -74,7 +74,7 @@ The word 'agent' predates AI agents here. The interesting research question for 
 
 Plus a version metadata endpoint at /.well-known/dspace-version.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds4</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds4 · Booklet section: 3.5</sub>
 
 </details>
 
@@ -92,7 +92,7 @@ Plus a version metadata endpoint at /.well-known/dspace-version.
 
 The spec: 'This specification does not cover the data transfer as such.' Wire protocols can be HTTP, S3, Kafka, etc.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds5</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds5 · Booklet section: 3.5.4</sub>
 
 </details>
 
@@ -110,7 +110,7 @@ The spec: 'This specification does not cover the data transfer as such.' Wire pr
 
 C: ContractRequestMessage, P: ContractAgreementMessage, C: ContractAgreementVerificationMessage, P: ContractNegotiationEventMessage(FINALIZED). Our trace showed exactly this.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds6</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds6 · Booklet section: 3.5.2</sub>
 
 </details>
 
@@ -128,7 +128,7 @@ C: ContractRequestMessage, P: ContractAgreementMessage, C: ContractAgreementVeri
 
 Only the provider issues the agreement (state AGREED). The consumer then verifies it (VERIFIED) and the provider finalizes (FINALIZED).
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds7</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds7 · Booklet section: 3.5.2</sub>
 
 </details>
 
@@ -144,9 +144,9 @@ Only the provider issues the agreement (state AGREED). The consumer then verifie
 
 **D.** The negotiation must be terminated; a new one may be started
 
-Both parties must have the same state. TERMINATED is a terminal state; identifiers of a finished negotiation are not reused.
+Both parties must have the same state. FINALIZED and TERMINATED are terminal states; a new attempt needs a new negotiation.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds8</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds8 · Booklet section: 3.5.2</sub>
 
 </details>
 
@@ -164,7 +164,7 @@ Both parties must have the same state. TERMINATED is a terminal state; identifie
 
 The initial POST returns 201 with state REQUESTED; agreement, events and termination arrive later at /:callback/negotiations/:consumerPid/…
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds9</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds9 · Booklet section: 3.5.4</sub>
 
 </details>
 
@@ -182,7 +182,7 @@ The initial POST returns 201 with state REQUESTED; agreement, events and termina
 
 A suspended transfer can be started again. COMPLETED and TERMINATED are terminal.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds10</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds10 · Booklet section: 3.5.3</sub>
 
 </details>
 
@@ -200,7 +200,7 @@ A suspended transfer can be started again. COMPLETED and TERMINATED are terminal
 
 No agreement, no transfer. In our test, company D reusing B's agreement id got 400.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds11</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds11 · Booklet section: 3.5.3</sub>
 
 </details>
 
@@ -218,7 +218,7 @@ No agreement, no transfer. In our test, company D reusing B's agreement id got 4
 
 Finite vs. non-finite is a separate property: a file ends, a stream or API access continues until one side terminates.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds12</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds12 · Booklet section: 3.5.3</sub>
 
 </details>
 
@@ -236,7 +236,7 @@ Finite vs. non-finite is a separate property: a file ends, a stream or API acces
 
 They scale separately. In current EDC the data plane is a separate application directed through the Data Plane Signaling protocol.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds13</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds13 · Booklet section: 3.8.1</sub>
 
 </details>
 
@@ -254,7 +254,7 @@ They scale separately. In current EDC the data plane is a separate application d
 
 Through the Management API you create assets, policy definitions and contract definitions and start negotiations/transfers.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds14</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds14 · Booklet section: 3.8.2</sub>
 
 </details>
 
@@ -272,7 +272,7 @@ Through the Management API you create assets, policy definitions and contract de
 
 Assets, policy definitions and contract definitions are the three things a provider configures; offers in the catalog are generated from them.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds15</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds15 · Booklet section: 3.8.3</sub>
 
 </details>
 
@@ -288,9 +288,9 @@ Assets, policy definitions and contract definitions are the three things a provi
 
 **B.** Access policy: who may see/request the offer at all (not shown to the other party). Contract policy: the terms that appear in the offer and become the agreement
 
-In our scenario 'members-only' was the access policy and 'EU + production-planning' the contract policy.
+In our scenario 'members-only' was the access policy and 'Region EU + purpose production-planning' the contract policy.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds16</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds16 · Booklet section: 3.8.3, 3.7</sub>
 
 </details>
 
@@ -308,7 +308,7 @@ In our scenario 'members-only' was the access policy and 'EU + production-planni
 
 Our run: B (member, EU) saw 1 dataset; C (no credential) and D (member, US) saw 0.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds17</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds17 · Booklet section: 3.5.1, 3.7</sub>
 
 </details>
 
@@ -326,7 +326,7 @@ Our run: B (member, EU) saw 1 dataset; C (no credential) and D (member, US) saw 
 
 DCP is based on this model. The verifier decides which issuers (trust anchors) it trusts.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds18</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds18 · Booklet section: 3.6.2</sub>
 
 </details>
 
@@ -344,7 +344,7 @@ DCP is based on this model. The verifier decides which issuers (trust anchors) i
 
 The verifier resolves the DID document to get the public key and checks signature, aud, exp and jti. Our test: wrong key → 401, same token twice → 401.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds19</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds19 · Booklet section: 3.6.3</sub>
 
 </details>
 
@@ -360,9 +360,9 @@ The verifier resolves the DID document to get the public key and checks signatur
 
 **C.** An identifier such as did:web:company.example that resolves to a DID document containing public keys and service endpoints
 
-DCP requires the participant ID to be a DID. The DID document also lists the participant's Credential Service endpoint.
+In DCP the iss and sub claims of the self-issued ID token are the participant's DID. The DID document also lists the participant's Credential Service endpoint.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds20</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds20 · Booklet section: 3.6.1</sub>
 
 </details>
 
@@ -380,7 +380,7 @@ DCP requires the participant ID to be a DID. The DID document also lists the par
 
 Example: permission / action 'use' / constraint Region eq EU. Policy types in DSP: Offer and Agreement.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds21</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds21 · Booklet section: 3.7</sub>
 
 </details>
 
@@ -398,7 +398,7 @@ Example: permission / action 'use' / constraint Region eq EU. Policy types in DS
 
 Access control (before release) is technically enforceable by the provider. Usage control (after release) is the hard, open problem — the topic of policy-enforcement research in dataspaces.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds22</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds22 · Booklet section: 3.7</sub>
 
 </details>
 
@@ -416,7 +416,7 @@ Access control (before release) is technically enforceable by the provider. Usag
 
 Together with the control plane and data plane they are the key EDC components.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds23</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds23 · Booklet section: 3.8.1</sub>
 
 </details>
 
@@ -434,7 +434,7 @@ Together with the control plane and data plane they are the key EDC components.
 
 Granularity is a design decision: model assets so that few negotiations and transfers are needed.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds24</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds24 · Booklet section: 3.8.3</sub>
 
 </details>
 
@@ -450,9 +450,9 @@ Granularity is a design decision: model assets so that few negotiations and tran
 
 **B.** Re-checking policies during long-running (non-finite) transfers and stopping them when the policy is no longer satisfied
 
-Example: a stream runs for months; when the agreement expires or the partner status is lost, the transfer is terminated. Our data plane re-checked the agreement on every access.
+Example: a stream runs for months; when the agreement expires or the partner status is lost, the transfer is terminated. In our simulation the data plane re-checked the transfer state on every access.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds25</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds25 · Booklet section: 3.8.5</sub>
 
 </details>
 
@@ -470,7 +470,7 @@ Example: a stream runs for months; when the agreement expires or the partner sta
 
 DSP versions up to 2024-1 were published by IDSA and then contributed to Eclipse. DCAT, ODRL, DIDs and Verifiable Credentials are W3C standards that these build on.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds26</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds26 · Booklet section: 3.5, 6.7</sub>
 
 </details>
 
@@ -488,7 +488,7 @@ DSP versions up to 2024-1 were published by IDSA and then contributed to Eclipse
 
 The serviceEndpoint is the base URL of the Credential Service.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds27</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds27 · Booklet section: 3.6.3</sub>
 
 </details>
 
@@ -506,7 +506,7 @@ The serviceEndpoint is the base URL of the Credential Service.
 
 Each participant runs (logically) a participant agent, an STS and a Credential Service.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds28</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds28 · Booklet section: 3.6.3</sub>
 
 </details>
 
@@ -524,7 +524,7 @@ Each participant runs (logically) a participant agent, an STS and a Credential S
 
 Together with exp and jti this prevents replay. In our test a token reused a second time was rejected.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds29</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds29 · Booklet section: 3.6.3</sub>
 
 </details>
 
@@ -542,7 +542,7 @@ Together with exp and jti this prevents replay. In our test a token reused a sec
 
 Zero datasets is normal when the requester's credentials satisfy no offer.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds30</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds30 · Booklet section: 3.5.1</sub>
 
 </details>
 
@@ -558,9 +558,9 @@ Zero datasets is normal when the requester's credentials satisfy no offer.
 
 **B.** target (the dataset), assigner, assignee and timestamp, plus the agreed rules
 
-Our agreement: target inventory-api, assigner supplier-a, assignee carmaker-b.
+Our agreement: target inventory-api, assigner did:web:supplier-a.example, assignee did:web:carmaker-b.example.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds31</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds31 · Booklet section: 3.5.2</sub>
 
 </details>
 
@@ -578,7 +578,7 @@ Our agreement: target inventory-api, assigner supplier-a, assignee carmaker-b.
 
 The real EDC run used the versioned path /protocol/2025-1 and protocol id dataspace-protocol-http:2025-1.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds32</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds32 · Booklet section: 3.5, 3.8.6</sub>
 
 </details>
 
@@ -596,6 +596,6 @@ The real EDC run used the versioned path /protocol/2025-1 and protocol id datasp
 
 No central identity provider is needed, which removes a single point of failure.
 
-<sub>Section: Data Spaces, DSP &amp; EDC · id ds33</sub>
+<sub>Section: Data Spaces, DSP &amp; EDC · id ds33 · Booklet section: 3.6.3</sub>
 
 </details>
