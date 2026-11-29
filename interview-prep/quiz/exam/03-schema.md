@@ -20,7 +20,7 @@ Types, keys, relations, constraints, metadata (PostgreSQL + Pydantic).
 
 A data model describes structure: types, relations, constraints, metadata. Endpoints describe how it is accessed and are usually documented together with it in OpenAPI.
 
-<sub>Section: Data Models in Practice · id s1</sub>
+<sub>Section: Data Models in Practice · id s1 · Booklet section: 1.5, 2.9</sub>
 
 </details>
 
@@ -38,7 +38,7 @@ A data model describes structure: types, relations, constraints, metadata. Endpo
 
 0.1 cannot be represented exactly in binary floating point. Money must be exact.
 
-<sub>Section: Data Models in Practice · id s2</sub>
+<sub>Section: Data Models in Practice · id s2 · Booklet section: 1.5.1</sub>
 
 </details>
 
@@ -56,7 +56,7 @@ A data model describes structure: types, relations, constraints, metadata. Endpo
 
 Different partners run in different time zones; ambiguous local times cause wrong interpretations.
 
-<sub>Section: Data Models in Practice · id s3</sub>
+<sub>Section: Data Models in Practice · id s3 · Booklet section: 1.5.1</sub>
 
 </details>
 
@@ -74,7 +74,7 @@ Different partners run in different time zones; ambiguous local times cause wron
 
 BLOB is the name in MySQL/Oracle; PostgreSQL uses BYTEA (or large objects).
 
-<sub>Section: Data Models in Practice · id s4</sub>
+<sub>Section: Data Models in Practice · id s4 · Booklet section: 1.5.1</sub>
 
 </details>
 
@@ -92,7 +92,7 @@ BLOB is the name in MySQL/Oracle; PostgreSQL uses BYTEA (or large objects).
 
 Use it selectively; core attributes still belong in typed columns with constraints.
 
-<sub>Section: Data Models in Practice · id s5</sub>
+<sub>Section: Data Models in Practice · id s5 · Booklet section: 1.5.1</sub>
 
 </details>
 
@@ -110,7 +110,7 @@ Use it selectively; core attributes still belong in typed columns with constrain
 
 Auto-increment is a separate feature (IDENTITY/SERIAL); referencing is a foreign key.
 
-<sub>Section: Data Models in Practice · id s6</sub>
+<sub>Section: Data Models in Practice · id s6 · Booklet section: 1.5.2, 1.5.3</sub>
 
 </details>
 
@@ -128,7 +128,7 @@ Auto-increment is a separate feature (IDENTITY/SERIAL); referencing is a foreign
 
 Example: purchase_order.customer_id REFERENCES customer(customer_id).
 
-<sub>Section: Data Models in Practice · id s7</sub>
+<sub>Section: Data Models in Practice · id s7 · Booklet section: 1.5.2, 1.5.3</sub>
 
 </details>
 
@@ -146,7 +146,7 @@ Example: purchase_order.customer_id REFERENCES customer(customer_id).
 
 The docs: not a true type; add PRIMARY KEY or UNIQUE to prevent duplicates. We inserted id=1 twice into a SERIAL column without error.
 
-<sub>Section: Data Models in Practice · id s8</sub>
+<sub>Section: Data Models in Practice · id s8 · Booklet section: 1.5.3</sub>
 
 </details>
 
@@ -162,9 +162,9 @@ The docs: not a true type; add PRIMARY KEY or UNIQUE to prevent duplicates. We i
 
 **D.** CHECK (age &gt;= 18)
 
-BIGINT, TIMESTAMPTZ and JSONB are data types. Constraints: NOT NULL, UNIQUE, CHECK, PRIMARY KEY, FOREIGN KEY (and DEFAULT in PostgreSQL's grammar).
+NUMERIC(12,2), TIMESTAMPTZ and VARCHAR(200) are data types. Constraints: NOT NULL, UNIQUE, CHECK, PRIMARY KEY, FOREIGN KEY (and DEFAULT in PostgreSQL's grammar).
 
-<sub>Section: Data Models in Practice · id s9</sub>
+<sub>Section: Data Models in Practice · id s9 · Booklet section: 1.5.3, 1.5.1</sub>
 
 </details>
 
@@ -182,7 +182,7 @@ BIGINT, TIMESTAMPTZ and JSONB are data types. Constraints: NOT NULL, UNIQUE, CHE
 
 Common design: surrogate primary key + UNIQUE constraint on the business key.
 
-<sub>Section: Data Models in Practice · id s10</sub>
+<sub>Section: Data Models in Practice · id s10 · Booklet section: 1.5.2</sub>
 
 </details>
 
@@ -200,7 +200,7 @@ Common design: surrogate primary key + UNIQUE constraint on the business key.
 
 order_line(order_id → purchase_order, product_id → product).
 
-<sub>Section: Data Models in Practice · id s11</sub>
+<sub>Section: Data Models in Practice · id s11 · Booklet section: 1.5.2</sub>
 
 </details>
 
@@ -218,7 +218,7 @@ order_line(order_id → purchase_order, product_id → product).
 
 Deleting a customer with orders failed with RESTRICT; deleting an order cascades to its order lines.
 
-<sub>Section: Data Models in Practice · id s12</sub>
+<sub>Section: Data Models in Practice · id s12 · Booklet section: 1.5.2, 1.5.3</sub>
 
 </details>
 
@@ -236,7 +236,7 @@ Deleting a customer with orders failed with RESTRICT; deleting an order cascades
 
 A composite key uses several columns together as the unique identifier.
 
-<sub>Section: Data Models in Practice · id s13</sub>
+<sub>Section: Data Models in Practice · id s13 · Booklet section: 1.5.2</sub>
 
 </details>
 
@@ -254,7 +254,7 @@ A composite key uses several columns together as the unique identifier.
 
 Real output: violates foreign key constraint "purchase_order_customer_id_fkey" ... Key (customer_id)=(999) is not present.
 
-<sub>Section: Data Models in Practice · id s14</sub>
+<sub>Section: Data Models in Practice · id s14 · Booklet section: 1.5.3, 1.5.2</sub>
 
 </details>
 
@@ -270,9 +270,9 @@ Real output: violates foreign key constraint "purchase_order_customer_id_fkey" .
 
 **A.** Failed or rolled-back inserts still consume sequence values, so never assume IDs are consecutive
 
-In our test the failed inserts consumed values: the next customer got id 4, not 2.
+In our test two failed inserts consumed the values 2 and 3: the next customer got id 4, not 2.
 
-<sub>Section: Data Models in Practice · id s15</sub>
+<sub>Section: Data Models in Practice · id s15 · Booklet section: 1.5.3</sub>
 
 </details>
 
@@ -290,7 +290,7 @@ In our test the failed inserts consumed values: the next customer got id 4, not 
 
 Metadata = data about data. In data spaces, the DCAT catalog is essentially metadata.
 
-<sub>Section: Data Models in Practice · id s16</sub>
+<sub>Section: Data Models in Practice · id s16 · Booklet section: 1.3, 1.5</sub>
 
 </details>
 
@@ -308,7 +308,7 @@ Metadata = data about data. In data spaces, the DCAT catalog is essentially meta
 
 Pydantic rejected country 'de', status 'LOST', quantity 0 and 3 decimals before anything reached the database.
 
-<sub>Section: Data Models in Practice · id s17</sub>
+<sub>Section: Data Models in Practice · id s17 · Booklet section: 1.6</sub>
 
 </details>
 
@@ -326,7 +326,7 @@ Pydantic rejected country 'de', status 'LOST', quantity 0 and 3 decimals before 
 
 GENERATED ALWAYS protects the identity column; BY DEFAULT would allow manual values.
 
-<sub>Section: Data Models in Practice · id s18</sub>
+<sub>Section: Data Models in Practice · id s18 · Booklet section: 1.5.3</sub>
 
 </details>
 
@@ -344,7 +344,7 @@ GENERATED ALWAYS protects the identity column; BY DEFAULT would allow manual val
 
 PostgreSQL lists it in the column-constraint grammar, but conceptually it sets a value instead of limiting values.
 
-<sub>Section: Data Models in Practice · id s19</sub>
+<sub>Section: Data Models in Practice · id s19 · Booklet section: 1.5.3</sub>
 
 </details>
 
@@ -362,6 +362,6 @@ PostgreSQL lists it in the column-constraint grammar, but conceptually it sets a
 
 Relations are expressed with keys; the database enforces them as constraints.
 
-<sub>Section: Data Models in Practice · id s20</sub>
+<sub>Section: Data Models in Practice · id s20 · Booklet section: 1.5.3, 1.5.2</sub>
 
 </details>

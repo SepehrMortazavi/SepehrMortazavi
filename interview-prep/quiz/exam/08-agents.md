@@ -20,7 +20,7 @@ LLM basics, tool calling, agent loop, guardrails, MCP, RAG pipeline.
 
 Everything else (tools, retrieval, memory) is built around the model by the application.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a1</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a1 · Booklet section: 4.2</sub>
 
 </details>
 
@@ -38,7 +38,7 @@ Everything else (tools, retrieval, memory) is built around the model by the appl
 
 Anything outside the context window does not exist for the model in that request.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a2</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a2 · Booklet section: 4.2</sub>
 
 </details>
 
@@ -56,7 +56,7 @@ Anything outside the context window does not exist for the model in that request
 
 This is the motivation for RAG and tool calling.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a3</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a3 · Booklet section: 4.2</sub>
 
 </details>
 
@@ -74,7 +74,7 @@ This is the motivation for RAG and tool calling.
 
 Mitigations: grounding in retrieved sources, citations, instructions to say 'I don't know', verification by tools.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a4</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a4 · Booklet section: 4.2, 4.6</sub>
 
 </details>
 
@@ -92,7 +92,7 @@ Mitigations: grounding in retrieved sources, citations, instructions to say 'I d
 
 In the Messages API: the response has stop_reason 'tool_use' with tool_use blocks; the app sends back tool_result blocks with matching tool_use_id.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a5</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a5 · Booklet section: 4.3</sub>
 
 </details>
 
@@ -110,7 +110,7 @@ In the Messages API: the response has stop_reason 'tool_use' with tool_use block
 
 Good descriptions matter: they are the model's only documentation of the tool.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a6</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a6 · Booklet section: 4.3</sub>
 
 </details>
 
@@ -128,7 +128,7 @@ Good descriptions matter: they are the model's only documentation of the tool.
 
 In code: while True → messages.create → if stop_reason == 'end_turn': break → run tools → append tool_result.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a7</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a7 · Booklet section: 4.4</sub>
 
 </details>
 
@@ -146,7 +146,7 @@ In code: while True → messages.create → if stop_reason == 'end_turn': break 
 
 Rule of thumb: use the simplest thing that works; agents trade predictability for flexibility.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a8</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a8 · Booklet section: 4.4</sub>
 
 </details>
 
@@ -164,7 +164,7 @@ Rule of thumb: use the simplest thing that works; agents trade predictability fo
 
 Therefore: treat tool results and retrieved text as data, and enforce permissions outside the model.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a9</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a9 · Booklet section: 4.4</sub>
 
 </details>
 
@@ -182,7 +182,7 @@ Therefore: treat tool results and retrieved text as data, and enforce permission
 
 Our MCP server refused the price contract in code (agent mandate), regardless of what the model wanted. A prompt is guidance, not a security boundary.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a10</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a10 · Booklet section: 4.4, 4.7</sub>
 
 </details>
 
@@ -200,7 +200,7 @@ Our MCP server refused the price contract in code (agent mandate), regardless of
 
 The stock request (purpose production-planning) succeeded with an agreement id as provenance. This shows a guardrail in code plus human-in-the-loop.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a11</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a11 · Booklet section: 4.7</sub>
 
 </details>
 
@@ -218,7 +218,7 @@ The stock request (purpose production-planning) succeeded with an agreement id a
 
 It connects a model application to tools. It does not define contracts, policies or organizational identity.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a12</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a12 · Booklet section: 4.5</sub>
 
 </details>
 
@@ -236,7 +236,7 @@ It connects a model application to tools. It does not define contracts, policies
 
 The host enforces security policies and user consent.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a13</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a13 · Booklet section: 4.5</sub>
 
 </details>
 
@@ -254,7 +254,7 @@ The host enforces security policies and user consent.
 
 Tools: functions the model may call. Resources: data to read. Prompts: reusable prompt templates.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a14</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a14 · Booklet section: 4.5</sub>
 
 </details>
 
@@ -272,7 +272,7 @@ Tools: functions the model may call. Resources: data to read. Prompts: reusable 
 
 tools/list returned name, description and inputSchema; tools/call returned content blocks with the result.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a15</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a15 · Booklet section: 4.5</sub>
 
 </details>
 
@@ -288,9 +288,9 @@ tools/list returned name, description and inputSchema; tools/call returned conte
 
 **B.** Next-generation connectors that let agents access data spaces at reasoning time, e.g. via MCP: our MCP server wrapped a connector's catalog, negotiation and transfer
 
-The agent called two tools; identity, policy checks, contract and token handling stayed inside the connector.
+The agent saw only two tools; the connector address, the negotiation, the data-plane token, the mandate check and the audit log stayed in the code behind the MCP server.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a16</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a16 · Booklet section: 5.6, 4.7</sub>
 
 </details>
 
@@ -308,7 +308,7 @@ The agent called two tools; identity, policy checks, contract and token handling
 
 Introduced by Lewis et al. (2020). The model's weights stay unchanged.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a17</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a17 · Booklet section: 4.6</sub>
 
 </details>
 
@@ -326,7 +326,7 @@ Introduced by Lewis et al. (2020). The model's weights stay unchanged.
 
 The first three steps happen offline (indexing); the rest per question.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a18</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a18 · Booklet section: 4.6</sub>
 
 </details>
 
@@ -344,7 +344,7 @@ The first three steps happen offline (indexing); the rest per question.
 
 Similarity is usually measured with cosine similarity. Our demo used TF-IDF vectors as a simple stand-in for neural embeddings.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a19</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a19 · Booklet section: 4.6</sub>
 
 </details>
 
@@ -360,9 +360,9 @@ Similarity is usually measured with cosine similarity. Our demo used TF-IDF vect
 
 **C.** Chunking: the fact was split at a chunk boundary and only the first chunk was retrieved
 
-Chunk size and overlap are real design parameters; bad boundaries lose information.
+Chunk size, overlap and k interact: the chunk with the complete sentence ranked third (0.237) and k was 2.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a20</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a20 · Booklet section: 4.6</sub>
 
 </details>
 
@@ -380,7 +380,7 @@ Chunk size and overlap are real design parameters; bad boundaries lose informati
 
 In our run the buyer role never received the quality report, and the model answered 'I don't know'. Whatever is in the context can leak.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a21</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a21 · Booklet section: 4.6</sub>
 
 </details>
 
@@ -398,7 +398,7 @@ In our run the buyer role never received the quality report, and the model answe
 
 Research roles expect you to say how you would measure that something is better.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a22</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a22 · Booklet section: 4.6</sub>
 
 </details>
 
@@ -416,7 +416,7 @@ Research roles expect you to say how you would measure that something is better.
 
 RAG suits changing or access-controlled knowledge, because documents and permissions can be updated without retraining.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a23</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a23 · Booklet section: 4.6, 4.2</sub>
 
 </details>
 
@@ -434,7 +434,7 @@ RAG suits changing or access-controlled knowledge, because documents and permiss
 
 The model proposes; the surrounding system executes, remembers and constrains.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a24</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a24 · Booklet section: 4.4</sub>
 
 </details>
 
@@ -452,7 +452,7 @@ The model proposes; the surrounding system executes, remembers and constrains.
 
 The loop: call the model, if stop_reason is end_turn break, otherwise run the tool_use blocks and append tool_result blocks.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a25</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a25 · Booklet section: 4.3, 4.4</sub>
 
 </details>
 
@@ -470,7 +470,7 @@ The loop: call the model, if stop_reason is end_turn break, otherwise run the to
 
 The id is generated by the model side ("toolu_...") and must be echoed back unchanged.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a26</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a26 · Booklet section: 4.3</sub>
 
 </details>
 
@@ -486,9 +486,9 @@ The id is generated by the model side ("toolu_...") and must be echoed back unch
 
 **D.** A notification has no id and gets no response; a request has an id that the response repeats
 
-In our raw run, notifications/initialized had no id and no reply; initialize, tools/list and tools/call had ids 1 to 4.
+In our raw run, notifications/initialized had no id and no reply; initialize, tools/list and two tools/call requests had ids 1 to 4.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a27</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a27 · Booklet section: 4.5</sub>
 
 </details>
 
@@ -506,43 +506,43 @@ In our raw run, notifications/initialized had no id and no reply; initialize, to
 
 MCP has no notion of contract negotiation, usage policies or organizational credentials. DSP has no notion of models or tools.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a28</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a28 · Booklet section: 4.5, 4.7</sub>
 
 </details>
 
 ### 29. Our request_data tool returned 'provenance' next to the data. What was in it, and why does it matter?
 
 - **A.** The names of the employees who approved the contract, so that responsibility is documented for audits
-- **B.** The provider's DID, the agreement id and the allowed use, so every answer of the agent can be traced to a source and its usage conditions
+- **B.** The provider's id, the agreement id and the allowed purpose, so every answer of the agent can be traced to a source and its usage conditions
 - **C.** The full ID token and the EDR token, so the agent can call the provider's data plane again without the connector in all of its later tool calls
 - **D.** The model's reasoning steps and token usage, so the cost of every answer can be charged to the right department
 
 <details>
 <summary>Show answer</summary>
 
-**B.** The provider's DID, the agreement id and the allowed use, so every answer of the agent can be traced to a source and its usage conditions
+**B.** The provider's id, the agreement id and the allowed purpose, so every answer of the agent can be traced to a source and its usage conditions
 
 Traceability is one of the quality goals in 'AI Spaces' (transparency, traceability, auditability).
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a29</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a29 · Booklet section: 4.7, 5.5.3</sub>
 
 </details>
 
-### 30. The MCP tool compared the purpose stated by the agent with the purpose in the offer before negotiating. Which kind of control is this?
+### 30. Before it started a negotiation, our MCP tool request_data made two checks in code. Which ones?
 
-- **A.** Transport security between the MCP client and the MCP server, comparable to TLS
-- **B.** Usage control enforced on the consumer side, in code, before its own agent may use the data
-- **C.** Prompt engineering: the tool description asks the model to state a correct purpose
-- **D.** Access control enforced by the provider, based on the consumer's verifiable credentials
+- **A.** The model's answer must cite a source, and the cited source must be among the chunks that were retrieved for the question
+- **B.** The purpose stated by the agent must equal the purpose published with the offer, and that purpose must be within the agent's mandate
+- **C.** The dataset must be smaller than the context window, and its price must be below a limit set in the system prompt
+- **D.** The agent's API key must be valid, and the provider's TLS certificate must have been issued by a trusted certificate authority
 
 <details>
 <summary>Show answer</summary>
 
-**B.** Usage control enforced on the consumer side, in code, before its own agent may use the data
+**B.** The purpose stated by the agent must equal the purpose published with the offer, and that purpose must be within the agent's mandate
 
-The provider could not verify 'purpose' from credentials. The consuming organization can still bind its own agent to the agreed purpose.
+If either check fails, the tool returns 'human approval required' and writes the refusal to the audit log. The provider could not verify the purpose; the consuming organization still binds its own agent to it.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a30</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a30 · Booklet section: 4.7, 3.7</sub>
 
 </details>
 
@@ -558,9 +558,9 @@ The provider could not verify 'purpose' from credentials. The consuming organiza
 
 **B.** So that a fact which falls on a chunk boundary is still complete in at least one chunk
 
-Our chunks had 28 words with 8 words overlap; even so one sentence was cut, which the model noticed.
+Our chunks had 28 words with 8 words overlap. The complete sentence was in the second chunk, but with k = 2 that chunk was not retrieved.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a31</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a31 · Booklet section: 4.6</sub>
 
 </details>
 
@@ -578,7 +578,7 @@ Our chunks had 28 words with 8 words overlap; even so one sentence was cut, whic
 
 The pipeline is identical; only the vectorizer changes. Neural embeddings place texts with similar meaning close together.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a32</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a32 · Booklet section: 4.6</sub>
 
 </details>
 
@@ -596,6 +596,6 @@ The pipeline is identical; only the vectorizer changes. Neural embeddings place 
 
 In our run k was 2 and the best chunk scored 0.494.
 
-<sub>Section: LLMs, Agents, MCP &amp; RAG · id a33</sub>
+<sub>Section: LLMs, Agents, MCP &amp; RAG · id a33 · Booklet section: 4.6</sub>
 
 </details>

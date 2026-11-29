@@ -6,7 +6,7 @@ A study booklet, an exam with 215 questions, and the code that was really execut
 
 | How | Where |
 |---|---|
-| PDF, 79 pages | [`jozveh/Jozveh-Data-Ecosystems.pdf`](jozveh/Jozveh-Data-Ecosystems.pdf) |
+| PDF, 83 pages | [`jozveh/Jozveh-Data-Ecosystems.pdf`](jozveh/Jozveh-Data-Ecosystems.pdf) |
 | On GitHub | [`jozveh/README.md`](jozveh/README.md) |
 | One HTML file, offline | [`jozveh/jozveh.html`](jozveh/jozveh.html) (download and open in a browser) |
 
@@ -31,6 +31,9 @@ same order: definition, explanation, kinds, relation to the job.
 |---|---|---|
 | Read on GitHub | [`quiz/exam/`](quiz/exam/README.md) | One exam per section and a [comprehensive exam](quiz/exam/comprehensive.md). Answers and explanations open with "Show answer". Works in the browser and in the GitHub mobile app. |
 | Interactive, offline | [`quiz/exam.html`](quiz/exam.html) | Download the file and open it in any browser. Practice mode repeats wrong answers until you get them right. Exam mode asks 20, 50 or all questions once and scores each section. Progress is kept in that browser. |
+
+Every question names the booklet section that explains its answer (`Booklet section: 3.5.2`), and all
+questions were checked against the booklet text.
 
 Ten sections: the role and the AI Spaces paper, data and information models, data models in practice (SQL),
 networks and protocols, HTTP/APIs/REST, data spaces (DSP, DCP, ODRL, EDC), EDC in practice, LLMs/agents/MCP/RAG,

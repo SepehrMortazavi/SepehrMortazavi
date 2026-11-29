@@ -20,7 +20,7 @@ Data vs information, DIKW, information model vs data model, serialization.
 
 That is the standard vocabulary definition. 'Processed facts with context' describes information, not data.
 
-<sub>Section: Data, Information &amp; Models · id d1</sub>
+<sub>Section: Data, Information &amp; Models · id d1 · Booklet section: 1.1</sub>
 
 </details>
 
@@ -38,7 +38,7 @@ That is the standard vocabulary definition. 'Processed facts with context' descr
 
 Data becomes information when context (what, where, when) gives it meaning.
 
-<sub>Section: Data, Information &amp; Models · id d2</sub>
+<sub>Section: Data, Information &amp; Models · id d2 · Booklet section: 1.2</sub>
 
 </details>
 
@@ -56,7 +56,7 @@ Data becomes information when context (what, where, when) gives it meaning.
 
 Data is the base; adding context gives information; understanding and applying it gives knowledge, then wisdom.
 
-<sub>Section: Data, Information &amp; Models · id d3</sub>
+<sub>Section: Data, Information &amp; Models · id d3 · Booklet section: 1.2</sub>
 
 </details>
 
@@ -74,7 +74,7 @@ Data is the base; adding context gives information; understanding and applying i
 
 Information models live at the conceptual level; data models are lower-level and implementation/technology-specific.
 
-<sub>Section: Data, Information &amp; Models · id d4</sub>
+<sub>Section: Data, Information &amp; Models · id d4 · Booklet section: 1.4</sub>
 
 </details>
 
@@ -92,7 +92,7 @@ Information models live at the conceptual level; data models are lower-level and
 
 Same concepts, concrete technology: tables, columns, types, keys, constraints.
 
-<sub>Section: Data, Information &amp; Models · id d5</sub>
+<sub>Section: Data, Information &amp; Models · id d5 · Booklet section: 1.5, 1.4</sub>
 
 </details>
 
@@ -110,7 +110,7 @@ Same concepts, concrete technology: tables, columns, types, keys, constraints.
 
 One meaning, many implementations. That is why organizations can keep different databases yet agree on one shared information model.
 
-<sub>Section: Data, Information &amp; Models · id d6</sub>
+<sub>Section: Data, Information &amp; Models · id d6 · Booklet section: 1.4, 1.5</sub>
 
 </details>
 
@@ -128,7 +128,7 @@ One meaning, many implementations. That is why organizations can keep different 
 
 UML class diagrams show classes, attributes, relationships and cardinalities without technology details.
 
-<sub>Section: Data, Information &amp; Models · id d7</sub>
+<sub>Section: Data, Information &amp; Models · id d7 · Booklet section: 1.4</sub>
 
 </details>
 
@@ -146,7 +146,7 @@ UML class diagrams show classes, attributes, relationships and cardinalities wit
 
 Shared definitions (what is a 'customer', 'order', 'patient', 'country code') are the basis of interoperability.
 
-<sub>Section: Data, Information &amp; Models · id d8</sub>
+<sub>Section: Data, Information &amp; Models · id d8 · Booklet section: 1.4, 1.8</sub>
 
 </details>
 
@@ -162,9 +162,9 @@ Shared definitions (what is a 'customer', 'order', 'patient', 'country code') ar
 
 **D.** Systems can not only exchange data but also interpret it with the same meaning
 
-Receiving bytes is not enough; both sides must understand them identically (technical, syntactic, semantic, organizational levels).
+Receiving bytes is not enough; both sides must understand them identically. The European Interoperability Framework names four layers: legal, organisational, semantic and technical.
 
-<sub>Section: Data, Information &amp; Models · id d9</sub>
+<sub>Section: Data, Information &amp; Models · id d9 · Booklet section: 1.8</sub>
 
 </details>
 
@@ -182,7 +182,7 @@ Receiving bytes is not enough; both sides must understand them identically (tech
 
 json.dumps() serializes; json.loads() deserializes. In FastAPI, Pydantic does it automatically.
 
-<sub>Section: Data, Information &amp; Models · id d10</sub>
+<sub>Section: Data, Information &amp; Models · id d10 · Booklet section: 1.7</sub>
 
 </details>
 
@@ -200,7 +200,7 @@ json.dumps() serializes; json.loads() deserializes. In FastAPI, Pydantic does it
 
 JSON-LD = JSON + Linked Data. The Dataspace Protocol uses it for its messages.
 
-<sub>Section: Data, Information &amp; Models · id d11</sub>
+<sub>Section: Data, Information &amp; Models · id d11 · Booklet section: 1.7</sub>
 
 </details>
 
@@ -218,7 +218,7 @@ JSON-LD = JSON + Linked Data. The Dataspace Protocol uses it for its messages.
 
 In practice both are combined: JSON keys are small labels, and the exact definitions live in an agreed information model.
 
-<sub>Section: Data, Information &amp; Models · id d12</sub>
+<sub>Section: Data, Information &amp; Models · id d12 · Booklet section: 1.2</sub>
 
 </details>
 
@@ -236,7 +236,7 @@ In practice both are combined: JSON keys are small labels, and the exact definit
 
 DCAT describes datasets/catalogs; ODRL expresses permissions, prohibitions and duties.
 
-<sub>Section: Data, Information &amp; Models · id d13</sub>
+<sub>Section: Data, Information &amp; Models · id d13 · Booklet section: 1.4, 3.5</sub>
 
 </details>
 
@@ -254,6 +254,6 @@ DCAT describes datasets/catalogs; ODRL expresses permissions, prohibitions and d
 
 Serialization and deserialization must use the same format on both sides.
 
-<sub>Section: Data, Information &amp; Models · id d14</sub>
+<sub>Section: Data, Information &amp; Models · id d14 · Booklet section: 1.7</sub>
 
 </details>

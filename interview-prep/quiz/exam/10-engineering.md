@@ -20,7 +20,7 @@ Architecture, resilience, testing, containers, CI/CD, open source, standards, de
 
 Architecture answers: which elements, which interfaces between them, and why it was decided this way.
 
-<sub>Section: Engineering, Research &amp; the Case · id g1</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g1 · Booklet section: 6.1</sub>
 
 </details>
 
@@ -38,7 +38,7 @@ Architecture answers: which elements, which interfaces between them, and why it 
 
 The same reasoning applies to both systems, which makes the thesis a good bridge in an interview.
 
-<sub>Section: Engineering, Research &amp; the Case · id g2</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g2 · Booklet section: 6.1, 3.8.1</sub>
 
 </details>
 
@@ -56,7 +56,7 @@ The same reasoning applies to both systems, which makes the thesis a good bridge
 
 Other documentation tools: arc42 (document template), the C4 model (four diagram levels) and UML.
 
-<sub>Section: Engineering, Research &amp; the Case · id g3</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g3 · Booklet section: 6.1</sub>
 
 </details>
 
@@ -74,7 +74,7 @@ Other documentation tools: arc42 (document template), the C4 model (four diagram
 
 Resilience patterns: timeout, retry with increasing delay, circuit breaker.
 
-<sub>Section: Engineering, Research &amp; the Case · id g4</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g4 · Booklet section: 6.1, 2.8</sub>
 
 </details>
 
@@ -92,7 +92,7 @@ Resilience patterns: timeout, retry with increasing delay, circuit breaker.
 
 Unit: one function in isolation. Contract: conformance to an interface or specification. End-to-end: the whole path as a user sees it.
 
-<sub>Section: Engineering, Research &amp; the Case · id g5</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g5 · Booklet section: 6.2, 7.2 step 6</sub>
 
 </details>
 
@@ -110,7 +110,7 @@ Unit: one function in isolation. Contract: conformance to an interface or specif
 
 For this booklet only single functional runs were made, not a statistical evaluation.
 
-<sub>Section: Engineering, Research &amp; the Case · id g6</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g6 · Booklet section: 6.2, 7.2 step 6</sub>
 
 </details>
 
@@ -128,7 +128,7 @@ For this booklet only single functional runs were made, not a statistical evalua
 
 Hence containers are smaller and start faster.
 
-<sub>Section: Engineering, Research &amp; the Case · id g7</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g7 · Booklet section: 6.3</sub>
 
 </details>
 
@@ -146,7 +146,7 @@ Hence containers are smaller and start faster.
 
 A Dockerfile describes how to build the image; Docker Compose starts several containers together.
 
-<sub>Section: Engineering, Research &amp; the Case · id g8</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g8 · Booklet section: 6.3</sub>
 
 </details>
 
@@ -162,9 +162,9 @@ A Dockerfile describes how to build the image; Docker Compose starts several con
 
 **C.** Every change is built and tested automatically as soon as it is pushed to the shared repository
 
-Continuous delivery then releases the tested version automatically.
+Continuous delivery then keeps every tested version ready to release; continuous deployment also releases it automatically.
 
-<sub>Section: Engineering, Research &amp; the Case · id g9</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g9 · Booklet section: 6.5</sub>
 
 </details>
 
@@ -180,9 +180,9 @@ Continuous delivery then releases the tested version automatically.
 
 **A.** Logs, metrics and traces
 
-OpenTelemetry is the common standard for collecting them. In our EDC run the connector log was the only way to see internal states.
+OpenTelemetry is the common standard for collecting them. In our EDC run the connector log was the most complete source for the intermediate states of a negotiation.
 
-<sub>Section: Engineering, Research &amp; the Case · id g10</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g10 · Booklet section: 6.5</sub>
 
 </details>
 
@@ -200,7 +200,7 @@ OpenTelemetry is the common standard for collecting them. In our EDC run the con
 
 At the Eclipse Foundation contributors accept the Eclipse Contributor Agreement and committers are elected.
 
-<sub>Section: Engineering, Research &amp; the Case · id g11</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g11 · Booklet section: 6.6</sub>
 
 </details>
 
@@ -218,7 +218,7 @@ At the Eclipse Foundation contributors accept the Eclipse Contributor Agreement 
 
 The AI Spaces paper stresses investment in reference implementations and early engagement in standardization.
 
-<sub>Section: Engineering, Research &amp; the Case · id g12</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g12 · Booklet section: 6.7</sub>
 
 </details>
 
@@ -236,7 +236,7 @@ The AI Spaces paper stresses investment in reference implementations and early e
 
 A typical paper follows the same order: problem, related work, requirements, design, implementation, evaluation, limitations.
 
-<sub>Section: Engineering, Research &amp; the Case · id g13</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g13 · Booklet section: 6.8, 7.2 step 9</sub>
 
 </details>
 
@@ -254,7 +254,7 @@ A typical paper follows the same order: problem, related work, requirements, des
 
 The second group is IETF, the third industrial and messaging technology, the fourth Eclipse specifications and software.
 
-<sub>Section: Engineering, Research &amp; the Case · id g14</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g14 · Booklet section: 6.7</sub>
 
 </details>
 
@@ -272,7 +272,7 @@ The second group is IETF, the third industrial and messaging technology, the fou
 
 A narrow, purpose-built tool surface is easier to secure and to audit than a general administration interface.
 
-<sub>Section: Engineering, Research &amp; the Case · id g15</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g15 · Booklet section: 7.2 step 4, 4.7</sub>
 
 </details>
 
@@ -290,7 +290,7 @@ A narrow, purpose-built tool surface is easier to secure and to audit than a gen
 
 The error said the left operand was not bound to any scopes and not bound to any functions.
 
-<sub>Section: Engineering, Research &amp; the Case · id g16</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g16 · Booklet section: 7.2 step 5, 3.8.4</sub>
 
 </details>
 
@@ -308,6 +308,6 @@ The error said the left operand was not bound to any scopes and not bound to any
 
 A third option: a declared purpose in the request that the provider checks with a policy function; the purpose itself cannot be proven.
 
-<sub>Section: Engineering, Research &amp; the Case · id g17</sub>
+<sub>Section: Engineering, Research &amp; the Case · id g17 · Booklet section: 7.2 step 3</sub>
 
 </details>

@@ -20,7 +20,7 @@ Real run of the EDC samples: Management API calls, states, EDR, data plane, poli
 
 Sample calls: POST /management/v3/assets, /policydefinitions, /contractdefinitions.
 
-<sub>Section: EDC in Practice · id e1</sub>
+<sub>Section: EDC in Practice · id e1 · Booklet section: 3.8.3, 3.8.6</sub>
 
 </details>
 
@@ -38,7 +38,7 @@ Sample calls: POST /management/v3/assets, /policydefinitions, /contractdefinitio
 
 The catalog showed only public properties (name, contenttype), the offer and the distributions.
 
-<sub>Section: EDC in Practice · id e2</sub>
+<sub>Section: EDC in Practice · id e2 · Booklet section: 3.8.3, 3.8.6</sub>
 
 </details>
 
@@ -56,7 +56,7 @@ The catalog showed only public properties (name, contenttype), the offer and the
 
 The third part changes between catalog requests, so always use the offer id from a fresh catalog.
 
-<sub>Section: EDC in Practice · id e3</sub>
+<sub>Section: EDC in Practice · id e3 · Booklet section: 3.8.6</sub>
 
 </details>
 
@@ -72,27 +72,27 @@ The third part changes between catalog requests, so always use the offer id from
 
 **B.** The consumer connector sends a DSP ContractRequestMessage to the provider's protocol endpoint and both connectors run the negotiation state machine
 
-Management API objects are EDC-internal commands; DSP messages are the interoperable protocol. Logs showed 'DSP: Incoming ContractRequestMessage'.
+Management API objects are EDC-internal commands; DSP messages are the interoperable protocol. The provider's log showed 'DSP: Incoming ContractRequestMessage'.
 
-<sub>Section: EDC in Practice · id e4</sub>
+<sub>Section: EDC in Practice · id e4 · Booklet section: 3.8.2, 3.8.5</sub>
 
 </details>
 
 ### 5. After starting the negotiation the Management API returned only an id. How do you learn the outcome?
 
 - **A.** The outcome is contained in the same HTTP response, because the Management API blocks until the provider has answered with the final agreement
-- **B.** The negotiation is asynchronous: poll GET …/contractnegotiations/{id} (or subscribe to events) until the state is FINALIZED or TERMINATED
+- **B.** The negotiation is asynchronous: poll GET …/contractnegotiations/{id} (or register a callback address for events) until the state is FINALIZED or TERMINATED
 - **C.** The provider's Management API must be queried, because only the provider stores the state of a negotiation
 - **D.** The data plane reports it: a successful negotiation is recognizable by the first data request returning HTTP 200
 
 <details>
 <summary>Show answer</summary>
 
-**B.** The negotiation is asynchronous: poll GET …/contractnegotiations/{id} (or subscribe to events) until the state is FINALIZED or TERMINATED
+**B.** The negotiation is asynchronous: poll GET …/contractnegotiations/{id} (or register a callback address for events) until the state is FINALIZED or TERMINATED
 
-Polling showed INITIAL, REQUESTED, FINALIZED, and then a contractAgreementId.
+One of our runs showed INITIAL, REQUESTED, AGREED, VERIFIED, FINALIZED and then a contractAgreementId. Polling only sees the state of that moment.
 
-<sub>Section: EDC in Practice · id e5</sub>
+<sub>Section: EDC in Practice · id e5 · Booklet section: 3.8.5</sub>
 
 </details>
 
@@ -110,7 +110,7 @@ Polling showed INITIAL, REQUESTED, FINALIZED, and then a contractAgreementId.
 
 DSP defines REQUESTED, OFFERED, ACCEPTED, AGREED, VERIFIED, FINALIZED, TERMINATED.
 
-<sub>Section: EDC in Practice · id e6</sub>
+<sub>Section: EDC in Practice · id e6 · Booklet section: 3.8.5</sub>
 
 </details>
 
@@ -128,7 +128,7 @@ DSP defines REQUESTED, OFFERED, ACCEPTED, AGREED, VERIFIED, FINALIZED, TERMINATE
 
 Every DSP message after the first carries both pids so each side can find its own process.
 
-<sub>Section: EDC in Practice · id e7</sub>
+<sub>Section: EDC in Practice · id e7 · Booklet section: 3.8.5, 3.5.2</sub>
 
 </details>
 
@@ -146,7 +146,7 @@ Every DSP message after the first carries both pids so each side can find its ow
 
 Real output: endpoint http://localhost:19291/public, authType bearer, authorization eyJ… (a JWT).
 
-<sub>Section: EDC in Practice · id e8</sub>
+<sub>Section: EDC in Practice · id e8 · Booklet section: 3.8.6</sub>
 
 </details>
 
@@ -162,9 +162,9 @@ Real output: endpoint http://localhost:19291/public, authType bearer, authorizat
 
 **C.** It is a JWT signed by the provider with an asymmetric key and issued for this consumer; the provider's data plane verifies it on every request
 
-The token is bound to the transfer; when the transfer ends it stops working.
+A wrong token got 403 in our run. In the simulation a pull after the provider had terminated the transfer got 403 as well.
 
-<sub>Section: EDC in Practice · id e9</sub>
+<sub>Section: EDC in Practice · id e9 · Booklet section: 3.8.6, 2.11</sub>
 
 </details>
 
@@ -182,7 +182,7 @@ The token is bound to the transfer; when the transfer ends it stops working.
 
 Authentication missing → 401; token present but not valid for this transfer → 403.
 
-<sub>Section: EDC in Practice · id e10</sub>
+<sub>Section: EDC in Practice · id e10 · Booklet section: 3.8.6, 2.8</sub>
 
 </details>
 
@@ -200,7 +200,7 @@ Authentication missing → 401; token present but not valid for this transfer �
 
 The data plane acts as a proxy to the backend named in the asset's dataAddress. With a reachable local backend the same flow returned 200.
 
-<sub>Section: EDC in Practice · id e11</sub>
+<sub>Section: EDC in Practice · id e11 · Booklet section: 3.8.6</sub>
 
 </details>
 
@@ -218,7 +218,7 @@ The data plane acts as a proxy to the backend named in the asset's dataAddress. 
 
 With region 'eu' the same request reached FINALIZED.
 
-<sub>Section: EDC in Practice · id e12</sub>
+<sub>Section: EDC in Practice · id e12 · Booklet section: 3.8.4</sub>
 
 </details>
 
@@ -236,7 +236,7 @@ With region 'eu' the same request reached FINALIZED.
 
 The same policy can be evaluated at several points with different available information.
 
-<sub>Section: EDC in Practice · id e13</sub>
+<sub>Section: EDC in Practice · id e13 · Booklet section: 3.8.4</sub>
 
 </details>
 
@@ -254,7 +254,7 @@ The same policy can be evaluated at several points with different available info
 
 Without a function for an operand the engine cannot enforce that constraint. Our Python POLICY_FUNCTIONS table mirrors this idea.
 
-<sub>Section: EDC in Practice · id e14</sub>
+<sub>Section: EDC in Practice · id e14 · Booklet section: 3.8.4</sub>
 
 </details>
 
@@ -270,9 +270,9 @@ Without a function for an operand the engine cannot enforce that constraint. Our
 
 **D.** v3 logs a deprecation notice; v4 is the current version
 
-The transfer samples we ran used /management/v3 with EDC 0.18.1; the current samples use /management/v4.
+The transfer samples we ran used /management/v3 with EDC 0.18.1 and logged a deprecation warning; the policy sample from the current repository used v4 with EDC 1.0.0-RC8.
 
-<sub>Section: EDC in Practice · id e15</sub>
+<sub>Section: EDC in Practice · id e15 · Booklet section: 3.8.2, 3.8.6</sub>
 
 </details>
 
@@ -290,7 +290,7 @@ The transfer samples we ran used /management/v3 with EDC 0.18.1; the current sam
 
 A pushed finite dataset completes; a pull transfer to an API stays STARTED until someone ends it.
 
-<sub>Section: EDC in Practice · id e16</sub>
+<sub>Section: EDC in Practice · id e16 · Booklet section: 3.8.6, 3.5.3</sub>
 
 </details>
 
@@ -308,24 +308,24 @@ A pushed finite dataset completes; a pull transfer to an API stays STARTED until
 
 The consumer picks one of the offered formats in its transfer request (transferType).
 
-<sub>Section: EDC in Practice · id e17</sub>
+<sub>Section: EDC in Practice · id e17 · Booklet section: 3.5.1, 3.8.6</sub>
 
 </details>
 
-### 18. How should you honestly describe hands-on EDC experience gained from this preparation?
+### 18. How should you honestly describe EDC experience gained from this preparation?
 
-- **A.** 'I ran the official samples locally and traced the Management API calls and DSP messages in the logs', not project experience
+- **A.** Say exactly what you did yourself: 'I ran the official samples locally' only if you did; otherwise 'I studied the outputs and the client code of a sample run'
 - **B.** 'I am familiar with all EDC extensions and contributed to them', because I read the sample configuration files
-- **C.** 'I have operated EDC connectors in production for several partners', because the samples behave like production systems in every respect
-- **D.** 'I have no knowledge of EDC at all', because running samples does not count as any kind of experience
+- **C.** 'I have operated EDC connectors in production for several industrial partners', because the samples behave like production systems in every respect
+- **D.** 'I have no knowledge of EDC at all', because studying or running samples does not count as any kind of experience
 
 <details>
 <summary>Show answer</summary>
 
-**A.** 'I ran the official samples locally and traced the Management API calls and DSP messages in the logs', not project experience
+**A.** Say exactly what you did yourself: 'I ran the official samples locally' only if you did; otherwise 'I studied the outputs and the client code of a sample run'
 
 Interviewers who build these components notice overstated claims immediately; precise, modest statements are credible.
 
-<sub>Section: EDC in Practice · id e18</sub>
+<sub>Section: EDC in Practice · id e18 · Booklet section: 3.8.7</sub>
 
 </details>

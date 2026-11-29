@@ -93,6 +93,9 @@ def build_html(text, font_dir):
         table.wrap(wrap)
     mark_ltr_blocks(soup)
     isolate_latin(soup)
+    for code in soup.find_all("code"):              # short inline code stays on one line
+        if not code.find_parent("pre") and len(code.get_text()) <= 36:
+            code["class"] = code.get("class", []) + ["nw"]
 
     fonts = ""
     if font_dir:

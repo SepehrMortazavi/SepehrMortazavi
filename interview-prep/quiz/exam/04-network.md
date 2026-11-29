@@ -20,7 +20,7 @@ Protocol definition, TCP/IP layers, TCP vs UDP, handshakes, TLS, encapsulation.
 
 Format, meaning, order — including what happens on delay, loss or duplication.
 
-<sub>Section: Networks &amp; Protocols · id n1</sub>
+<sub>Section: Networks &amp; Protocols · id n1 · Booklet section: 2.2</sub>
 
 </details>
 
@@ -38,7 +38,7 @@ Format, meaning, order — including what happens on delay, loss or duplication.
 
 HTTP (application) over TCP (transport) over IP (internet) over Ethernet/Wi-Fi (link).
 
-<sub>Section: Networks &amp; Protocols · id n2</sub>
+<sub>Section: Networks &amp; Protocols · id n2 · Booklet section: 2.3</sub>
 
 </details>
 
@@ -56,7 +56,7 @@ HTTP (application) over TCP (transport) over IP (internet) over Ethernet/Wi-Fi (
 
 TCP segment (UDP datagram), IP packet, Ethernet frame.
 
-<sub>Section: Networks &amp; Protocols · id n3</sub>
+<sub>Section: Networks &amp; Protocols · id n3 · Booklet section: 2.3</sub>
 
 </details>
 
@@ -74,7 +74,7 @@ TCP segment (UDP datagram), IP packet, Ethernet frame.
 
 In our capture: 127.0.0.1 (IP), port 8000 (server) and 60514 (client ephemeral port).
 
-<sub>Section: Networks &amp; Protocols · id n4</sub>
+<sub>Section: Networks &amp; Protocols · id n4 · Booklet section: 2.3, 2.4</sub>
 
 </details>
 
@@ -92,7 +92,7 @@ In our capture: 127.0.0.1 (IP), port 8000 (server) and 60514 (client ephemeral p
 
 TCP: HTTP/1.1, HTTP/2, databases. UDP: DNS, live media, QUIC (HTTP/3).
 
-<sub>Section: Networks &amp; Protocols · id n5</sub>
+<sub>Section: Networks &amp; Protocols · id n5 · Booklet section: 2.4</sub>
 
 </details>
 
@@ -110,7 +110,7 @@ TCP: HTTP/1.1, HTTP/2, databases. UDP: DNS, live media, QUIC (HTTP/3).
 
 Our capture: [S], [S.], [.] — then data with [P.].
 
-<sub>Section: Networks &amp; Protocols · id n6</sub>
+<sub>Section: Networks &amp; Protocols · id n6 · Booklet section: 2.4</sub>
 
 </details>
 
@@ -128,7 +128,7 @@ Our capture: [S], [S.], [.] — then data with [P.].
 
 3156696805 + 93 = 3156696898. ACK numbers acknowledge bytes, not packets.
 
-<sub>Section: Networks &amp; Protocols · id n7</sub>
+<sub>Section: Networks &amp; Protocols · id n7 · Booklet section: 2.4</sub>
 
 </details>
 
@@ -146,7 +146,7 @@ Our capture: [S], [S.], [.] — then data with [P.].
 
 DNS resolves the host name to an IP address before the TCP connection starts (TCP 53 is used for large responses).
 
-<sub>Section: Networks &amp; Protocols · id n8</sub>
+<sub>Section: Networks &amp; Protocols · id n8 · Booklet section: 2.5</sub>
 
 </details>
 
@@ -164,7 +164,7 @@ DNS resolves the host name to an IP address before the TCP connection starts (TC
 
 ClientHello / ServerHello + Certificate + CertificateVerify + Finished. TCP still runs underneath.
 
-<sub>Section: Networks &amp; Protocols · id n9</sub>
+<sub>Section: Networks &amp; Protocols · id n9 · Booklet section: 2.6.2</sub>
 
 </details>
 
@@ -172,17 +172,17 @@ ClientHello / ServerHello + Certificate + CertificateVerify + Finished. TCP stil
 
 - **A.** That the server controls the private key belonging to the certificate it presented
 - **B.** That third parties on the network cannot read the content of the exchange
-- **C.** Which organization the peer is, what role it has and what it may do with the data
+- **C.** What role the peer has in a data space and what it is allowed to do with the data
 - **D.** That the data has not been modified on its way between client and server
 
 <details>
 <summary>Show answer</summary>
 
-**C.** Which organization the peer is, what role it has and what it may do with the data
+**C.** What role the peer has in a data space and what it is allowed to do with the data
 
-TLS proves control of a domain's certificate. Organizational identity and usage rights need e.g. DCP/Verifiable Credentials and ODRL policies.
+TLS proves control of the private key for a domain's certificate (OV and EV certificates also carry a validated organization name). Role and usage rights need e.g. DCP/Verifiable Credentials and ODRL policies.
 
-<sub>Section: Networks &amp; Protocols · id n10</sub>
+<sub>Section: Networks &amp; Protocols · id n10 · Booklet section: 2.6.2</sub>
 
 </details>
 
@@ -200,7 +200,7 @@ TLS proves control of a domain's certificate. Organizational identity and usage 
 
 HTTP → TLS record → TCP segment → IP packet → Ethernet frame. The receiver removes them in reverse (decapsulation).
 
-<sub>Section: Networks &amp; Protocols · id n11</sub>
+<sub>Section: Networks &amp; Protocols · id n11 · Booklet section: 2.3</sub>
 
 </details>
 
@@ -218,7 +218,7 @@ HTTP → TLS record → TCP segment → IP packet → Ethernet frame. The receiv
 
 Routers do not see HTTP content, especially not when it is encrypted by TLS.
 
-<sub>Section: Networks &amp; Protocols · id n12</sub>
+<sub>Section: Networks &amp; Protocols · id n12 · Booklet section: 2.7, 2.3</sub>
 
 </details>
 
@@ -236,7 +236,7 @@ Routers do not see HTTP content, especially not when it is encrypted by TLS.
 
 Without TLS both strings were readable in plain text. With TLS 1.3 (AES-256-GCM) nothing was readable.
 
-<sub>Section: Networks &amp; Protocols · id n13</sub>
+<sub>Section: Networks &amp; Protocols · id n13 · Booklet section: 2.6.2</sub>
 
 </details>
 
@@ -254,7 +254,7 @@ Without TLS both strings were readable in plain text. With TLS 1.3 (AES-256-GCM)
 
 HTTP/1.1 and HTTP/2 use TCP; HTTP/3 uses QUIC, which runs over UDP.
 
-<sub>Section: Networks &amp; Protocols · id n14</sub>
+<sub>Section: Networks &amp; Protocols · id n14 · Booklet section: 2.4, 2.8</sub>
 
 </details>
 
@@ -272,7 +272,7 @@ HTTP/1.1 and HTTP/2 use TCP; HTTP/3 uses QUIC, which runs over UDP.
 
 Larger messages are split by TCP into multiple segments.
 
-<sub>Section: Networks &amp; Protocols · id n15</sub>
+<sub>Section: Networks &amp; Protocols · id n15 · Booklet section: 2.3</sub>
 
 </details>
 
@@ -290,7 +290,7 @@ Larger messages are split by TCP into multiple segments.
 
 [S] SYN, [S.] SYN-ACK, [.] ACK, [P.] data push, [F.] FIN.
 
-<sub>Section: Networks &amp; Protocols · id n16</sub>
+<sub>Section: Networks &amp; Protocols · id n16 · Booklet section: 2.4</sub>
 
 </details>
 
@@ -308,7 +308,7 @@ Larger messages are split by TCP into multiple segments.
 
 DSP messages such as ContractRequestMessage travel as HTTPS request bodies.
 
-<sub>Section: Networks &amp; Protocols · id n17</sub>
+<sub>Section: Networks &amp; Protocols · id n17 · Booklet section: 2.2, 3.5</sub>
 
 </details>
 
@@ -326,7 +326,7 @@ DSP messages such as ContractRequestMessage travel as HTTPS request bodies.
 
 Relevant to industrial data systems (e.g. Factory-X uses OPC UA and the Asset Administration Shell).
 
-<sub>Section: Networks &amp; Protocols · id n18</sub>
+<sub>Section: Networks &amp; Protocols · id n18 · Booklet section: 2.2, 3.3</sub>
 
 </details>
 
@@ -344,7 +344,7 @@ Relevant to industrial data systems (e.g. Factory-X uses OPC UA and the Asset Ad
 
 A TCP connection is identified by source IP, source port, destination IP and destination port.
 
-<sub>Section: Networks &amp; Protocols · id n19</sub>
+<sub>Section: Networks &amp; Protocols · id n19 · Booklet section: 2.4</sub>
 
 </details>
 
@@ -362,6 +362,6 @@ A TCP connection is identified by source IP, source port, destination IP and des
 
 Decapsulation is encapsulation in reverse.
 
-<sub>Section: Networks &amp; Protocols · id n20</sub>
+<sub>Section: Networks &amp; Protocols · id n20 · Booklet section: 2.3, 2.7</sub>
 
 </details>
