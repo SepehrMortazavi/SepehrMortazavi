@@ -18,5 +18,8 @@ No scientific publications yet.
 ## Is your English good enough? / Englisch?
 English is B2 on my CV and German is C1.
 
+## Did you write all the code yourself? / Haben Sie den Code selbst geschrieben?
+I work with AI coding assistants (role-based agents in the thesis project and assistants in my other projects). I decide the architecture, the security design and the tests, review what is generated and run the checks. I can explain the components, for example how a token is validated, how tenants are isolated or why the pipeline pins actions to commit SHAs.
+
 ## Who built this demo? / Wer hat diese Demo gebaut?
 I built it with the help of an AI coding assistant. I decided what it should show, and I can explain every step: chunking, embeddings, the Chroma vector database, retrieval, the prompt and the local language model.

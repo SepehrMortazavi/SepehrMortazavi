@@ -78,7 +78,8 @@ def split_body(body: str, max_chars: int = CHUNK_CHARS, overlap: int = CHUNK_OVE
 
 def make_chunks(directory: Path = KNOWLEDGE_DIR) -> list[Chunk]:
     chunks: list[Chunk] = []
-    for path in sorted(Path(directory).glob("*.md")):
+    # knowledge/private/*.md is an optional overlay (git-ignored) for facts that should not be published
+    for path in sorted(Path(directory).glob("*.md")) + sorted((Path(directory) / "private").glob("*.md")):
         for section_no, (heading, body) in enumerate(split_sections(path.read_text(encoding="utf-8"))):
             for piece_no, piece in enumerate(split_body(body)):
                 chunks.append(Chunk(id=f"{path.stem}:{section_no}:{piece_no}", text=f"{heading}\n{piece}",

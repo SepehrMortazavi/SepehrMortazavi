@@ -6,6 +6,12 @@ A browser-based platform for cell segmentation with Cellpose. Users upload micro
 ## How is the thesis system built? / Wie ist die Architektur?
 Three independent services in one internal network: an app container (Gradio and FastAPI, the only service users reach), a model container (FastAPI and Cellpose, internal only, also handles user accounts and job history) and a PostgreSQL 16 database. The services talk over HTTP and REST. Users log in with bcrypt-hashed passwords; admins see all history, normal users only their own.
 
+## What exactly did you build on Kubernetes? / Was genau haben Sie auf Kubernetes gebaut?
+The thesis platform is a Helm chart for a MicroK8s cluster with a GPU node. Three Deployments (app, model, PostgreSQL), ClusterIP Services so only the app is reachable from outside through an Ingress (ingress class public, TLS from a cert-manager ClusterIssuer, body size 55 MB and 900 second timeouts for long inference), a PersistentVolumeClaim and a Secret for the database, an init container that waits for the database, and startup, readiness and liveness probes (the model gets about five minutes to load its weights before liveness starts). The model pod asks for one nvidia.com/gpu, tolerates the GPU taint and has memory requests and limits. Values like image tags and the password are passed with --set-string; the pipeline uses helm upgrade --install --wait with a timeout. (Helm-Chart, Probes, GPU-Scheduling, Secrets, PVC.)
+
+## Tell me about a Kubernetes problem you debugged / Ein Kubernetes-Problem, das Sie gelöst haben
+My first memory limit for the model pod was far too high. The pod stayed Pending because no node could satisfy it, and Helm then failed with a timeout (client rate limiter Wait returned context deadline exceeded), which looks like a Helm problem and is really a scheduling problem. I set a realistic 16 GiB limit that fits Cellpose, PyTorch and some buffer, and documented the reason in the values file. (Pod Pending, Helm-Timeout, Ressourcenlimits.)
+
 ## How do you deploy it? / Wie deployen Sie?
 Locally with Docker Compose on CPU. On the server with Kubernetes (MicroK8s with the GPU add-on) and a Helm chart, with an nginx ingress and TLS from cert-manager. A GitLab CI pipeline runs four stages: test, build (images built with Kaniko), deploy (helm upgrade --install) and verify (pod status, logs and a live health check). The runner is tagged for a node with an NVIDIA A40 GPU.
 
