@@ -42,6 +42,12 @@ ODRL expresses policies as permissions, prohibitions and duties with constraints
 ## Can a policy guarantee how data is used after delivery? / Kann eine Policy die Nutzung garantieren?
 Access can be controlled technically before delivery. Usage after delivery cannot be controlled by the provider alone: it depends on enforcement at the consumer, contracts and audits. That is the difference between access control and usage control. A constraint like purpose is hard to verify technically and has to be narrowed to something checkable, for example a specific application.
 
+## How does Keycloak-style identity differ from DCP? / Zentrale und dezentrale Identität?
+In the projects where I used Keycloak it is a central identity provider: it issues the tokens, an outage stops all logins, and it sees who talks to whom. In the Decentralized Claims Protocol each participant has a DID and signs its own ID token, holds its credentials itself and presents verifiable credentials, so there is no single point of failure and no central party that sees every interaction. In both cases the receiver verifies a signature and reads claims; what differs is who vouches for the claims and where trust is anchored.
+
+## How are roles in my projects related to ODRL policies? / Rollen und Policies?
+Roles and claims in a JWT (for example an owner role and a tenant claim) are a form of role-based and attribute-based access control: they decide who may call which endpoint, before data is delivered. ODRL policies in a data space express usage conditions as permissions, prohibitions and duties with constraints on actor, environment or time, and are evaluated during catalog, negotiation and transfer. Access control is the part both share; usage control after delivery is what policies add and what is hard to enforce.
+
 ## What is the difference between an information model and a data model? / Informationsmodell und Datenmodell?
 The information model describes meaning independently of technology: which things exist, with which properties and relations, usually in UML and based on standards such as the Asset Administration Shell. The data model implements it for a concrete technology: tables, data types, keys and constraints in PostgreSQL, or a JSON Schema. One information model can have several data models.
 

@@ -41,16 +41,29 @@ TESTS = [
     ("What does the AI Spaces whitepaper say?", "AI Spaces whitepaper"),
     ("What did your prototype with the agent show?", "agent prototype"),
     ("What is the difference between an information model and a data model?", "information model and a data model"),
+    ("What exactly did you build on Kubernetes?", "build on Kubernetes"),
+    ("Tell me about a Kubernetes problem you debugged", "Kubernetes problem"),
+    ("Do you have experience with Keycloak and OpenID Connect?", "Keycloak and OpenID Connect"),
+    ("Erfahrung mit Traefik, Nginx und Gateways?", "API gateways and reverse proxies"),
+    ("Which programming languages have you used?", "programming languages have you used"),
+    ("How does Keycloak-style identity differ from DCP?", "Keycloak-style identity"),
+    # only answerable with the optional private overlay (knowledge/private/); skipped if it is missing
+    ("How do you isolate tenants?", "isolate tenants"),
+    ("Why not Kubernetes for the clinic platform?", "Docker Compose and not Kubernetes"),
+    ("How does CI/CD work with SBOM and provenance?", "SBOM and provenance"),
 ]
 
 
 def main() -> None:
     kb = KnowledgeBase()
+    headings = {m["heading"].lower() for m in kb.collection.get(include=["metadatas"])["metadatas"]}
+    tests = [(q, e) for q, e in TESTS if any(e.lower() in h for h in headings)]
+    skipped = len(TESTS) - len(tests)
     ks = (1, 3, 5)
     hits_at = {k: 0 for k in ks}
     reciprocal = 0.0
     misses = []
-    for question, expected in TESTS:
+    for question, expected in tests:
         results = kb.retrieve(question, max(ks))
         rank = next((h.rank for h in results if expected.lower() in h.heading.lower()), None)
         for k in ks:
@@ -58,8 +71,8 @@ def main() -> None:
         reciprocal += 1 / rank if rank else 0
         if not rank or rank > 1:
             misses.append((question, rank, results[0].heading))
-    n = len(TESTS)
-    print(f"embedder {kb.embedder.name} | {kb.size} chunks | {n} questions")
+    n = len(tests)
+    print(f"embedder {kb.embedder.name} | {kb.size} chunks | {n} questions" + (f" ({skipped} skipped: their chunk is not in the knowledge base)" if skipped else ""))
     print("  ".join(f"Recall@{k} = {hits_at[k] / n:.2f}" for k in ks) + f"  MRR = {reciprocal / n:.2f}")
     for question, rank, first in misses:
         print(f"  not first: {question!r} -> expected chunk at rank {rank}; first result: {first}")

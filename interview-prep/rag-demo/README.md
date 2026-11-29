@@ -71,9 +71,9 @@ at tool calling than at plain RAG, so agent mode is optional.
 
 ## Evaluation and tests
 
-`python eval_retrieval.py` asks 32 test questions (German and English) and checks whether the expected chunk is
+`python eval_retrieval.py` asks 38 test questions (German and English) and checks whether the expected chunk is
 among the first k results (Recall@k, MRR). With the offline fallback embedder on the current knowledge base it
-gives Recall@1 0.78, Recall@3 0.97, Recall@5 1.00. The question set is small and was written together with the
+gives Recall@1 0.82, Recall@3 0.95, Recall@5 1.00. The question set is small and was written together with the
 knowledge base, so this is a regression check, not a general benchmark. Run it again after switching to Ollama embeddings.
 
 `pip install pytest && pytest` runs 11 tests against a fake Ollama server (chunking and overlap, retrieval,
@@ -81,7 +81,7 @@ streaming, the agent loop, fallback when Ollama is not running). They do not nee
 
 ## Limits
 
-- The knowledge base is tiny (about 60 chunks), so retrieval is easy. A real system needs re-ranking, larger
+- The knowledge base is tiny (about 65 chunks), so retrieval is easy. A real system needs re-ranking, larger
   chunks of real documents, and evaluation of groundedness and not only of retrieval.
 - A 3B model sometimes ignores instructions. The prompt asks it to refuse unknown questions; check the answer against the shown passages.
 - The offline fallback matches words, not meaning. Persian questions work best with the language model, but retrieval
@@ -93,7 +93,7 @@ streaming, the agent loop, fallback when Ollama is not running). They do not nee
 
 | File | Purpose |
 |---|---|
-| `knowledge/*.md` | The knowledge base. Add a `## Question / Frage` section and run `python ingest.py` again. |
+| `knowledge/*.md` | The knowledge base. Add a `## Question / Frage` section and run `python ingest.py` again. Files in `knowledge/private/` are loaded too but are git-ignored, for facts that should not be published. |
 | `rag_core.py` | Chunking, embedders, Chroma store, retrieval, prompts, Ollama client, agent loop |
 | `ingest.py` | Builds the index (`--show-chunks` prints every chunk, `--embedder local` forces the offline fallback) |
 | `chat.py` | The terminal chatbot |

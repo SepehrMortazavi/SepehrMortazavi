@@ -107,11 +107,11 @@ def test_retrieval_finds_the_right_chunk(local_index):
 
 
 def test_retrieval_quality_on_test_questions(local_index):
-    found = 0
-    for question, expected in eval_retrieval.TESTS:
-        top3 = local_index.retrieve(question, 3)
-        found += any(expected.lower() in h.heading.lower() for h in top3)
-    assert found / len(eval_retrieval.TESTS) >= 0.9
+    headings = {c.heading.lower() for c in rag_core.make_chunks()}
+    tests = [(q, e) for q, e in eval_retrieval.TESTS if any(e.lower() in h for h in headings)]
+    assert len(tests) >= 35
+    found = sum(any(e.lower() in h.heading.lower() for h in local_index.retrieve(q, 3)) for q, e in tests)
+    assert found / len(tests) >= 0.9
 
 
 def test_embedder_name_is_stored_with_the_collection(local_index):

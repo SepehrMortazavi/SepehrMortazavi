@@ -3,38 +3,38 @@
 
 $ python chat.py --no-llm "Do you know Java?"
 
-retrieval: top 4 of 58 chunks, cosine similarity, embedder local-hash
-  [1]  0.49  gaps.md > Do you know Java? / Können Sie Java?
-  [2]  0.11  concepts.md > What is MCP, and how does it differ from DSP and A2A? / MCP, DSP, A2A?
+retrieval: top 4 of 66 chunks, cosine similarity, embedder local-hash
+  [1]  0.46  gaps.md > Do you know Java? / Können Sie Java?
+  [2]  0.18  skills.md > Which programming languages have you used? / Welche Programmiersprachen haben Sie genutzt?
   [3]  0.11  skills.md > Do you know microservices and software architecture? / Microservices und Softwarearchitektur?
-  [4]  0.10  profile.md > Which agile methods do you know? / Agile Methoden?
-best passage (similarity 0.49): My focus is Python and I have no Java project experience yet. The job ad asks for Python and/or Java. The Eclipse Dataspace Components are written in Java, and I would 
+  [4]  0.10  concepts.md > What is MCP, and how does it differ from DSP and A2A? / MCP, DSP, A2A?
+best passage (similarity 0.46): My focus is Python and I have no Java project experience yet. The job ad asks for Python and/or Java. The Eclipse Dataspace Components are written in Java, and I would 
 
 $ python chat.py --no-llm "Haben Sie Erfahrung mit Kubernetes?"
 
-retrieval: top 4 of 58 chunks, cosine similarity, embedder local-hash
+retrieval: top 4 of 66 chunks, cosine similarity, embedder local-hash
   [1]  0.31  skills.md > Do you have experience with Kubernetes, Helm and Docker? / Erfahrung mit Kubernetes, Helm und Docker?
   [2]  0.13  thesis.md > Why did you split the model service from the application? / Warum getrennt?
-  [3]  0.11  thesis.md > How do you deploy it? / Wie deployen Sie?
-  [4]  0.11  thesis.md > What did you do for security? / Sicherheit?
+  [3]  0.13  thesis.md > What exactly did you build on Kubernetes? / Was genau haben Sie auf Kubernetes gebaut?
+  [4]  0.13  thesis.md > Tell me about a Kubernetes problem you debugged / Ein Kubernetes-Problem, das Sie gelöst haben
 best passage (similarity 0.31): Yes, from my master's thesis and my work at Ostfalia. The thesis platform runs locally with Docker Compose and on a Kubernetes cluster (MicroK8s with GPU) deployed with
 
 $ python chat.py --no-llm "Did you evaluate the segmentation quality?"
 
-retrieval: top 4 of 58 chunks, cosine similarity, embedder local-hash
+retrieval: top 4 of 66 chunks, cosine similarity, embedder local-hash
   [1]  0.33  thesis.md > Did you evaluate the segmentation quality? / Haben Sie die Segmentierungsqualität evaluiert?
-  [2]  0.18  skills.md > How do you test and ensure software quality? / Wie testen Sie, wie sichern Sie Qualität?
+  [2]  0.19  skills.md > How do you test and ensure software quality? / Wie testen Sie, wie sichern Sie Qualität?
   [3]  0.16  concepts.md > How do you evaluate a RAG system? / Evaluation?
   [4]  0.11  profile.md > What did you do before your studies? / Was haben Sie vor dem Studium gemacht?
 best passage (similarity 0.33): No, and the thesis says so plainly. Segmentation results were assessed by visual inspection only. I did not compare against ground truth and did not compute IoU, averag
 
 $ python eval_retrieval.py
-embedder local-hash | 58 chunks | 32 questions
-Recall@1 = 0.78  Recall@3 = 0.97  Recall@5 = 1.00  MRR = 0.88
+embedder local-hash | 66 chunks | 38 questions (3 skipped: their chunk is not in the knowledge base)
+Recall@1 = 0.82  Recall@3 = 0.95  Recall@5 = 1.00  MRR = 0.89
   not first: "What is your master's thesis about?" -> expected chunk at rank 2; first result: Do you have experience with Kubernetes, Helm and Docker? / Erfahrung mit Kubernetes, Helm und Docker?
   not first: 'How is the thesis system built?' -> expected chunk at rank 2; first result: Have you built something that runs in production? / Produktivsystem?
-  not first: 'What was your biggest technical challenge?' -> expected chunk at rank 3; first result: What did your agent prototype show? / Was zeigte Ihr Prototyp?
+  not first: 'What was your biggest technical challenge?' -> expected chunk at rank 4; first result: What did your agent prototype show? / Was zeigte Ihr Prototyp?
   not first: 'How do you test your software?' -> expected chunk at rank 2; first result: How do you evaluate a RAG system? / Evaluation?
   not first: 'What is RAG?' -> expected chunk at rank 4; first result: What is agentic RAG? / Agentisches RAG?
   not first: 'Why do you split documents into chunks?' -> expected chunk at rank 2; first result: What is RAG? / Was ist RAG?
-  not first: 'How does MCP differ from DSP?' -> expected chunk at rank 2; first result: Do you know Java? / Können Sie Java?
+  not first: 'What exactly did you build on Kubernetes?' -> expected chunk at rank 2; first result: Do you have experience with Kubernetes, Helm and Docker? / Erfahrung mit Kubernetes, Helm und Docker?
