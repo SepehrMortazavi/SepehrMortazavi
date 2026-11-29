@@ -51,6 +51,7 @@ federated AI and AI Spaces, and engineering, research and the final case.
 | `examples/edc-agent` | Python client for the EDC Management API, an MCP server on top of it, and a real agent run with a mandate check and an audit log |
 | `examples/agent` | MCP server on the simulated dataspace, raw MCP messages, and a RAG demo |
 | `examples/federated` | Federated averaging, federated retrieval with per-owner policies, and a proposal-response negotiation |
+| `simple-rag` | **Start here for the demo.** One file (`rag.py`): my information is chunked, stored in Chroma, and a small local model (Ollama) answers questions from the retrieved chunks. |
 | `rag-demo` | A small RAG chatbot in the terminal: knowledge files are chunked and stored in Chroma, a local model (Ollama) answers from the retrieved passages, with an agent mode and a retrieval evaluation. Start with its README. |
 
 Other folders: `lessons/` (earlier lesson notes, superseded by the booklet) and `quiz/` (question bank
