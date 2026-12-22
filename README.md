@@ -2,7 +2,7 @@
 
 **AI Engineer in Germany. I turn models and data into software that other people can use.**
 
-M.Sc. Digital Technologies, TU Clausthal and Ostfalia. Before that I studied mechanical engineering and made injection moulds on CNC machines, which is why I like systems that can be tested and measured.
+M.Sc. Digital Technologies, TU Clausthal and Ostfalia. Before that I studied mechanical engineering and worked in mould making and quality control.
 
 [Portfolio](https://sepehrmortazavi.github.io) · [LinkedIn](https://linkedin.com/in/sepehr-mortazavi/) · [Email](mailto:sepehrmortazavi.de@gmail.com) · German, English, Persian
 
